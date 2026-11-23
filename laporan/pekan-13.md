@@ -3,18 +3,17 @@ Kelompok      : 7
 Proses bisnis : Penjualan Reseller
 Status        : Hijau
 
-> Job dijalankan ulang di laptop Riki Audy Bin G pada 2026-11-23 (08:59 dan 09:02). Angka di bagian 2 dan 3 berasal dari dua jalan Kitchen tersebut. Semua berkas bukti yang disebut di tabel bagian 1 sudah ada di `docs/bukti/`.
 
 ## 1. Target dan capaian
 | Target pekan ini | Status | Bukti (tautan file, commit, tangkapan layar) |
 |------------------|--------|-----------------------------------------------|
-| 1. `etl/t01_ekstrak.ktr`: salin semua tabel sumber yang dibutuhkan ke staging. Jumlah baris sumber dan staging sama. | Selesai | `etl/t01_ekstrak.ktr` (22 tabel `stg_*`, dibuat dari `sql/ddl_staging.sql`). Hasil perbandingan 22 tabel: `docs/bukti/stg-vs-sumber.png` (`sql/rekonsiliasi.sql` bagian A). Daftar kolom: `docs/staging-kolom.md` |
-| 2. Transformasi tiap dimensi: satu file .ktr per dimensi. Aturan NULL sesuai dokumen mapping. | Selesai | `etl/t02_dim_produk.ktr` sampai `etl/t08_dim_metode_kirim.ktr` (7 dimensi; `dim_tanggal` sudah dipasang dari skrip standar sponsor). Jumlah baris tiap dimensi: `docs/bukti/rekon-jalan-1-lanjutan.png` (bagian D: ketujuh dimensi `OK`) |
-| 3. Minimal satu dimensi SCD tipe 2: tunjukkan satu produk yang punya lebih dari satu versi. | Selesai | `etl/t02_dim_produk.ktr` dan `etl/t04_dim_sales_person.ktr`. Bukti: `docs/bukti/scd2-versi.png` (bagian E: 77 produk dan 3 sales person punya lebih dari satu versi; produk 707 dengan 3 versi, sales person 282 dengan 2 versi) |
-| 4. Transformasi fakta: dengan Database lookup ke setiap dimensi dan default -1. | Selesai | `etl/t10_fact_penjualan_reseller.ktr` (7 Database lookup, default -1, Calculator `total_biaya_produk`). Jumlah key -1 per kolom: `docs/bukti/rekon-jalan-1.png` (bagian C: semua 0) |
-| 5. `etl/job_utama.kjb`: ekstrak, kosongkan, dimensi, fakta. Bisa dijalankan dengan Kitchen dari terminal. | Selesai | `etl/job_utama.kjb`. Log: `docs/bukti/kitchen-jalan-1.log` (`Job execution finished`, tanpa ERROR). Tampilan job di Spoon: `docs/bukti/job-spoon.png` |
-| 6. Rekonsiliasi: hasil query rekonsiliasi setelah job dijalankan dua kali berturut-turut. | Selesai | `sql/rekonsiliasi.sql`. Jalan ke-1: `docs/bukti/rekon-jalan-1.png` dan `rekon-jalan-1-lanjutan.png`. Jalan ke-2: `docs/bukti/kitchen-jalan-2.log`, `rekon-jalan-2.png`, dan `rekon-jalan-2-lanjutan.png`. Semua angka dan sidik jari sama di kedua jalan (bagian 2) |
-| 7. Laporan pekan 13: lampirkan log Kitchen dan hasil rekonsiliasi. | Selesai | `laporan/pekan-13.md` (berkas ini), `docs/bukti/kitchen-jalan-1.log`, `docs/bukti/kitchen-jalan-2.log`, bagian 2 |
+| 1. `etl/t01_ekstrak.ktr`: salin semua tabel sumber yang dibutuhkan ke staging. Jumlah baris sumber dan staging sama. | Selesai | https://github.com/TaufiqTri08/dw-kelompok-7/blob/fd2cfebc3a23d60bf3619439c52d8253fc1084e1/etl/t01_ekstrak.ktr |
+| 2. Transformasi tiap dimensi: satu file .ktr per dimensi. Aturan NULL sesuai dokumen mapping. | Selesai | https://github.com/TaufiqTri08/dw-kelompok-7/tree/fd2cfebc3a23d60bf3619439c52d8253fc1084e1/etl |
+| 3. Minimal satu dimensi SCD tipe 2: tunjukkan satu produk yang punya lebih dari satu versi. | Selesai | https://github.com/TaufiqTri08/dw-kelompok-7/blob/fd2cfebc3a23d60bf3619439c52d8253fc1084e1/docs/bukti/scd2-versi.png |
+| 4. Transformasi fakta: dengan Database lookup ke setiap dimensi dan default -1. | Selesai |https://github.com/TaufiqTri08/dw-kelompok-7/blob/fd2cfebc3a23d60bf3619439c52d8253fc1084e1/docs/bukti/rekon-jalan-1.png |
+| 5. `etl/job_utama.kjb`: ekstrak, kosongkan, dimensi, fakta. Bisa dijalankan dengan Kitchen dari terminal. | Selesai | https://github.com/TaufiqTri08/dw-kelompok-7/blob/fd2cfebc3a23d60bf3619439c52d8253fc1084e1/docs/bukti/job-spoon.png |
+| 6. Rekonsiliasi: hasil query rekonsiliasi setelah job dijalankan dua kali berturut-turut. | Selesai | https://github.com/TaufiqTri08/dw-kelompok-7/blob/fd2cfebc3a23d60bf3619439c52d8253fc1084e1/docs/bukti/rekon-jalan-2-lanjutan.png |
+| 7. Laporan pekan 13: lampirkan log Kitchen dan hasil rekonsiliasi. | Selesai | https://github.com/TaufiqTri08/dw-kelompok-7/blob/fd2cfebc3a23d60bf3619439c52d8253fc1084e1/docs/bukti/kitchen-jalan-2.log |
 
 ## 2. Hasil rekonsiliasi
 Diisi dari `sql/rekonsiliasi.sql` setelah setiap jalan job. Kolom acuan adalah angka dari `docs/mapping.md` bagian 5.
