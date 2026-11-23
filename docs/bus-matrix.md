@@ -23,7 +23,7 @@ Kolom Pelanggan tidak dipakai karena pembeli di proses ini adalah toko. Kolom Ve
 | `dim_sales_person` | Penjualan Reseller, Kinerja Sales | Strategi SCD untuk wilayah tugas |
 | `dim_wilayah` | Penjualan Online, Penjualan Reseller, Kinerja Sales, Alasan Pembelian Pelanggan | Kolom: `wilayah_id`, `nama_wilayah`, `kode_negara`, `nama_negara`, `grup_wilayah` |
 | `dim_mata_uang` | Penjualan Online, Penjualan Reseller | Kolom: `kode_mata_uang` (kode ISO), `nama_mata_uang` |
-| `dim_metode_kirim` | Penjualan Online, Penjualan Reseller, Pembelian | Kolom: `metode_id`, `nama_metode`, `tarif_dasar`, `tarif_per_kg` |
+| `dim_metode_kirim` | Penjualan Online, Penjualan Reseller, Pembelian | Kolom: `metode_id`, `nama_metode`, `tarif_dasar`, `tarif_per_lb` |
 
 ## Bus matrix kelas (rujukan dari halaman Pertemuan 9)
 

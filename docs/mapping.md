@@ -15,7 +15,7 @@ Perubahan dari v1 (pekan 9) ke v2 (pekan 10) dan desain fisik (pekan 11):
 | `dim_sales_person` memakai SCD tipe 2: ditambah `berlaku_mulai`, `berlaku_sampai`, `is_current` | Tiga sales person pindah wilayah (lihat bagian 2) |
 | Strategi SCD: tipe 2 untuk `dim_produk` (biaya, harga) dan `dim_sales_person`, tipe 1 untuk `dim_reseller`, `dim_promosi`, `dim_wilayah`, `dim_mata_uang`, `dim_metode_kirim`, tipe 0 untuk `dim_tanggal` | Keputusan pekan 10 (bagian 2) |
 | Delapan dimensi dipertahankan (sama dengan v1): Tanggal, Produk, Reseller, Sales Person, Promosi, Wilayah, Mata Uang, Metode Kirim. Wilayah, mata uang, dan metode kirim berupa tabel sendiri, bukan atribut di `dim_reseller` atau kolom di fakta | Sesuai baris Penjualan Reseller di bus matrix kelas (delapan tanda ●). Ketiganya conformed dengan proses lain (Wilayah dipakai 4 proses, Metode Kirim 3, Mata Uang 2) sehingga penggabungan data antartim memakai dimensi yang sama |
-| `dim_tanggal` memakai skrip standar sponsor v1.0 apa adanya (12 kolom, `sql/dim_tanggal_mysql.sql`); kolom perkiraan v1 (hari, bulan, kuartal, tahun) diganti kolom skrip | Catatan sponsor: "gunakan dim_tanggal". Dimensi bersama seluruh kelas |
+| `dim_tanggal` memakai skrip standar sponsor v1.0 apa adanya (12 kolom, `sql/dim_tanggal_mysql.sql`) dan dibuat di dalam `sql/ddl.sql` bagian 2.0; kolom perkiraan v1 (hari, bulan, kuartal, tahun) diganti kolom skrip | Catatan sponsor: "gunakan dim_tanggal". Dimensi bersama seluruh kelas |
 | Tipe data, constraint, index, baris -1 | Ditetapkan di `sql/ddl.sql` (pekan 11) |
 
 ---
@@ -111,8 +111,10 @@ Join: `sales.salesterritoryhistory`, `sales.salesterritory`, `person.person`, `h
 | `wilayah_tugas` | VARCHAR(50) | salesterritory.Name | lewat `salesterritoryhistory.TerritoryID`. Satu baris per periode | manajer tanpa riwayat → "Tidak ada wilayah" |
 | `persen_komisi` | DECIMAL(6,4) | salesperson.CommissionPct | langsung | - |
 | `berlaku_mulai` | DATE | salesterritoryhistory.StartDate | `DATE(StartDate)` | manajer tanpa riwayat → 1900-01-01 |
-| `berlaku_sampai` | DATE | salesterritoryhistory.EndDate | `DATE(EndDate)` | NULL → 9999-12-31 |
+| `berlaku_sampai` | DATE | salesterritoryhistory.EndDate | `DATE(EndDate)`. **Periode terakhir tiap orang diperpanjang ke 9999-12-31** (lihat catatan di bawah tabel) | NULL → 9999-12-31 |
 | `is_current` | BOOLEAN | - | `berlaku_sampai = '9999-12-31'` | - |
+
+**Catatan perpanjangan periode terakhir** (dibuktikan di `sql/uji-dim-sales-person-scd2.sql`). Pamela Ansman-Wolfe (id 280) hanya punya satu periode wilayah: Northwest, 2011-05-31 sampai 2012-09-29. Periodenya ditutup di sumber, padahal ia terus menjual sampai 2014-05-01 di wilayah yang sama: 64 pesanan sebelum tanggal tutup dan 31 pesanan sesudahnya, semuanya `TerritoryID` 1. Tanpa perpanjangan, 31 pesanan (1.070 baris fakta) tidak menemukan versi sales person dan jatuh ke key -1. Aturannya sama dengan `dim_produk`: periode terakhir setiap orang berlaku sampai 9999-12-31. Untuk 16 orang lain tidak ada perubahan: periode terakhir mereka sudah terbuka (NULL) di sumber, atau mereka tidak punya riwayat wilayah (3 manajer).
 
 ### 1.4 Target: dim_promosi   (SCD: tipe 1)
 Sumber utama: sales.specialoffer
@@ -133,7 +135,7 @@ Sumber utama: sales.specialoffer
 | `qty_maks` | INT | specialoffer.MaxQty | langsung | NULL → -1 (tanpa batas atas) |
 
 ### 1.5 Target: dim_tanggal   (SCD: tipe 0)
-Sumber utama: tidak ada tabel sumber. Dipasang dari `sql/dim_tanggal_mysql.sql` (skrip standar sponsor v1.0, butuh MySQL 8.0+), tidak diubah. Kolom dibangkitkan oleh skrip dari deretan tanggal.
+Sumber utama: tidak ada tabel sumber. Dibuat di `sql/ddl.sql` bagian 2.0. Struktur dan isinya sama dengan skrip standar sponsor v1.0 (`sql/dim_tanggal_mysql.sql`, butuh MySQL 8.0+), tidak diubah. Hari dibangkitkan dengan gabungan angka 0 sampai 9 (tanpa recursive CTE) supaya jalan di MariaDB. Kolom dibangkitkan oleh skrip dari deretan tanggal.
 
 2.192 baris: 2.191 hari (1 Januari 2010 sampai 31 Desember 2015) + baris `tanggal_key = -1`. Fakta merujuknya tiga kali lewat `tanggal_key` berformat YYYYMMDD (tanggal pesan, jatuh tempo, kirim). Tidak ada kolom yang dimapping dari AdventureWorks, jadi ETL pekan depan cukup menghitung `DATE_FORMAT(OrderDate, '%Y%m%d')` untuk mengisi key di fakta.
 
@@ -152,7 +154,7 @@ Sumber utama: tidak ada tabel sumber. Dipasang dari `sql/dim_tanggal_mysql.sql` 
 | `nama_hari` | VARCHAR(15) | - | `ELT(WEEKDAY(d) + 1, 'Senin', ... 'Minggu')` | baris -1 = Tidak diketahui |
 | `is_akhir_pekan` | BOOLEAN | - | `WEEKDAY(d) >= 5` (Sabtu dan Minggu) | baris -1 = 0 |
 
-Urutan pemasangan: skrip ini dijalankan **sebelum** `sql/ddl.sql`. Skrip memakai `DROP TABLE IF EXISTS dim_tanggal`, yang sengaja gagal bila fakta sudah merujuknya. Untuk memasang ulang, hapus dulu `fact_penjualan_reseller` (atau jalankan ulang seluruh database), lalu jalankan skrip ini dan `ddl.sql`.
+Urutan pemasangan: tabel ini dibuat di dalam `sql/ddl.sql` (bagian 2.0), sebelum dimensi lain dan fakta, jadi tidak perlu dijalankan terpisah. `DROP TABLE IF EXISTS dim_tanggal` di dalamnya berhasil karena fakta sudah dihapus lebih dulu (bagian 1 skrip). Kalau fakta masih ada, foreign key menolak penghapusannya, dan itu disengaja seperti pada skrip dosen. `sql/dim_tanggal_mysql.sql` (dosen) dan `sql/dim_tanggal_alternatif.sql` tetap disimpan sebagai acuan.
 
 ### 1.6 Target: dim_wilayah   (SCD: tipe 1)
 Sumber utama: sales.salesterritory
@@ -203,7 +205,7 @@ Sumber utama: purchasing.shipmethod
 | `metode_id` | INT | shipmethod.ShipMethodID | langsung (natural key, unik) | - |
 | `nama_metode` | VARCHAR(50) | shipmethod.Name | langsung | - |
 | `tarif_dasar` | DECIMAL(12,4) | shipmethod.ShipBase | langsung | - |
-| `tarif_per_kg` | DECIMAL(12,4) | shipmethod.ShipRate | langsung | - |
+| `tarif_per_lb` | DECIMAL(12,4) | shipmethod.ShipRate | langsung (di sumber: "Shipping charge per pound", jadi per pound, bukan per kilogram) | - |
 
 ### 1.9 Target: fact_penjualan_reseller   (grain: satu produk dalam satu pesanan reseller)
 Sumber utama: sales.salesorderdetail (d)
@@ -235,7 +237,7 @@ Catatan pencarian key: setiap baris fakta harus menemukan **tepat satu** versi p
 
 ## Urutan load
 
-1. Pasang `dim_tanggal` standar v1.0, lalu jalankan `sql/ddl.sql` (fakta merujuk dimensi, jadi tabelnya harus ada lebih dulu).
+1. Jalankan `sql/ddl.sql`. Skrip ini membuat `dim_tanggal` standar v1.0 lebih dulu, lalu dimensi lain, lalu fakta (fakta merujuk dimensi, jadi tabelnya harus ada lebih dulu).
 2. Staging: kosongkan semua tabel `stg_*`, lalu salin dari sumber lewat koneksi sumber ke koneksi DW (staging selalu dimulai dari kosong).
 3. Dimensi tipe 1: `dim_reseller`, `dim_promosi`, `dim_wilayah`, `dim_mata_uang`, `dim_metode_kirim` (tidak saling bergantung, urutan bebas).
 4. Dimensi tipe 2: `dim_produk` dan `dim_sales_person` (dibangun dari riwayat di sumber, harus lengkap sebelum fakta).
@@ -255,7 +257,7 @@ Perilaku jika ETL dijalankan ulang: dimensi tipe 1 memakai insert/update berdasa
 | `dim_reseller` | Tipe 1 | nama, alamat, jumlah karyawan | Sumber hanya menyimpan keadaan terbaru, tidak ada riwayat yang bisa dibangun. Analisis lokasi toko memakai alamat terbaru |
 | `dim_wilayah` | Tipe 1 | nama wilayah, grup wilayah | Sepuluh wilayah tetap, tidak ada riwayat di sumber. Wilayah toko dan wilayah pesanan sama pada 3.806 dari 3.806 pesanan, sehingga tidak perlu versi |
 | `dim_mata_uang` | Tipe 1 | nama mata uang | Kode ISO tidak berubah, hanya nama yang mungkin diperbaiki penulisannya |
-| `dim_metode_kirim` | Tipe 1 | tarif dasar, tarif per kg | Sumber hanya menyimpan tarif terbaru, tidak ada riwayat tarif. Nilai uang di fakta tidak memakai tarif ini, jadi perubahan tarif tidak mengubah angka yang dianalisis |
+| `dim_metode_kirim` | Tipe 1 | tarif dasar, tarif per pound | Sumber hanya menyimpan tarif terbaru, tidak ada riwayat tarif. Nilai uang di fakta tidak memakai tarif ini, jadi perubahan tarif tidak mengubah angka yang dianalisis |
 | `dim_promosi` | Tipe 1 | hampir tidak berubah | Promosi baru muncul sebagai baris baru. Masa berlakunya adalah atribut, bukan riwayat perubahan |
 | `dim_tanggal` | Tipe 0 | - | Tabel standar dari sponsor. Tanggal tidak pernah berubah, jadi tidak ada proses pembaruan |
 
@@ -293,7 +295,7 @@ Pesanan tanggal 2012-05-29 menunjuk ke versi 1, pesanan tanggal 2012-05-30 menun
 
 | Langkah | Isi | Alasan urutan |
 |---------|-----|---------------|
-| 0 | Pasang `dim_tanggal` standar v1.0, lalu jalankan `sql/ddl.sql` | Fakta merujuk dimensi |
+| 0 | Jalankan `sql/ddl.sql` (sudah termasuk `dim_tanggal` standar v1.0) | Fakta merujuk dimensi |
 | 1 | Kosongkan tabel staging, lalu salin dari sumber (koneksi sumber → koneksi DW) | Staging selalu dimulai dari kosong |
 | 2 | Load dimensi tipe 1: `dim_reseller`, `dim_promosi`, `dim_wilayah`, `dim_mata_uang`, `dim_metode_kirim` | Tidak saling bergantung, urutan bebas |
 | 3 | Load dimensi tipe 2: `dim_produk` (query bagian 1.1), `dim_sales_person` | Dibuat dari riwayat sumber, harus lengkap sebelum fakta |
@@ -333,6 +335,8 @@ Catatan: kolom TIMESTAMP seperti `OrderDate` dibaca dengan zona waktu sesi +05:3
 
 Angka acuan dari profil data dan dari `sql/uji-dim-produk-scd2.sql`. Semua harus cocok sebelum ETL dinyatakan benar.
 
+**Catatan pembulatan.** Angka uang di bawah dihitung dari sumber tanpa pembulatan. Kolom fakta bertipe `DECIMAL(14,4)`, jadi tiap baris dibulatkan ke 4 desimal saat disimpan (2.249 dari 60.919 baris punya lebih dari 4 desimal). Akibatnya jumlah di data warehouse bergeser beberapa sen: `SUM(nilai_penjualan)` menjadi 80.487.704,20, `SUM(nilai_diskon)` menjadi 527.507,93, dan margin kotor menjadi 476.896,98. Selisih di bawah USD 0,03 itu wajar dan diterima. Jumlah baris, pesanan, unit, dan total biaya produk (80.010.807,2251) harus **persis** sama. Saat rekonsiliasi, bandingkan DW dengan sumber yang dibulatkan dengan cara yang sama (`ROUND(..., 4)` per baris), sehingga selisihnya persis 0.
+
 | Pemeriksaan | Nilai yang diharapkan |
 |-------------|-----------------------|
 | `COUNT(*)` di `fact_penjualan_reseller` | 60.919 |
@@ -350,6 +354,7 @@ Angka acuan dari profil data dan dari `sql/uji-dim-produk-scd2.sql`. Semua harus
 | Pesanan per metode kirim | CARGO TRANSPORT 5: 3.806, empat metode lain 0 |
 | `SUM(nilai_penjualan)` per grup wilayah | North America 67.985.726,79 (3.166 pesanan), Europe 10.907.642,01 (515), Pacific 1.594.335,37 (125). Jumlahnya 80.487.704,18, boleh berselisih 0,01 karena pembulatan |
 | Baris `dim_sales_person` (tanpa -1) | 20 |
+| Baris fakta yang menemukan tepat satu versi sales person | 60.919 dari 60.919 (tanpa perpanjangan periode terakhir, 1.070 baris Pamela Ansman-Wolfe jatuh ke -1) |
 | Porsi nilai penjualan dengan mata uang (`mata_uang_key`) bukan USD | 28,3% |
 | Jumlah baris `dim_reseller` (tanpa -1) | 701 |
 | Pesanan José Saraiva per versi | 100 (Canada) dan 171 (United Kingdom) |

@@ -23,7 +23,7 @@ SELECT CurrencyCode AS kode_mata_uang, Name AS nama_mata_uang FROM sales_currenc
 
 -- dim_metode_kirim: semua metode di purchasing_shipmethod
 CREATE TEMPORARY TABLE v_metode AS
-SELECT ShipMethodID AS metode_id, Name AS nama_metode, ShipBase AS tarif_dasar, ShipRate AS tarif_per_kg
+SELECT ShipMethodID AS metode_id, Name AS nama_metode, ShipBase AS tarif_dasar, ShipRate AS tarif_per_lb
 FROM purchasing_shipmethod;
 
 -- 1. Jumlah baris tiap dimensi (belum termasuk baris -1)

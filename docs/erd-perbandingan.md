@@ -3,7 +3,7 @@
 **Penyusun:** Chandra Febryan Saputra (OLAP Developer)  
 **Database:** `dw_kelompok_7`  
 **Referensi Desain:** `star-schema-v2.png`  
-**Hasil Reverse Engineering:** `dw_kelompok_7_.png` (DBeaver Community Edition)  
+**Hasil Reverse Engineering:** `dw_kelompok_7.png` (DBeaver Community Edition)  
 
 ---
 
@@ -13,7 +13,7 @@
 ![Rancangan Star Schema v2](star-schema-v2.png)
 
 ### B. Hasil Reverse Engineering Database (`dw_kelompok_7.png`)
-![ERD Reverse Engineering Database dw_kelompok_7](img/dw_kelompok_7_.png)
+![ERD Reverse Engineering Database dw_kelompok_7](img/dw_kelompok_7.png)
 
 
 
@@ -53,4 +53,4 @@ Total terdapat **10 garis relasi** dari tabel fakta `fact_penjualan_reseller` me
 
 ## 4. Kesimpulan
 
-Berdasarkan perbandingan di atas, implementasi fisik database `dw_kelompok_7` hasil *reverse engineering* (`img/dw_kelompok_7.png`) telah **100% sesuai dengan rancangan Star Schema v2 (`star-schema-v2.png`)** baik dari sisi jumlah entitas, atribut, tipe data, *Primary Key*, maupun relasi *Foreign Key*. Tidak terdapat penyimpangan struktur sehingga tidak diperlukan pengajuan *Change Request*, dan skema siap dilanjutkan ke tahap pengujian data dan pengembangan OLAP.
+Berdasarkan perbandingan di atas, implementasi fisik database `dw_kelompok_7` hasil *reverse engineering* (`img/dw_kelompok_7.png`) telah **100% sesuai dengan rancangan Star Schema v2 (`star-schema-v2.png`)** baik dari sisi jumlah entitas, atribut, tipe data, *Primary Key*, maupun relasi *Foreign Key*. Satu-satunya perubahan sejak desain dikunci adalah nama kolom `tarif_per_kg` menjadi `tarif_per_lb` pada `dim_metode_kirim` (sumber: `ShipRate` = tarif per pound). Perubahan itu sudah diterapkan di rancangan v2 (`.dbml`, `.svg`, `.png`) dan di `sql/ddl.sql`, lalu diajukan lewat `docs/perubahan/CR-01.md`. Tidak ada penyimpangan struktur lain, dan skema siap dilanjutkan ke tahap pengujian data dan pengembangan OLAP.

@@ -1,7 +1,8 @@
 # Kamus Data Data Warehouse Penjualan Reseller
 
 Kelompok : 7
-Database : `dw_kelompok_7` 
+Database : `dw_kelompok_7` (MySQL/MariaDB XAMPP, mesin InnoDB)
+Skrip    : `sql/ddl.sql` (9 tabel: 8 dimensi termasuk `dim_tanggal` di bagian 2.0, dan 1 fakta)
 Rincian sumber tiap kolom: `docs/mapping.md`
 
 Aturan yang berlaku di semua tabel:
@@ -64,6 +65,7 @@ Struktur kolom mengikuti standar dari sponsor (pertemuan 10) dan tidak ditambah 
 | `harga_jual` | DECIMAL(12,4) | 2 | Harga katalog pada periode versi ini, USD | 34,9900 | Berbeda dengan `harga_satuan` di fakta (harga transaksi reseller) |
 | `berlaku_mulai` | DATE | - | Tanggal pertama versi ini berlaku | 2013-05-30 | |
 | `berlaku_sampai` | DATE | - | Tanggal terakhir versi ini berlaku | 9999-12-31 | 9999-12-31 = versi yang berlaku sekarang. `CHECK berlaku_mulai <= berlaku_sampai` |
+| `is_current` | BOOLEAN | - | 1 jika versi ini berlaku sekarang | 1 | Sama dengan `berlaku_sampai = 9999-12-31`. Disimpan sebagai TINYINT 0/1 |
 
 Hierarki: Kategori → Subkategori → Produk. Hierarki kedua: Warna → Produk.
 
@@ -162,7 +164,7 @@ Pesanan reseller hanya memakai lima kode: USD (2.629 pesanan), CAD (692), GBP (1
 | `metode_id` | INT | `ShipMethodID` | 5 | Unik |
 | `nama_metode` | VARCHAR(50) | Nama metode | CARGO TRANSPORT 5 | |
 | `tarif_dasar` | DECIMAL(12,4) | Tarif dasar pengiriman | 8,9900 | `ShipBase` |
-| `tarif_per_kg` | DECIMAL(12,4) | Tarif per kilogram | 1,4900 | `ShipRate` |
+| `tarif_per_lb` | DECIMAL(12,4) | Tarif per pound (lb) berat kiriman. 1 lb = 0,4536 kg | 1,4900 | `ShipRate`. Di sumber: "Shipping charge per pound" (CR-01) |
 
 Semua 3.806 pesanan reseller memakai CARGO TRANSPORT 5. Empat metode lain (XRQ - TRUCK GROUND, ZY - EXPRESS, OVERSEAS - DELUXE, OVERNIGHT J-FAST) ada di dimensi tetapi tidak dipakai proses ini.
 
@@ -170,7 +172,7 @@ Semua 3.806 pesanan reseller memakai CARGO TRANSPORT 5. Empat metode lain (XRQ -
 
 **Grain:** satu hari. **Baris:** 2.192 (2.191 hari dari 2010-01-01 sampai 2015-12-31, ditambah baris -1). **Natural key unik:** `tanggal` (UNIQUE).
 
-Dipasang dari `sql/dim_tanggal_mysql.sql` (salinan persis skrip dosen, versi 1.0, butuh MySQL 8.0+ karena memakai recursive CTE). Skrip ini **tidak boleh diubah**. Tabel dipakai tiga kali oleh fakta (role-playing): tanggal pesan, tanggal jatuh tempo, dan tanggal kirim.
+Dibuat di dalam `sql/ddl.sql` (bagian 2.0). Struktur 12 kolom, komentar tabel, isi, dan baris -1 sama dengan skrip dosen `sql/dim_tanggal_mysql.sql` (**versi 1.0**). Skrip dosen memakai recursive CTE dan `cte_max_recursion_depth` (butuh MySQL 8.0+), sedangkan di `ddl.sql` hari dibangkitkan dengan gabungan angka 0 sampai 9 agar jalan di MariaDB (XAMPP). Hasilnya sama (2.192 baris). Struktur dan isi tabel ini **tidak boleh diubah**. Tabel dipakai tiga kali oleh fakta (role-playing): tanggal pesan, tanggal jatuh tempo, dan tanggal kirim.
 
 | Kolom | Tipe | Arti | Contoh (20130315) | Catatan |
 |-------|------|------|-------------------|---------|

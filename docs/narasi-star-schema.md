@@ -223,7 +223,7 @@ Satu baris = satu mata uang (105 di sumber, ditambah baris -1). Pesanan reseller
 
 ### 4.8 `dim_metode_kirim`: dikirim dengan apa?
 
-Satu baris = satu metode kirim (5 di sumber, ditambah baris -1). Seluruh 3.806 pesanan reseller memakai CARGO TRANSPORT 5 (tarif dasar 8,99 dan 1,49 per kg). Empat metode lain dimuat supaya dimensi sama dengan tim lain, tetapi tidak dipakai proses ini.
+Satu baris = satu metode kirim (5 di sumber, ditambah baris -1). Seluruh 3.806 pesanan reseller memakai CARGO TRANSPORT 5 (tarif dasar 8,99 dan 1,49 per pound). Empat metode lain dimuat supaya dimensi sama dengan tim lain, tetapi tidak dipakai proses ini.
 
 ---
 

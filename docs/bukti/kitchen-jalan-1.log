@@ -1,0 +1,195 @@
+DEBUG: Using PENTAHO_JAVA_HOME
+DEBUG: _PENTAHO_JAVA_HOME=C:\Users\Lenovo\AppData\Local\Programs\Eclipse Adoptium\jdk-11.0.32.101-hotspot
+DEBUG: _PENTAHO_JAVA=C:\Users\Lenovo\AppData\Local\Programs\Eclipse Adoptium\jdk-11.0.32.101-hotspot\bin\java.exe
+
+C:\Pentaho\Pentaho2\pdi-ce-9.4.0.0-343\data-integration>"C:\Users\Lenovo\AppData\Local\Programs\Eclipse Adoptium\jdk-11.0.32.101-hotspot\bin\java.exe" --add-opens java.base/java.net=ALL-UNNAMED --add-opens java.base/java.lang=ALL-UNNAMED --add-opens java.base/sun.net.www.protocol.jar=ALL-UNNAMED  "-Xms1024m" "-Xmx2048m" "-Djava.library.path=libswt\win64;/bin"  -Djava.locale.providers=COMPAT,SPI "-DKETTLE_HOME=" "-DKETTLE_REPOSITORY=" "-DKETTLE_USER=" "-DKETTLE_PASSWORD=" "-DKETTLE_PLUGIN_PACKAGES=" "-DKETTLE_LOG_SIZE_LIMIT=" "-DKETTLE_JNDI_ROOT=" -jar launcher\launcher.jar -lib ..\libswt\win64  -main org.pentaho.di.kitchen.Kitchen -initialDir "C:\Pentaho\Pentaho2\pdi-ce-9.4.0.0-343\data-integration"\ /file:"C:\KULIAH\Semester 7\DATA WAREHOUSE & OLAP\baru4\etl\job_utama.kjb" /level:Basic 
+2026/11/23 08:59:04 - Kitchen - Logging is at level : Basic
+2026/11/23 08:59:04 - Kitchen - Start of run.
+2026/11/23 08:59:06 - job_utama - Start of job execution
+2026/11/23 08:59:07 - job_utama - Starting entry [Ekstrak ke staging]
+2026/11/23 08:59:07 - Ekstrak ke staging - Using run configuration [Pentaho local]
+2026/11/23 08:59:07 - t01_ekstrak - Dispatching started for transformation [t01_ekstrak]
+Loading class `com.mysql.jdbc.Driver'. This is deprecated. The new driver class is `com.mysql.cj.jdbc.Driver'. The driver is automatically registered via the SPI and manual loading of the driver class is generally unnecessary.
+2026/11/23 08:59:07 - Output stg_currencyrate.0 - Connected to database [dw_kelompok_7] (commit=1000)
+2026/11/23 08:59:07 - Output stg_specialoffer.0 - Connected to database [dw_kelompok_7] (commit=1000)
+2026/11/23 08:59:07 - Output stg_countryregion.0 - Connected to database [dw_kelompok_7] (commit=1000)
+2026/11/23 08:59:07 - Output stg_stateprovince.0 - Connected to database [dw_kelompok_7] (commit=1000)
+2026/11/23 08:59:07 - Output stg_address.0 - Connected to database [dw_kelompok_7] (commit=1000)
+2026/11/23 08:59:07 - Output stg_productlistpricehistory.0 - Connected to database [dw_kelompok_7] (commit=1000)
+2026/11/23 08:59:07 - Output stg_store.0 - Connected to database [dw_kelompok_7] (commit=1000)
+2026/11/23 08:59:07 - Output stg_salesterritory.0 - Connected to database [dw_kelompok_7] (commit=1000)
+2026/11/23 08:59:07 - Output stg_salesperson.0 - Connected to database [dw_kelompok_7] (commit=1000)
+2026/11/23 08:59:07 - Output stg_shipmethod.0 - Connected to database [dw_kelompok_7] (commit=1000)
+2026/11/23 08:59:07 - Output stg_businessentityaddress.0 - Connected to database [dw_kelompok_7] (commit=1000)
+2026/11/23 08:59:07 - Output stg_salesorderdetail.0 - Connected to database [dw_kelompok_7] (commit=1000)
+2026/11/23 08:59:07 - Output stg_productcategory.0 - Connected to database [dw_kelompok_7] (commit=1000)
+2026/11/23 08:59:07 - Output stg_person.0 - Connected to database [dw_kelompok_7] (commit=1000)
+2026/11/23 08:59:07 - Output stg_salesorderheader.0 - Connected to database [dw_kelompok_7] (commit=1000)
+2026/11/23 08:59:07 - Output stg_productsubcategory.0 - Connected to database [dw_kelompok_7] (commit=1000)
+2026/11/23 08:59:07 - Output stg_productcosthistory.0 - Connected to database [dw_kelompok_7] (commit=1000)
+2026/11/23 08:59:07 - Output stg_currency.0 - Connected to database [dw_kelompok_7] (commit=1000)
+2026/11/23 08:59:07 - Output stg_customer.0 - Connected to database [dw_kelompok_7] (commit=1000)
+2026/11/23 08:59:07 - Output stg_employee.0 - Connected to database [dw_kelompok_7] (commit=1000)
+2026/11/23 08:59:07 - Output stg_product.0 - Connected to database [dw_kelompok_7] (commit=1000)
+2026/11/23 08:59:07 - Output stg_salesterritoryhistory.0 - Connected to database [dw_kelompok_7] (commit=1000)
+2026/11/23 08:59:07 - Input purchasing_shipmethod.0 - Finished reading query, closing connection
+2026/11/23 08:59:07 - Input production_productcategory.0 - Finished reading query, closing connection
+2026/11/23 08:59:07 - Input sales_salesperson.0 - Finished reading query, closing connection
+2026/11/23 08:59:07 - Input sales_salesterritory.0 - Finished reading query, closing connection
+2026/11/23 08:59:07 - Input production_productsubcategory.0 - Finished reading query, closing connection
+2026/11/23 08:59:07 - Input sales_salesterritoryhistory.0 - Finished reading query, closing connection
+2026/11/23 08:59:07 - Input sales_specialoffer.0 - Finished reading query, closing connection
+2026/11/23 08:59:07 - Input sales_salesperson.0 - Finished processing (I=17, O=0, R=0, W=17, U=0, E=0)
+2026/11/23 08:59:07 - Input person_countryregion.0 - Finished reading query, closing connection
+2026/11/23 08:59:07 - Input sales_currency.0 - Finished reading query, closing connection
+2026/11/23 08:59:07 - Input humanresources_employee.0 - Finished reading query, closing connection
+2026/11/23 08:59:07 - Input production_productcategory.0 - Finished processing (I=4, O=0, R=0, W=4, U=0, E=0)
+2026/11/23 08:59:07 - Input sales_specialoffer.0 - Finished processing (I=16, O=0, R=0, W=16, U=0, E=0)
+2026/11/23 08:59:07 - Input sales_salesterritory.0 - Finished processing (I=10, O=0, R=0, W=10, U=0, E=0)
+2026/11/23 08:59:07 - Input production_productsubcategory.0 - Finished processing (I=37, O=0, R=0, W=37, U=0, E=0)
+2026/11/23 08:59:07 - Input sales_salesterritoryhistory.0 - Finished processing (I=17, O=0, R=0, W=17, U=0, E=0)
+2026/11/23 08:59:07 - Input purchasing_shipmethod.0 - Finished processing (I=5, O=0, R=0, W=5, U=0, E=0)
+2026/11/23 08:59:07 - Input person_countryregion.0 - Finished processing (I=238, O=0, R=0, W=238, U=0, E=0)
+2026/11/23 08:59:07 - Input sales_currency.0 - Finished processing (I=105, O=0, R=0, W=105, U=0, E=0)
+2026/11/23 08:59:07 - Input humanresources_employee.0 - Finished processing (I=290, O=0, R=0, W=290, U=0, E=0)
+2026/11/23 08:59:07 - Input person_stateprovince.0 - Finished reading query, closing connection
+2026/11/23 08:59:07 - Input person_stateprovince.0 - Finished processing (I=181, O=0, R=0, W=181, U=0, E=0)
+2026/11/23 08:59:07 - Input sales_store.0 - Finished reading query, closing connection
+2026/11/23 08:59:07 - Input sales_store.0 - Finished processing (I=701, O=0, R=0, W=701, U=0, E=0)
+2026/11/23 08:59:07 - Input production_productcosthistory.0 - Finished reading query, closing connection
+2026/11/23 08:59:07 - Input production_productlistpricehistory.0 - Finished reading query, closing connection
+2026/11/23 08:59:07 - Input production_productlistpricehistory.0 - Finished processing (I=395, O=0, R=0, W=395, U=0, E=0)
+2026/11/23 08:59:07 - Input production_productcosthistory.0 - Finished processing (I=395, O=0, R=0, W=395, U=0, E=0)
+2026/11/23 08:59:07 - Output stg_shipmethod.0 - Finished processing (I=0, O=5, R=5, W=5, U=0, E=0)
+2026/11/23 08:59:07 - Input production_product.0 - Finished reading query, closing connection
+2026/11/23 08:59:07 - Input production_product.0 - Finished processing (I=504, O=0, R=0, W=504, U=0, E=0)
+2026/11/23 08:59:07 - Output stg_productcategory.0 - Finished processing (I=0, O=4, R=4, W=4, U=0, E=0)
+2026/11/23 08:59:07 - Output stg_salesperson.0 - Finished processing (I=0, O=17, R=17, W=17, U=0, E=0)
+2026/11/23 08:59:07 - Output stg_salesterritory.0 - Finished processing (I=0, O=10, R=10, W=10, U=0, E=0)
+2026/11/23 08:59:07 - Output stg_specialoffer.0 - Finished processing (I=0, O=16, R=16, W=16, U=0, E=0)
+2026/11/23 08:59:07 - Output stg_salesterritoryhistory.0 - Finished processing (I=0, O=17, R=17, W=17, U=0, E=0)
+2026/11/23 08:59:07 - Output stg_productsubcategory.0 - Finished processing (I=0, O=37, R=37, W=37, U=0, E=0)
+2026/11/23 08:59:07 - Output stg_currency.0 - Finished processing (I=0, O=105, R=105, W=105, U=0, E=0)
+2026/11/23 08:59:08 - Output stg_stateprovince.0 - Finished processing (I=0, O=181, R=181, W=181, U=0, E=0)
+2026/11/23 08:59:08 - Output stg_productlistpricehistory.0 - Finished processing (I=0, O=395, R=395, W=395, U=0, E=0)
+2026/11/23 08:59:08 - Output stg_productcosthistory.0 - Finished processing (I=0, O=395, R=395, W=395, U=0, E=0)
+2026/11/23 08:59:08 - Output stg_employee.0 - Finished processing (I=0, O=290, R=290, W=290, U=0, E=0)
+2026/11/23 08:59:08 - Output stg_countryregion.0 - Finished processing (I=0, O=238, R=238, W=238, U=0, E=0)
+2026/11/23 08:59:08 - Output stg_product.0 - Finished processing (I=0, O=504, R=504, W=504, U=0, E=0)
+2026/11/23 08:59:08 - Output stg_store.0 - Finished processing (I=0, O=701, R=701, W=701, U=0, E=0)
+2026/11/23 08:59:09 - Input sales_currencyrate.0 - Finished reading query, closing connection
+2026/11/23 08:59:09 - Input sales_currencyrate.0 - Finished processing (I=13532, O=0, R=0, W=13532, U=0, E=0)
+2026/11/23 08:59:09 - Input person_businessentityaddress.0 - Finished reading query, closing connection
+2026/11/23 08:59:09 - Input person_businessentityaddress.0 - Finished processing (I=19614, O=0, R=0, W=19614, U=0, E=0)
+2026/11/23 08:59:09 - Input person_address.0 - Finished reading query, closing connection
+2026/11/23 08:59:09 - Input person_address.0 - Finished processing (I=19614, O=0, R=0, W=19614, U=0, E=0)
+2026/11/23 08:59:09 - Input person_person.0 - Finished reading query, closing connection
+2026/11/23 08:59:09 - Input person_person.0 - Finished processing (I=19972, O=0, R=0, W=19972, U=0, E=0)
+2026/11/23 08:59:10 - Input sales_customer.0 - Finished reading query, closing connection
+2026/11/23 08:59:10 - Input sales_customer.0 - Finished processing (I=19820, O=0, R=0, W=19820, U=0, E=0)
+2026/11/23 08:59:10 - Output stg_businessentityaddress.0 - Finished processing (I=0, O=19614, R=19614, W=19614, U=0, E=0)
+2026/11/23 08:59:11 - Output stg_address.0 - Finished processing (I=0, O=19614, R=19614, W=19614, U=0, E=0)
+2026/11/23 08:59:11 - Output stg_person.0 - Finished processing (I=0, O=19972, R=19972, W=19972, U=0, E=0)
+2026/11/23 08:59:11 - Output stg_currencyrate.0 - Finished processing (I=0, O=13532, R=13532, W=13532, U=0, E=0)
+2026/11/23 08:59:12 - Output stg_customer.0 - Finished processing (I=0, O=19820, R=19820, W=19820, U=0, E=0)
+2026/11/23 08:59:12 - Input sales_salesorderheader.0 - Finished reading query, closing connection
+2026/11/23 08:59:12 - Input sales_salesorderheader.0 - Finished processing (I=31465, O=0, R=0, W=31465, U=0, E=0)
+2026/11/23 08:59:13 - Output stg_salesorderheader.0 - Finished processing (I=0, O=31465, R=31465, W=31465, U=0, E=0)
+2026/11/23 08:59:16 - Input sales_salesorderdetail.0 - linenr 50000
+2026/11/23 08:59:16 - Output stg_salesorderdetail.0 - linenr 50000
+2026/11/23 08:59:19 - Input sales_salesorderdetail.0 - linenr 100000
+2026/11/23 08:59:20 - Output stg_salesorderdetail.0 - linenr 100000
+2026/11/23 08:59:21 - Input sales_salesorderdetail.0 - Finished reading query, closing connection
+2026/11/23 08:59:21 - Input sales_salesorderdetail.0 - Finished processing (I=121317, O=0, R=0, W=121317, U=0, E=0)
+2026/11/23 08:59:22 - Output stg_salesorderdetail.0 - Finished processing (I=0, O=121317, R=121317, W=121317, U=0, E=0)
+2026/11/23 08:59:22 - job_utama - Starting entry [Bersihkan DW]
+2026/11/23 08:59:37 - job_utama - Starting entry [Dimensi produk]
+2026/11/23 08:59:37 - Dimensi produk - Using run configuration [Pentaho local]
+2026/11/23 08:59:37 - t02_dim_produk - Dispatching started for transformation [t02_dim_produk]
+2026/11/23 08:59:37 - Output dim_produk.0 - Connected to database [dw_kelompok_7] (commit=1000)
+2026/11/23 08:59:37 - Input dim_produk.0 - Finished reading query, closing connection
+2026/11/23 08:59:37 - Input dim_produk.0 - Finished processing (I=606, O=0, R=0, W=606, U=0, E=0)
+2026/11/23 08:59:37 - Output dim_produk.0 - Finished processing (I=0, O=606, R=606, W=606, U=0, E=0)
+2026/11/23 08:59:37 - job_utama - Starting entry [Dimensi reseller]
+2026/11/23 08:59:37 - Dimensi reseller - Using run configuration [Pentaho local]
+2026/11/23 08:59:37 - t03_dim_reseller - Dispatching started for transformation [t03_dim_reseller]
+2026/11/23 08:59:37 - Output dim_reseller.0 - Connected to database [dw_kelompok_7] (commit=1000)
+2026/11/23 08:59:39 - Input dim_reseller.0 - Finished reading query, closing connection
+2026/11/23 08:59:39 - Input dim_reseller.0 - Finished processing (I=701, O=0, R=0, W=701, U=0, E=0)
+2026/11/23 08:59:39 - Output dim_reseller.0 - Finished processing (I=0, O=701, R=701, W=701, U=0, E=0)
+2026/11/23 08:59:39 - job_utama - Starting entry [Dimensi sales person]
+2026/11/23 08:59:39 - Dimensi sales person - Using run configuration [Pentaho local]
+2026/11/23 08:59:39 - t04_dim_sales_person - Dispatching started for transformation [t04_dim_sales_person]
+2026/11/23 08:59:39 - Output dim_sales_person.0 - Connected to database [dw_kelompok_7] (commit=1000)
+2026/11/23 08:59:39 - Input dim_sales_person.0 - Finished reading query, closing connection
+2026/11/23 08:59:39 - Input dim_sales_person.0 - Finished processing (I=20, O=0, R=0, W=20, U=0, E=0)
+2026/11/23 08:59:39 - Output dim_sales_person.0 - Finished processing (I=0, O=20, R=20, W=20, U=0, E=0)
+2026/11/23 08:59:39 - job_utama - Starting entry [Dimensi promosi]
+2026/11/23 08:59:39 - Dimensi promosi - Using run configuration [Pentaho local]
+2026/11/23 08:59:39 - t05_dim_promosi - Dispatching started for transformation [t05_dim_promosi]
+2026/11/23 08:59:39 - Output dim_promosi.0 - Connected to database [dw_kelompok_7] (commit=1000)
+2026/11/23 08:59:39 - Input dim_promosi.0 - Finished reading query, closing connection
+2026/11/23 08:59:39 - Input dim_promosi.0 - Finished processing (I=16, O=0, R=0, W=16, U=0, E=0)
+2026/11/23 08:59:39 - Output dim_promosi.0 - Finished processing (I=0, O=16, R=16, W=16, U=0, E=0)
+2026/11/23 08:59:39 - job_utama - Starting entry [Dimensi wilayah]
+2026/11/23 08:59:39 - Dimensi wilayah - Using run configuration [Pentaho local]
+2026/11/23 08:59:39 - t06_dim_wilayah - Dispatching started for transformation [t06_dim_wilayah]
+2026/11/23 08:59:39 - Output dim_wilayah.0 - Connected to database [dw_kelompok_7] (commit=1000)
+2026/11/23 08:59:39 - Input dim_wilayah.0 - Finished reading query, closing connection
+2026/11/23 08:59:39 - Input dim_wilayah.0 - Finished processing (I=10, O=0, R=0, W=10, U=0, E=0)
+2026/11/23 08:59:39 - Output dim_wilayah.0 - Finished processing (I=0, O=10, R=10, W=10, U=0, E=0)
+2026/11/23 08:59:39 - job_utama - Starting entry [Dimensi mata uang]
+2026/11/23 08:59:39 - Dimensi mata uang - Using run configuration [Pentaho local]
+2026/11/23 08:59:39 - t07_dim_mata_uang - Dispatching started for transformation [t07_dim_mata_uang]
+2026/11/23 08:59:39 - Output dim_mata_uang.0 - Connected to database [dw_kelompok_7] (commit=1000)
+2026/11/23 08:59:39 - Input dim_mata_uang.0 - Finished reading query, closing connection
+2026/11/23 08:59:39 - Input dim_mata_uang.0 - Finished processing (I=105, O=0, R=0, W=105, U=0, E=0)
+2026/11/23 08:59:39 - Output dim_mata_uang.0 - Finished processing (I=0, O=105, R=105, W=105, U=0, E=0)
+2026/11/23 08:59:39 - job_utama - Starting entry [Dimensi metode kirim]
+2026/11/23 08:59:39 - Dimensi metode kirim - Using run configuration [Pentaho local]
+2026/11/23 08:59:39 - t08_dim_metode_kirim - Dispatching started for transformation [t08_dim_metode_kirim]
+2026/11/23 08:59:39 - Output dim_metode_kirim.0 - Connected to database [dw_kelompok_7] (commit=1000)
+2026/11/23 08:59:39 - Input dim_metode_kirim.0 - Finished reading query, closing connection
+2026/11/23 08:59:39 - Input dim_metode_kirim.0 - Finished processing (I=5, O=0, R=0, W=5, U=0, E=0)
+2026/11/23 08:59:39 - Output dim_metode_kirim.0 - Finished processing (I=0, O=5, R=5, W=5, U=0, E=0)
+2026/11/23 08:59:39 - job_utama - Starting entry [Fakta penjualan reseller]
+2026/11/23 08:59:39 - Fakta penjualan reseller - Using run configuration [Pentaho local]
+2026/11/23 08:59:39 - t10_fact_penjualan_reseller - Dispatching started for transformation [t10_fact_penjualan_reseller]
+2026/11/23 08:59:39 - Output fact_penjualan_reseller.0 - Connected to database [dw_kelompok_7] (commit=1000)
+2026/11/23 08:59:54 - Input fakta dari staging.0 - linenr 50000
+2026/11/23 08:59:58 - Lookup produk.0 - linenr 50000
+2026/11/23 08:59:58 - Lookup reseller.0 - linenr 50000
+2026/11/23 08:59:58 - Lookup sales person.0 - linenr 50000
+2026/11/23 08:59:58 - Lookup promosi.0 - linenr 50000
+2026/11/23 08:59:58 - Lookup wilayah.0 - linenr 50000
+2026/11/23 08:59:58 - Lookup mata uang.0 - linenr 50000
+2026/11/23 08:59:58 - Lookup metode kirim.0 - linenr 50000
+2026/11/23 08:59:58 - Hitung total biaya produk.0 - Linenr 50000
+2026/11/23 08:59:58 - Input fakta dari staging.0 - Finished reading query, closing connection
+2026/11/23 08:59:58 - Input fakta dari staging.0 - Finished processing (I=60919, O=0, R=0, W=60919, U=0, E=0)
+2026/11/23 08:59:58 - Output fact_penjualan_reseller.0 - linenr 50000
+2026/11/23 09:00:01 - Lookup produk.0 - Finished processing (I=60919, O=0, R=60919, W=60919, U=0, E=0)
+2026/11/23 09:00:01 - Lookup reseller.0 - Finished processing (I=635, O=0, R=60919, W=60919, U=0, E=0)
+2026/11/23 09:00:01 - Lookup sales person.0 - Finished processing (I=60919, O=0, R=60919, W=60919, U=0, E=0)
+2026/11/23 09:00:01 - Lookup promosi.0 - Finished processing (I=12, O=0, R=60919, W=60919, U=0, E=0)
+2026/11/23 09:00:01 - Lookup wilayah.0 - Finished processing (I=10, O=0, R=60919, W=60919, U=0, E=0)
+2026/11/23 09:00:01 - Lookup mata uang.0 - Finished processing (I=5, O=0, R=60919, W=60919, U=0, E=0)
+2026/11/23 09:00:01 - Lookup metode kirim.0 - Finished processing (I=1, O=0, R=60919, W=60919, U=0, E=0)
+2026/11/23 09:00:01 - Hitung total biaya produk.0 - Finished processing (I=0, O=0, R=60919, W=60919, U=0, E=0)
+2026/11/23 09:00:02 - Output fact_penjualan_reseller.0 - Finished processing (I=0, O=60919, R=60919, W=60919, U=0, E=0)
+2026/11/23 09:00:02 - job_utama - Starting entry [Success]
+2026/11/23 09:00:02 - job_utama - Finished job entry [Success] (result=[true])
+2026/11/23 09:00:02 - job_utama - Finished job entry [Fakta penjualan reseller] (result=[true])
+2026/11/23 09:00:02 - job_utama - Finished job entry [Dimensi metode kirim] (result=[true])
+2026/11/23 09:00:02 - job_utama - Finished job entry [Dimensi mata uang] (result=[true])
+2026/11/23 09:00:02 - job_utama - Finished job entry [Dimensi wilayah] (result=[true])
+2026/11/23 09:00:02 - job_utama - Finished job entry [Dimensi promosi] (result=[true])
+2026/11/23 09:00:02 - job_utama - Finished job entry [Dimensi sales person] (result=[true])
+2026/11/23 09:00:02 - job_utama - Finished job entry [Dimensi reseller] (result=[true])
+2026/11/23 09:00:02 - job_utama - Finished job entry [Dimensi produk] (result=[true])
+2026/11/23 09:00:02 - job_utama - Finished job entry [Bersihkan DW] (result=[true])
+2026/11/23 09:00:02 - job_utama - Finished job entry [Ekstrak ke staging] (result=[true])
+2026/11/23 09:00:02 - job_utama - Job execution finished
+2026/11/23 09:00:02 - Kitchen - Finished!
+2026/11/23 09:00:02 - Kitchen - Start=2026/11/23 08:59:06.959, Stop=2026/11/23 09:00:02.472
+2026/11/23 09:00:02 - Kitchen - Processing ended after 55 seconds.
