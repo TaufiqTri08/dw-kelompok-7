@@ -96,8 +96,8 @@ Screenshot bagian B, C, D, E, dan F (`rekon-jalan-1*.png`, `rekon-jalan-2*.png`,
 
 | Nama | Peran | Yang dikerjakan pekan ini | Bukti commit |
 |------|-------|---------------------------|--------------|
-| Anggoro Adit H | Project Manager | Menyusun `laporan/pekan-13.md` bagian 1 sampai 6 dan merapikan `docs/bukti/README.md` | — |
-| Taufiq Tri W | Data Modeler | Menyelaraskan `sql/ddl.sql` (`dim_tanggal` bagian 2.0, `tarif_per_lb`), kamus data, mapping, bus matrix, dan ERD | — |
-| Riki Audy Bin G | ETL Developer | Menjalankan `sql/ddl.sql` dua kali, `sql/ddl_staging.sql`, job ETL di Spoon, dua jalan Kitchen, dan mengisi hasil rekonsiliasi | — |
-| Chandra Febryan Saputra | OLAP Developer | Menguji `sql/rekonsiliasi.sql` bagian A sampai F dan menyiapkan rencana cube pekan 13 | — |
-| Zaky | Dashboard Developer | Mengambil bukti tangkapan layar `ddl-jalan-dua-kali.png`, `dim-tanggal-pemeriksaan.png`, `stg-vs-sumber.png`, dan `rekon-jalan-*.png` | — |
+| Anggoro Adit H | Project Manager | Menyusun `laporan/pekan-13.md` bagian 1 sampai 6 dan merapikan `docs/bukti/README.md` | `f485f8c` |
+| Taufiq Tri W | Data Modeler | Menyelaraskan `sql/ddl.sql` (`dim_tanggal` bagian 2.0, `tarif_per_lb`), kamus data, mapping, bus matrix, dan ERD | `f485f8c` |
+| Riki Audy Bin G | ETL Developer | Menjalankan `sql/ddl.sql` dua kali, `sql/ddl_staging.sql`, job ETL di Spoon, dua jalan Kitchen, dan mengisi hasil rekonsiliasi | `f485f8c` |
+| Chandra Febryan Saputra | OLAP Developer | Menguji `sql/rekonsiliasi.sql` bagian A sampai F dan menyiapkan rencana cube pekan 13 | `f485f8c` |
+| Zaky | Dashboard Developer | Mengambil bukti tangkapan layar `ddl-jalan-dua-kali.png`, `dim-tanggal-pemeriksaan.png`, `stg-vs-sumber.png`, dan `rekon-jalan-*.png` | `f485f8c` |
