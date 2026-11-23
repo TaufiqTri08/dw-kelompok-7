@@ -76,13 +76,8 @@ Screenshot bagian B, C, D, E, dan F (`rekon-jalan-1*.png`, `rekon-jalan-2*.png`,
 - Job ETL dijalankan dan diuji di laptop Riki Audy Bin G (Windows, XAMPP/MariaDB 10.4, Pentaho Data Integration 9.4). Chandra Febryan Saputra memeriksa hasil rekonsiliasi terhadap angka acuan di `docs/mapping.md` bagian 5.
 - Angka di laporan ini berasal dari dua jalan Kitchen berturut-turut pada 2026-11-23 pukul 08:59 dan 09:02. Sidik jari fakta identik di kedua jalan (131754231471317), sehingga data yang dibandingkan benar-benar hasil yang sama.
 
-## 6. Keputusan yang butuh persetujuan sponsor
-1. **Nama kolom `tarif_per_lb` pada `dim_metode_kirim` (CR-01).** Status: diajukan, menunggu keputusan sponsor (`docs/perubahan/CR-01.md`). Kalau ditolak, ETL memakai `etl/alternatif-cr01-ditolak/t08_dim_metode_kirim.ktr` (kolom `tarif_per_kg`).
-2. **Pengisian ulang penuh setiap job dijalankan** (kosongkan dulu, lalu isi) untuk dimensi dan fakta. Dipilih karena data sumber tidak berubah dan lebih mudah dibuktikan. Perubahan data sumber di masa depan membutuhkan strategi tambahan (muat sebagian), yang belum dikerjakan.
-3. **Filter pesanan reseller berada di langkah fakta**, bukan di staging, supaya jumlah baris sumber dan staging sama (butir 2 di bagian 4).
-4. **Baris -1 tetap di semua dimensi** dan tidak ikut dihapus saat job mengosongkan DW.
 
-## 7. Rencana pekan depan
+## 6. Rencana pekan depan
 | Target | Penanggung jawab |
 |--------|------------------|
 | `olap/schema.xml`: schema Mondrian sesuai `docs/desain-cube-dashboard.md` (cube `Penjualan Reseller`, dimensi Waktu lewat `DimensionUsage`, minimal satu calculated member) | Chandra Febryan Saputra (OLAP Developer) |
@@ -91,7 +86,7 @@ Screenshot bagian B, C, D, E, dan F (`rekon-jalan-1*.png`, `rekon-jalan-2*.png`,
 | Kerangka web dashboard dari wireframe | Zaky (Dashboard Developer) |
 | Perbaiki selisih atau galat yang tercatat di bagian 2 dan 4 | Riki Audy Bin G (ETL Developer), Taufiq Tri W (Data Modeler) |
 
-## 8. Kontribusi anggota
+## 7. Kontribusi anggota
 
 | Nama | Peran | Yang dikerjakan pekan ini | Bukti commit |
 |------|-------|---------------------------|--------------|
