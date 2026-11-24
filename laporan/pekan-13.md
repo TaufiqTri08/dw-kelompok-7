@@ -11,7 +11,7 @@ Status        : Hijau
 | 2. Transformasi tiap dimensi: satu file .ktr per dimensi. Aturan NULL sesuai dokumen mapping. | Selesai | https://github.com/TaufiqTri08/dw-kelompok-7/tree/fd2cfebc3a23d60bf3619439c52d8253fc1084e1/etl |
 | 3. Minimal satu dimensi SCD tipe 2: tunjukkan satu produk yang punya lebih dari satu versi. | Selesai | https://github.com/TaufiqTri08/dw-kelompok-7/blob/fd2cfebc3a23d60bf3619439c52d8253fc1084e1/docs/bukti/scd2-versi.png |
 | 4. Transformasi fakta: dengan Database lookup ke setiap dimensi dan default -1. | Selesai |https://github.com/TaufiqTri08/dw-kelompok-7/blob/fd2cfebc3a23d60bf3619439c52d8253fc1084e1/docs/bukti/rekon-jalan-1.png |
-| 5. `etl/job_utama.kjb`: ekstrak, kosongkan, dimensi, fakta. Bisa dijalankan dengan Kitchen dari terminal. | Selesai | https://github.com/TaufiqTri08/dw-kelompok-7/blob/fd2cfebc3a23d60bf3619439c52d8253fc1084e1/docs/bukti/job-spoon.png |
+| 5. `etl/job_utama.kjb`: ekstrak, kosongkan, dimensi, fakta. Bisa dijalankan dengan Kitchen dari terminal. | Selesai | https://github.com/TaufiqTri08/dw-kelompok-7/blob/main/docs/bukti/kitchen-terminal.png |
 | 6. Rekonsiliasi: hasil query rekonsiliasi setelah job dijalankan dua kali berturut-turut. | Selesai | https://github.com/TaufiqTri08/dw-kelompok-7/blob/fd2cfebc3a23d60bf3619439c52d8253fc1084e1/docs/bukti/rekon-jalan-2-lanjutan.png |
 | 7. Laporan pekan 13: lampirkan log Kitchen dan hasil rekonsiliasi. | Selesai | https://github.com/TaufiqTri08/dw-kelompok-7/blob/fd2cfebc3a23d60bf3619439c52d8253fc1084e1/docs/bukti/kitchen-jalan-2.log |
 
