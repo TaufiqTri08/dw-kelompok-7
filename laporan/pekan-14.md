@@ -8,7 +8,7 @@ Status        : Hijau
 | Target pekan ini | Status | Bukti (tautan file, commit, tangkapan layar) |
 |------------------|--------|-----------------------------------------------|
 | 1. `olap/schema.xml` sesuai tabel desain cube pekan 10. Schema Workbench tidak menampilkan elemen merah. | Selesai | https://github.com/TaufiqTri08/dw-kelompok-7/blob/743172313e2b3a3d76c5b30e6d4a5530daec96bf/docs/bukti/psw-schema-2.png |
-| 2. Dimensi Waktu lewat DimensionUsage di tingkat Schema, bukan di dalam cube. | Selesai | https://github.com/TaufiqTri08/dw-kelompok 7/blob/743172313e2b3a3d76c5b30e6d4a5530daec96bf/docs/bukti/psw-schema-3.png |
+| 2. Dimensi Waktu lewat DimensionUsage di tingkat Schema, bukan di dalam cube. | Selesai | https://github.com/TaufiqTri08/dw-kelompok-7/blob/743172313e2b3a3d76c5b30e6d4a5530daec96bf/docs/bukti/psw-schema-3.png |
 | 3. Minimal satu calculated member. | Selesai | https://github.com/TaufiqTri08/dw-kelompok-7/blob/743172313e2b3a3d76c5b30e6d4a5530daec96bf/docs/bukti/psw-calculated-member.png |
 | 4. Minimal 5 query MDX di `olap/query.mdx`, tiap query diberi nomor pertanyaan bisnis. | Selesai | https://github.com/TaufiqTri08/dw-kelompok-7/blob/743172313e2b3a3d76c5b30e6d4a5530daec96bf/olap/query.mdx |
 | 5. Bukti MDX sama dengan SQL: tangkapan layar hasil MDX dan SQL pembanding tiap query. | Selesai | https://github.com/TaufiqTri08/dw-kelompok-7/blob/743172313e2b3a3d76c5b30e6d4a5530daec96bf/docs/bukti/mdx-p1.png |
@@ -45,16 +45,8 @@ Selisih atau galat: tidak ada pada baris yang dibandingkan. Selisih 0,03 atau ku
 | 1 | Tautan unduhan Schema Workbench versi lama sudah tidak aktif (404). | Memakai `psw-ce-9.4.0.0-343.zip` dari mirror GitHub (`ambientelivre/legacy-pentaho-ce`), isinya diperiksa sebelum dipakai. Versinya sama dengan PDI 9.4. | Selesai |
 | 2 | MySQL XAMPP berhenti dan tidak mau menyala lagi (tabel sistem `mysql\proxies_priv` rusak), sehingga koneksi dari Schema Workbench dan JPivot gagal. | Tabel diperbaiki dengan `aria_chk -r mysql\proxies_priv` di `C:\xampp\mysql\data`, log di `mysql_error.log` dibaca, lalu MySQL dinyalakan ulang. Pencegahan: MySQL dihentikan lewat panel XAMPP sebelum jendela ditutup. | Selesai |
 
-## 5. Kendala tim
 
-
-## 6. Keputusan yang butuh persetujuan sponsor
-
-
-## 7. Pertanyaan bisnis yang belum bisa dijawab cube
-
-
-## 8. Rencana pekan depan
+## 5. Rencana pekan depan
 | Target | Penanggung jawab |
 |--------|------------------|
 | Mengambil dua tangkapan layar tambahan Schema Workbench (`psw-dimensionusage-pesan.png`, `psw-schema-salesperson.png`) dan mencatat nama driver JDBC di bagian 3 | Chandra Febryan Saputra (OLAP Developer) |
@@ -62,7 +54,7 @@ Selisih atau galat: tidak ada pada baris yang dibandingkan. Selisih 0,03 atau ku
 | Mengulang SQL pembanding di database laptop masing-masing dan memeriksa angka bagian 2 | Riki Audy Bin G (ETL Developer), Taufiq Tri W (Data Modeler) |
 | Tindak lanjut pertumbuhan kuartal dan catatan P2 2012 di dashboard | Anggoro Adit H (Project Manager) |
 
-## 9. Kontribusi anggota
+## 6. Kontribusi anggota
 Dibagi menurut enam tugas pekan 13 (tugas 1 sampai 5: schema, query MDX, dan bukti MDX sama dengan SQL; tugas 6: laporan ini).
 
 | Nama | Peran | Yang dikerjakan pekan ini | Bukti commit |
