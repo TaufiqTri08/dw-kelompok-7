@@ -1,0 +1,156 @@
+<Schema name="Penjualan Reseller">
+  <Dimension type="TimeDimension" visible="true" highCardinality="false" name="Tanggal">
+    <Hierarchy visible="true" hasAll="true" allMemberName="Semua Tanggal" primaryKey="tanggal_key">
+      <Table name="dim_tanggal">
+      </Table>
+      <Level name="Tahun" visible="true" column="tahun" type="Numeric" uniqueMembers="true" levelType="TimeYears" hideMemberIf="Never">
+      </Level>
+      <Level name="Kuartal" visible="true" column="kuartal" type="Numeric" uniqueMembers="false" levelType="TimeQuarters" hideMemberIf="Never">
+      </Level>
+      <Level name="Bulan" visible="true" column="bulan" nameColumn="nama_bulan" ordinalColumn="bulan" type="Numeric" uniqueMembers="false" levelType="TimeMonths" hideMemberIf="Never">
+      </Level>
+      <Level name="Tanggal" visible="true" column="tanggal_dalam_bulan" type="Numeric" uniqueMembers="false" levelType="TimeDays" hideMemberIf="Never">
+      </Level>
+    </Hierarchy>
+  </Dimension>
+  <Dimension visible="true" highCardinality="false" name="Wilayah">
+    <Hierarchy visible="true" hasAll="true" allMemberName="Semua Wilayah" primaryKey="wilayah_key">
+      <Table name="dim_wilayah">
+      </Table>
+      <Level name="Grup Wilayah" visible="true" column="grup_wilayah" type="String" uniqueMembers="true" levelType="Regular" hideMemberIf="Never">
+      </Level>
+      <Level name="Negara" visible="true" column="nama_negara" type="String" uniqueMembers="true" levelType="Regular" hideMemberIf="Never">
+      </Level>
+      <Level name="Wilayah" visible="true" column="wilayah_id" nameColumn="nama_wilayah" type="Numeric" uniqueMembers="true" levelType="Regular" hideMemberIf="Never">
+      </Level>
+    </Hierarchy>
+  </Dimension>
+  <Dimension visible="true" highCardinality="false" name="Mata Uang">
+    <Hierarchy visible="true" hasAll="true" allMemberName="Semua Mata Uang" primaryKey="mata_uang_key">
+      <Table name="dim_mata_uang">
+      </Table>
+      <Level name="Mata Uang" visible="true" column="kode_mata_uang" nameColumn="nama_mata_uang" type="String" uniqueMembers="true" levelType="Regular" hideMemberIf="Never">
+      </Level>
+    </Hierarchy>
+  </Dimension>
+  <Dimension visible="true" highCardinality="false" name="Metode Kirim">
+    <Hierarchy visible="true" hasAll="true" allMemberName="Semua Metode Kirim" primaryKey="metode_key">
+      <Table name="dim_metode_kirim">
+      </Table>
+      <Level name="Metode Kirim" visible="true" column="metode_id" nameColumn="nama_metode" type="Numeric" uniqueMembers="true" levelType="Regular" hideMemberIf="Never">
+      </Level>
+    </Hierarchy>
+  </Dimension>
+  <Cube name="Penjualan Reseller" visible="true" cache="true" enabled="true">
+    <Table name="fact_penjualan_reseller">
+    </Table>
+    <DimensionUsage source="Tanggal" name="Tanggal Pesan" visible="true" foreignKey="tanggal_pesan_key" highCardinality="false">
+    </DimensionUsage>
+    <DimensionUsage source="Tanggal" name="Tanggal Jatuh Tempo" visible="true" foreignKey="tanggal_jatuh_tempo_key" highCardinality="false">
+    </DimensionUsage>
+    <DimensionUsage source="Tanggal" name="Tanggal Kirim" visible="true" foreignKey="tanggal_kirim_key" highCardinality="false">
+    </DimensionUsage>
+    <Dimension visible="true" foreignKey="produk_key" highCardinality="false" name="Produk">
+      <Hierarchy visible="true" hasAll="true" allMemberName="Semua Produk" primaryKey="produk_key">
+        <Table name="dim_produk">
+        </Table>
+        <Level name="Kategori" visible="true" column="kategori" type="String" uniqueMembers="true" levelType="Regular" hideMemberIf="Never">
+        </Level>
+        <Level name="Subkategori" visible="true" column="subkategori" type="String" uniqueMembers="true" levelType="Regular" hideMemberIf="Never">
+        </Level>
+        <Level name="Produk" visible="true" column="produk_id" nameColumn="nama_produk" type="Numeric" uniqueMembers="true" levelType="Regular" hideMemberIf="Never">
+        </Level>
+      </Hierarchy>
+      <Hierarchy name="Warna" visible="true" hasAll="true" allMemberName="Semua Warna" primaryKey="produk_key">
+        <Table name="dim_produk">
+        </Table>
+        <Level name="Warna" visible="true" column="warna" type="String" uniqueMembers="true" levelType="Regular" hideMemberIf="Never">
+        </Level>
+        <Level name="Produk" visible="true" column="produk_id" nameColumn="nama_produk" type="Numeric" uniqueMembers="true" levelType="Regular" hideMemberIf="Never">
+        </Level>
+      </Hierarchy>
+    </Dimension>
+    <Dimension visible="true" foreignKey="reseller_key" highCardinality="false" name="Reseller">
+      <Hierarchy visible="true" hasAll="true" allMemberName="Semua Reseller" primaryKey="reseller_key">
+        <Table name="dim_reseller">
+        </Table>
+        <Level name="Negara" visible="true" column="negara" type="String" uniqueMembers="true" levelType="Regular" hideMemberIf="Never">
+        </Level>
+        <Level name="Provinsi" visible="true" column="provinsi" type="String" uniqueMembers="false" levelType="Regular" hideMemberIf="Never">
+        </Level>
+        <Level name="Kota" visible="true" column="kota" type="String" uniqueMembers="false" levelType="Regular" hideMemberIf="Never">
+        </Level>
+        <Level name="Reseller" visible="true" column="reseller_id" nameColumn="nama_reseller" type="Numeric" uniqueMembers="true" levelType="Regular" hideMemberIf="Never">
+        </Level>
+      </Hierarchy>
+      <Hierarchy name="Tipe Bisnis" visible="true" hasAll="true" allMemberName="Semua Tipe Bisnis" primaryKey="reseller_key">
+        <Table name="dim_reseller">
+        </Table>
+        <Level name="Tipe Bisnis" visible="true" column="tipe_bisnis" type="String" uniqueMembers="true" levelType="Regular" hideMemberIf="Never">
+        </Level>
+        <Level name="Reseller" visible="true" column="reseller_id" nameColumn="nama_reseller" type="Numeric" uniqueMembers="true" levelType="Regular" hideMemberIf="Never">
+        </Level>
+      </Hierarchy>
+    </Dimension>
+    <Dimension visible="true" foreignKey="sales_person_key" highCardinality="false" name="Sales Person">
+      <Hierarchy visible="true" hasAll="true" allMemberName="Semua Sales Person" primaryKey="sales_person_key">
+        <Table name="dim_sales_person">
+        </Table>
+        <Level name="Wilayah Tugas" visible="true" column="wilayah_tugas" type="String" uniqueMembers="true" levelType="Regular" hideMemberIf="Never">
+        </Level>
+        <Level name="Sales Person" visible="true" column="sales_person_id" nameColumn="nama_sales_person" type="Numeric" uniqueMembers="false" levelType="Regular" hideMemberIf="Never">
+        </Level>
+      </Hierarchy>
+    </Dimension>
+    <Dimension visible="true" foreignKey="promosi_key" highCardinality="false" name="Promosi">
+      <Hierarchy visible="true" hasAll="true" allMemberName="Semua Promosi" primaryKey="promosi_key">
+        <Table name="dim_promosi">
+        </Table>
+        <Level name="Jenis Promosi" visible="true" column="jenis_promosi" type="String" uniqueMembers="true" levelType="Regular" hideMemberIf="Never">
+        </Level>
+        <Level name="Promosi" visible="true" column="promosi_id" nameColumn="nama_promosi" type="Numeric" uniqueMembers="true" levelType="Regular" hideMemberIf="Never">
+        </Level>
+      </Hierarchy>
+    </Dimension>
+    <DimensionUsage source="Wilayah" name="Wilayah" visible="true" foreignKey="wilayah_key" highCardinality="false">
+    </DimensionUsage>
+    <DimensionUsage source="Mata Uang" name="Mata Uang" visible="true" foreignKey="mata_uang_key" highCardinality="false">
+    </DimensionUsage>
+    <DimensionUsage source="Metode Kirim" name="Metode Kirim" visible="true" foreignKey="metode_key" highCardinality="false">
+    </DimensionUsage>
+    <Measure name="Jumlah Unit" column="jumlah_unit" formatString="#,##0" aggregator="sum">
+    </Measure>
+    <Measure name="Nilai Penjualan" column="nilai_penjualan" formatString="$#,##0.00" aggregator="sum">
+    </Measure>
+    <Measure name="Nilai Diskon" column="nilai_diskon" formatString="$#,##0.00" aggregator="sum">
+    </Measure>
+    <Measure name="Total Biaya Produk" column="total_biaya_produk" formatString="$#,##0.00" aggregator="sum">
+    </Measure>
+    <Measure name="Harga Satuan Rata-rata" column="harga_satuan" formatString="$#,##0.00" aggregator="avg">
+    </Measure>
+    <Measure name="Jumlah Pesanan" column="nomor_pesanan" formatString="#,##0" aggregator="distinct-count">
+    </Measure>
+    <Measure name="Jumlah Baris Pesanan" column="nomor_baris_pesanan" formatString="#,##0" aggregator="count">
+    </Measure>
+    <CalculatedMember name="Margin Kotor" formatString="$#,##0.00" dimension="Measures">
+      <Formula>
+        <![CDATA[[Measures].[Nilai Penjualan] - [Measures].[Total Biaya Produk]]]>
+      </Formula>
+    </CalculatedMember>
+    <CalculatedMember name="Persentase Margin" formatString="0.00%" dimension="Measures">
+      <Formula>
+        <![CDATA[IIf([Measures].[Nilai Penjualan] = 0, NULL, ([Measures].[Nilai Penjualan] - [Measures].[Total Biaya Produk]) / [Measures].[Nilai Penjualan])]]>
+      </Formula>
+    </CalculatedMember>
+    <CalculatedMember name="Persentase Diskon" formatString="0.00%" dimension="Measures">
+      <Formula>
+        <![CDATA[IIf(([Measures].[Nilai Penjualan] + [Measures].[Nilai Diskon]) = 0, NULL, [Measures].[Nilai Diskon] / ([Measures].[Nilai Penjualan] + [Measures].[Nilai Diskon]))]]>
+      </Formula>
+    </CalculatedMember>
+    <CalculatedMember name="Rata-rata Nilai per Pesanan" formatString="$#,##0.00" dimension="Measures">
+      <Formula>
+        <![CDATA[IIf([Measures].[Jumlah Pesanan] = 0, NULL, [Measures].[Nilai Penjualan] / [Measures].[Jumlah Pesanan])]]>
+      </Formula>
+    </CalculatedMember>
+  </Cube>
+</Schema>

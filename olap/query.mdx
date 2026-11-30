@@ -1,0 +1,104 @@
+-- query.mdx | Query MDX untuk cube "Penjualan Reseller" | Kelompok 7 | Pertemuan 13
+--
+-- Cara pakai: di Pentaho Schema Workbench buka olap/schema.xml, lalu File > New > MDX query. Salin SATU query
+-- (dari baris SELECT sampai sebelum baris komentar berikutnya), jalankan, lalu bandingkan dengan SQL pasangannya
+-- di olap/query-sql.sql (nomor sama). Komentar diawali "--" boleh ikut disalin; kalau editor menolak, hapus baris komentar.
+--
+-- Nomor P1 sampai P5 mengacu ke docs/pertanyaan-bisnis.md. Query bernomor "U" adalah uji teknis (bukan pertanyaan bisnis).
+--
+-- Penamaan: hierarki utama tiap dimensi ditulis [Dimensi].[Level], mis. [Sales Person].[Wilayah Tugas] dan
+-- [Sales Person].[Sales Person]. Hierarki kedua (Produk, Reseller) memakai aturan penamaan bawaan Mondrian,
+-- mis. [Produk.Warna].[Warna].
+-- Tahun 2011 (mulai 31 Mei) dan 2014 (sampai 1 Mei) belum penuh setahun.
+
+-- =====================================================================================================
+-- P1. Kategori produk apa yang nilai penjualan resellernya tumbuh paling cepat dari kuartal ke kuartal?
+-- Baris: kuartal (di bawah tahun). Kolom: kategori. Nilai: Nilai Penjualan.
+-- =====================================================================================================
+SELECT
+  NON EMPTY [Produk].[Kategori].Members ON COLUMNS,
+  NON EMPTY [Tanggal Pesan].[Kuartal].Members ON ROWS
+FROM [Penjualan Reseller]
+WHERE ([Measures].[Nilai Penjualan])
+
+-- =====================================================================================================
+-- P2. Sales person mana yang menghasilkan nilai penjualan dan margin kotor terbesar pada satu tahun,
+--     dan berapa jumlah pesanannya? (contoh: 2012. Ganti [2012] dengan [2011], [2013], atau [2014].)
+-- Level Sales Person ada di bawah Wilayah Tugas (desain pekan 10), jadi yang diurutkan adalah pasangan
+-- wilayah + orang. Orang yang pindah wilayah di tahun itu muncul dua kali, masing-masing dengan total per wilayah
+-- (lihat U3 dan kendala di laporan/pekan-14.md). SQL pasangannya: P2.
+-- =====================================================================================================
+SELECT
+  {[Measures].[Nilai Penjualan], [Measures].[Margin Kotor], [Measures].[Jumlah Pesanan]} ON COLUMNS,
+  NON EMPTY TopCount([Sales Person].[Sales Person].Members, 10, [Measures].[Nilai Penjualan]) ON ROWS
+FROM [Penjualan Reseller]
+WHERE ([Tanggal Pesan].[2012])
+
+-- =====================================================================================================
+-- P3. Wilayah mana yang memberi nilai penjualan reseller terbesar, dan bagaimana trennya per tahun?
+-- Baris: wilayah, urut dari nilai terbesar. Kolom: tahun x (Nilai Penjualan, Jumlah Unit).
+-- =====================================================================================================
+SELECT
+  NON EMPTY CrossJoin([Tanggal Pesan].[Tahun].Members, {[Measures].[Nilai Penjualan], [Measures].[Jumlah Unit]}) ON COLUMNS,
+  NON EMPTY Order([Wilayah].[Wilayah].Members, [Measures].[Nilai Penjualan], BDESC) ON ROWS
+FROM [Penjualan Reseller]
+
+-- =====================================================================================================
+-- P4. Jenis promosi mana yang memberi nilai diskon terbesar, untuk kategori produk apa,
+--     dan berapa unit yang terjual dengan promosi itu?
+-- Baris: jenis promosi. Kolom: kategori produk x (Nilai Diskon, Jumlah Unit).
+-- =====================================================================================================
+SELECT
+  NON EMPTY CrossJoin([Produk].[Kategori].Members, {[Measures].[Nilai Diskon], [Measures].[Jumlah Unit]}) ON COLUMNS,
+  NON EMPTY [Promosi].[Jenis Promosi].Members ON ROWS
+FROM [Penjualan Reseller]
+
+-- =====================================================================================================
+-- P5 (bagian 1). Berapa margin kotor reseller per tahun, dan tahun mana yang negatif?
+-- Margin Kotor dan Persentase Margin adalah calculated member, bukan kolom fakta.
+-- =====================================================================================================
+SELECT
+  {[Measures].[Nilai Penjualan], [Measures].[Total Biaya Produk], [Measures].[Margin Kotor], [Measures].[Persentase Margin]} ON COLUMNS,
+  NON EMPTY [Tanggal Pesan].[Tahun].Members ON ROWS
+FROM [Penjualan Reseller]
+
+-- =====================================================================================================
+-- P5 (bagian 2). Produk mana yang total margin kotornya negatif (dijual di bawah biaya standar)?
+-- Sepuluh produk dengan margin paling negatif. Jumlah Baris Pesanan = banyaknya baris pesanan produk itu.
+-- =====================================================================================================
+SELECT
+  {[Measures].[Margin Kotor], [Measures].[Jumlah Baris Pesanan]} ON COLUMNS,
+  BottomCount(Filter([Produk].[Produk].Members, [Measures].[Margin Kotor] < 0), 10, [Measures].[Margin Kotor]) ON ROWS
+FROM [Penjualan Reseller]
+
+-- =====================================================================================================
+-- U1. Uji angka total. Harus sama dengan hasil SQL U1 dan rekonsiliasi (laporan/pekan-13.md bagian 2). Cube menampilkan
+-- 2 desimal: Nilai Penjualan 80.487.704,20 | Margin Kotor 476.896,98 (0,59%) | Jumlah Pesanan 3.806 | Jumlah Unit 214.516
+-- | Jumlah Baris Pesanan 60.919. Acuan di docs/mapping.md bagian 5 (80.487.704,18 dan 476.896,95) berbeda 0,03 atau
+-- kurang karena pembulatan 4 desimal di fakta, sama seperti catatan di rekonsiliasi.
+-- =====================================================================================================
+SELECT
+  {[Measures].[Nilai Penjualan], [Measures].[Nilai Diskon], [Measures].[Margin Kotor], [Measures].[Persentase Margin],
+   [Measures].[Jumlah Pesanan], [Measures].[Jumlah Unit], [Measures].[Jumlah Baris Pesanan]} ON COLUMNS
+FROM [Penjualan Reseller]
+
+-- =====================================================================================================
+-- U2. Uji SCD tipe 2: produk 707 punya 3 versi di dim_produk, tetapi di cube harus tampil SATU anggota
+-- dengan total semua versi (level Produk memakai produk_id). Jumlah Baris Pesanan di sini harus 853.
+-- =====================================================================================================
+SELECT
+  {[Measures].[Nilai Penjualan], [Measures].[Jumlah Unit], [Measures].[Jumlah Baris Pesanan]} ON COLUMNS,
+  {[Produk].[Accessories].[Helmets].[Sport-100 Helmet, Red]} ON ROWS
+FROM [Penjualan Reseller]
+
+-- =====================================================================================================
+-- U3. Uji teknis batasan hierarki: di Wilayah Tugas -> Sales Person, orang yang pindah wilayah muncul sebagai dua
+-- anggota. Pada 2012 Michael Blythe, Jillian Carson, dan José Saraiva masing-masing muncul DUA kali, dengan total
+-- per wilayah. Hasil ini sama dengan SQL U3 dan menjelaskan mengapa P2 2012 tidak sama dengan total per orang
+-- (SQL P2-orang). Bukan kesalahan cube: ini akibat desain pekan 10 yang dicatat sebagai kendala.
+-- =====================================================================================================
+SELECT
+  {[Measures].[Nilai Penjualan]} ON COLUMNS,
+  NON EMPTY [Sales Person].[Sales Person].Members ON ROWS
+FROM [Penjualan Reseller]
+WHERE ([Tanggal Pesan].[2012])
