@@ -1,0 +1,11 @@
+<%-- Dibuat oleh buat_query.py. Disisipkan ke index.jsp dan view.jsp. --%>
+<%-- Alamat dasar Dashboard, Analysis, dan Eksplorasi. Laptop: http://localhost:8000/  Server dengan VirtualHost: / --%>
+<c:set var="webDasar" value="http://localhost:8000/"/>
+<c:set var="analysisUrl" value="http://localhost:8000/analysis.html"/>
+<c:set var="dashboardUrl" value="http://localhost:8000/index.html"/>
+<nav class="pv-nav" aria-label="Laman">
+  <a href="http://localhost:8000/index.html">Dashboard</a>
+  <a href="http://localhost:8000/analysis.html">Analysis</a>
+  <a href="http://localhost:8000/eksplorasi.html">Eksplorasi</a>
+  <a href="./" aria-current="page">OLAP view</a>
+</nav>

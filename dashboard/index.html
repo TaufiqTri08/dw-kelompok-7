@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Penjualan Reseller | Dashboard</title>
+<!-- Chart.js dari CDN, versi dikunci agar tampilan tidak berubah tiba-tiba -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script>window.Chart || document.write('<script src="assets/chart.umd.min.js"><\/script>')</script>
+<link rel="stylesheet" href="assets/app.css">
+<link rel="stylesheet" href="assets/dashboard.css">
+</head>
+<body class="dash">
+<div class="dwrap">
+
+  <!-- Pita atas (wireframe pekan 10): logo, tab bagian halaman, tautan ke laman lain -->
+  <header class="top">
+    <a class="logo" href="#ringkasan" aria-label="Kembali ke atas">K7</a>
+    <nav class="tabs" id="tabs" aria-label="Bagian halaman ini">
+      <a href="#ringkasan" aria-current="true">Ringkasan</a>
+      <a href="#margin">Margin</a>
+      <a href="#penjualan">Penjualan</a>
+      <a href="#sales">Sales Person</a>
+      <a href="#wilayah">Wilayah</a>
+      <a href="#promosi">Promosi</a>
+    </nav>
+    <nav class="lain" id="lainnav" aria-label="Laman lain">
+      <a href="analysis.html">Analysis</a>
+      <a href="eksplorasi.html">Eksplorasi</a>
+      <a class="olap" data-olap="">OLAP view</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Judul + tombol -->
+    <section id="ringkasan" class="judul">
+      <div>
+        <h1>Penjualan Reseller</h1>
+        <p>Pantau penjualan, margin, dan diskon reseller Adventure Works dalam satu halaman.</p>
+      </div>
+      <div class="aksi">
+        <button class="btn" id="bCetak" type="button">Cetak</button>
+        <button class="btn gelap" id="bReset" type="button">Reset filter</button>
+      </div>
+    </section>
+
+    <div class="err" id="err" hidden></div>
+
+    <!-- 5 KPI (mengikuti filter) -->
+    <div class="kpis">
+      <div class="kpi"><div class="lbl">Nilai penjualan (USD)</div><div class="val" id="kJual">–</div><div class="dlt na" id="dJual"></div></div>
+      <div class="kpi"><div class="lbl">Margin kotor (USD)</div><div class="val" id="kMargin">–</div><div class="dlt na" id="dMargin"></div></div>
+      <div class="kpi"><div class="lbl">% Margin</div><div class="val" id="kPersen">–</div><div class="dlt na" id="dPersen"></div><div class="sat">Margin kotor / nilai penjualan</div></div>
+      <div class="kpi"><div class="lbl">Jumlah pesanan</div><div class="val" id="kPesanan">–</div><div class="dlt na" id="dPesanan"></div><div class="sat">Distinct pesanan</div></div>
+      <div class="kpi"><div class="lbl">Jumlah unit</div><div class="val" id="kUnit">–</div><div class="dlt na" id="dUnit"></div><div class="sat">Unit terjual</div></div>
+    </div>
+
+    <!-- Bar filter global: berlaku untuk semua visual. Tahun dan wilayah juga bisa diisi dengan mengklik batang. -->
+    <div class="filter" role="group" aria-label="Filter">
+      <span class="fa">Filter aktif</span><span class="badge nol" id="nFilter" aria-live="polite">0</span>
+      <label class="sel">Tahun <select id="fTahun"><option value="">(semua)</option></select></label>
+      <label class="sel">Wilayah <select id="fWil"><option value="">(semua)</option></select></label>
+      <span class="berlaku">Berlaku untuk seluruh halaman</span>
+    </div>
+    <p class="ket" id="catPeriode" hidden></p>
+
+    <!-- Pita gelap: P5 produk di bawah biaya + P5 margin per tahun -->
+    <section id="margin" class="pita">
+      <div class="kt pg">
+        <div class="kh"><span class="pb" title="Pertanyaan bisnis P5">P5</span><h2>Produk di bawah biaya</h2></div>
+        <p class="desc">Lima produk dengan margin kotor paling negatif.<span class="fokus"></span></p>
+        <p class="tanya"><b>P5.</b> Produk mana yang total margin kotornya paling negatif?</p>
+        <ol class="daftar" id="daftarProduk"></ol>
+        <details>
+          <summary>Lihat 10 produk dalam tabel</summary>
+          <div class="tscroll"><table id="tProduk"></table></div>
+        </details>
+        <div class="tautan"><a href="analysis.html#produk">Penjelasan di Analysis</a><a class="olap" data-olap="produk_bawah_biaya">Telusuri di OLAP view</a></div>
+      </div>
+      <div class="kt pt">
+        <div class="kh"><span class="pb" title="Pertanyaan bisnis P5">P5</span><h2>Margin per tahun</h2></div>
+        <p class="desc">Margin kotor per tahun, nilai negatif diberi tanda berbeda.<span class="fokus"></span></p>
+        <p class="tanya"><b>P5.</b> Berapa margin kotor reseller per tahun, dan tahun mana yang negatif?</p>
+        <div class="chartbox"><canvas id="cMargin"></canvas></div>
+        <p class="petunjuk">Klik batang untuk memfilter seluruh halaman, klik lagi untuk melepas.</p>
+        <p class="petunjuk" id="catMargin"></p>
+        <div class="tautan"><a href="analysis.html#waktu">Penjelasan di Analysis</a><a class="olap" data-olap="margin_tahun">Telusuri di OLAP view</a></div>
+      </div>
+    </section>
+
+    <!-- Baris P1 + P2 -->
+    <div class="baris b2">
+      <section id="penjualan" class="kt">
+        <div class="kh"><span class="pb" title="Pertanyaan bisnis P1">P1</span><h2>Nilai penjualan per kuartal</h2></div>
+        <p class="desc">Satu garis untuk tiap kategori produk.<span class="fokus"></span></p>
+        <p class="tanya"><b>P1.</b> Kategori produk apa yang nilai penjualannya tumbuh paling cepat dari kuartal ke kuartal?</p>
+        <div class="chartbox tinggi"><canvas id="cKuartal"></canvas></div>
+        <p class="petunjuk" id="catKuartal"></p>
+        <div class="tautan"><a href="analysis.html#waktu">Penjelasan di Analysis</a><a class="olap" data-olap="waktu_kuartal">Telusuri di OLAP view</a></div>
+      </section>
+      <section id="sales" class="kt">
+        <div class="kh"><span class="pb" title="Pertanyaan bisnis P2">P2</span><h2>Sales person terbaik</h2></div>
+        <p class="desc">10 teratas menurut nilai penjualan, margin kotor, dan jumlah pesanan per tahun.<span class="fokus"></span></p>
+        <p class="tanya"><b>P2.</b> Sales person mana yang menghasilkan nilai penjualan terbesar? Pilih tahun di filter.</p>
+        <label class="switch"><input type="checkbox" id="cPerOrang"> Gabungkan per orang (satu baris per sales person)</label>
+        <div class="chartbox tinggi"><canvas id="cSales"></canvas></div>
+        <p class="petunjuk" id="catSales"></p>
+        <div class="tautan"><a href="analysis.html#sales">Penjelasan di Analysis</a><a class="olap" data-olap="sales_person">Telusuri di OLAP view</a></div>
+      </section>
+    </div>
+
+    <!-- Baris P3 + P4 -->
+    <div class="baris b3">
+      <section id="wilayah" class="kt">
+        <div class="kh"><span class="pb" title="Pertanyaan bisnis P3">P3</span><h2>Penjualan per wilayah</h2></div>
+        <p class="desc">Nilai penjualan per wilayah dan grup wilayah, dengan tren per tahun.</p>
+        <p class="tanya"><b>P3.</b> Wilayah mana yang memberi nilai penjualan terbesar?</p>
+        <div class="chartbox tinggi"><canvas id="cWilayah"></canvas></div>
+        <p class="petunjuk">Klik batang untuk memfilter seluruh halaman, klik lagi untuk melepas. Garis kecil di kanan = tren nilai penjualan per tahun (semua tahun, skala tiap wilayah sendiri).</p>
+        <details>
+          <summary>Lihat nilai per wilayah dan tahun dalam tabel</summary>
+          <div class="tscroll"><table id="tWilayah"></table></div>
+          <p class="petunjuk" id="catWilayah"></p>
+        </details>
+        <div class="tautan"><a href="analysis.html#wilayah">Penjelasan di Analysis</a><a class="olap" data-olap="wilayah">Telusuri di OLAP view</a></div>
+      </section>
+      <section id="promosi" class="kt">
+        <div class="kh"><span class="pb" title="Pertanyaan bisnis P4">P4</span><h2>Diskon per jenis promosi</h2></div>
+        <p class="desc">Nilai diskon per jenis promosi, beserta unit terjual.<span class="fokus"></span></p>
+        <p class="tanya"><b>P4.</b> Jenis promosi mana yang memberi diskon terbesar, untuk kategori apa?</p>
+        <div class="chartbox tinggi"><canvas id="cPromosi"></canvas></div>
+        <p class="petunjuk" id="catPromosi"></p>
+        <div class="tautan"><a href="analysis.html#promosi">Penjelasan di Analysis</a><a class="olap" data-olap="promosi">Telusuri di OLAP view</a></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <p class="catfoot" id="catPartial">Catatan: tahun pertama dan terakhir di data belum penuh setahun.</p>
+    Sumber: star schema <code>dw_kelompok_7</code> (fakta <code>fact_penjualan_reseller</code>, USD), dibuat dari AdventureWorks. Margin kotor = nilai penjualan − total biaya produk, dihitung saat ditampilkan.
+    Penjelasan temuan ada di laman <a href="analysis.html">Analysis</a>, pertanyaan tambahan di <a href="eksplorasi.html">Eksplorasi</a>, dan angka yang sama bisa ditelusuri di <a class="olap" data-olap="">OLAP view</a>.
+  </footer>
+</div>
+
+<script src="assets/config.js"></script>
+<script src="assets/app.js"></script>
+<script>
+document.querySelectorAll('a.olap').forEach(a => { a.href = a.dataset.olap ? olapLink(a.dataset.olap) : APP.olap; });
+if (typeof Chart !== 'undefined') { Chart.defaults.color = '#374151'; Chart.defaults.font.family = "system-ui,-apple-system,'Segoe UI',Roboto,sans-serif"; }
+bCetak.onclick = () => window.print();
+
+const filter = () => ({ tahun: fTahun.value, wilayah: fWil.value });
+const filterTanpaTahun = () => ({ wilayah: fWil.value });      // chart margin per tahun: semua tahun tetap terlihat
+const filterTanpaWilayah = () => ({ tahun: fTahun.value });    // chart wilayah: semua wilayah tetap terlihat
+let tahunData = [], rentang = null, grupWilayah = {}, trenWilayah = {};
+
+const tglPendek = d => new Date(d + 'T00:00:00').toLocaleDateString('id-ID', { day: 'numeric', month: 'short' });
+const tglPanjang = d => new Date(d + 'T00:00:00').toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+const pudar = (hex, a) => { const n = parseInt(hex.slice(1), 16); return `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${a})`; };
+// Pecah teks panjang jadi beberapa baris pendek (label sumbu)
+const bungkus = (teks, n) => { const baris = []; let b = '';
+  String(teks).split(' ').forEach(k => { if (b && (b + ' ' + k).length > n) { baris.push(b); b = k; } else b = b ? b + ' ' + k : k; });
+  if (b) baris.push(b); return baris; };
+
+function pilihTahun(t) { fTahun.value = String(fTahun.value) === String(t) ? '' : String(t); muat(); }
+function pilihWilayah(n) { fWil.value = fWil.value === n ? '' : n; muat(); }
+
+// Perubahan dibanding periode yang sama tahun lalu (baris kecil di bawah angka KPI).
+// jenis: 'pct' (persen perubahan), 'pp' (selisih poin), 'abs' (selisih uang)
+let pembanding = '';
+function delta(el, kini, lalu, jenis) {
+  const e = document.getElementById(el);
+  const kosong = (teks, petunjuk) => { e.className = 'dlt na'; e.textContent = teks; e.title = petunjuk; };
+  if (kini == null || lalu == null) {
+    if (fTahun.value) kosong('— tidak ada periode lalu', 'Tahun ' + fTahun.value + ' tidak punya pembanding tahun sebelumnya di data.');
+    else kosong('▲▼ — dari periode lalu', 'Pilih satu tahun pada filter untuk melihat perubahan dibanding periode yang sama tahun lalu.');
+    return;
+  }
+  let d, teks;
+  if (jenis === 'pp')       { d = (kini - lalu) * 100; teks = Math.abs(d).toLocaleString('id-ID', { maximumFractionDigits: 2 }) + ' poin'; }
+  else if (jenis === 'abs') { d = kini - lalu;         teks = fmt.rb(Math.abs(d)); }
+  else                      { d = lalu ? (kini - lalu) / Math.abs(lalu) * 100 : null; teks = d == null ? '' : Math.abs(d).toLocaleString('id-ID', { maximumFractionDigits: 1 }) + '%'; }
+  if (d == null) { kosong('— tidak ada periode lalu', 'Periode pembanding bernilai 0.'); return; }
+  e.className = 'dlt ' + (d >= 0 ? 'up' : 'down');
+  e.textContent = (d >= 0 ? '▲ ' : '▼ ') + teks + ' dari periode lalu';
+  e.title = 'Dibanding ' + pembanding;
+}
+
+function isiKpi(kpi) {
+  const k = kpi.sekarang, b = kpi.banding;
+  kJual.textContent = fmt.jt(k.nilai_penjualan);       kJual.title = fmt.rp(k.nilai_penjualan);
+  kMargin.textContent = fmt.jt(k.margin_kotor);        kMargin.title = fmt.rp(k.margin_kotor);
+  kMargin.classList.toggle('neg', k.margin_kotor < 0);
+  kPersen.textContent = fmt.pct(k.persen_margin);      kPersen.classList.toggle('neg', k.persen_margin < 0);
+  kPesanan.textContent = fmt.bil(k.jumlah_pesanan);
+  kUnit.textContent = fmt.bil(k.jumlah_unit);
+  if (b) {
+    const p = b.periode;
+    pembanding = `${tglPendek(p.awal_lalu)}–${tglPendek(p.akhir_lalu)} ${p.awal_lalu.slice(0, 4)}`;
+    catPeriode.textContent = `Perubahan (tanda ▲ ▼) dihitung untuk ${tglPendek(p.awal)}–${tglPendek(p.akhir)} ${fTahun.value}, dibanding periode yang sama tahun lalu (${pembanding}). Angka besar di kartu adalah total tahun terpilih.`;
+  } else catPeriode.textContent = fTahun.value ? `Tahun ${fTahun.value} tidak punya pembanding tahun sebelumnya di data.` : '';
+  catPeriode.hidden = !catPeriode.textContent;
+  delta('dJual', b?.ini.nilai_penjualan, b?.lalu.nilai_penjualan);
+  delta('dMargin', b?.ini.margin_kotor, b?.lalu.margin_kotor, 'abs');
+  delta('dPersen', b?.ini.persen_margin, b?.lalu.persen_margin, 'pp');
+  delta('dPesanan', b?.ini.jumlah_pesanan, b?.lalu.jumlah_pesanan);
+  delta('dUnit', b?.ini.jumlah_unit, b?.lalu.jumlah_unit);
+}
+
+// ---------- P5: margin per tahun ----------
+function panelMargin(rows) {
+  const awal = tahunData[0], akhir = tahunData[tahunData.length - 1], pilih = fTahun.value;
+  const label = r => r.tahun + (r.tahun === awal || r.tahun === akhir ? '*' : '');
+  gambar('cMargin', 'bar', { labels: rows.map(label), datasets: [{ label: 'Margin kotor', data: rows.map(r => r.margin),
+      backgroundColor: rows.map(r => { const w = r.margin < 0 ? MERAH : WARNA[0]; return !pilih || String(r.tahun) === pilih ? w : pudar(w, .3); }) }] },
+    { plugins: { legend: { display: false },
+        tooltip: { callbacks: { label: c => ' Margin kotor ' + fmt.rp(c.parsed.y), afterLabel: c => [' Nilai penjualan ' + fmt.rp(rows[c.dataIndex].nilai), ' Persentase margin ' + fmt.pct(rows[c.dataIndex].persen_margin)] } } },
+      layout: { padding: { top: 18, bottom: 6 } },
+      scales: { y: { ticks: { callback: v => fmt.rb(v) } } },
+      onClick: (e, el) => { if (el.length) pilihTahun(rows[el[0].index].tahun); },
+      onHover: (e, el) => { e.native.target.style.cursor = el.length ? 'pointer' : 'default'; } },
+    [labelBatang(fmt.rb)]);
+  catMargin.textContent = `* Tahun belum penuh (data ${tglPanjang(rentang.awal)} sampai ${tglPanjang(rentang.akhir)}). Batang merah dan tanda minus = margin negatif.`;
+}
+
+// ---------- P1: nilai penjualan per kuartal ----------
+function panelKuartal(rows) {
+  const labelsAsli = [...new Set(rows.map(r => r.tahun + '|' + r.kuartal))].sort();
+  // Kuartal yang sebagian tanggalnya di luar rentang data diberi tanda *
+  const penuh = key => { const [t, k] = key.split('|').map(Number);
+    const mulai = new Date(t, (k - 1) * 3, 1), selesai = new Date(t, k * 3, 0, 23, 59);
+    return mulai >= new Date(rentang.awal + 'T00:00:00') && selesai <= new Date(rentang.akhir + 'T23:59:59'); };
+  const labels = labelsAsli.map(key => { const [t, k] = key.split('|'); return `${t} K${k}` + (penuh(key) ? '' : '*'); });
+  const kategori = [...new Set(rows.map(r => r.kategori))];
+  gambar('cKuartal', 'line', { labels, datasets: kategori.map((kt, i) => ({
+      label: kt, borderColor: WARNA_KAT[kt] || WARNA[i], backgroundColor: WARNA_KAT[kt] || WARNA[i], tension: 0, pointRadius: 2, borderWidth: 2,
+      data: labelsAsli.map(key => { const [t, k] = key.split('|').map(Number); const r = rows.find(x => x.tahun === t && x.kuartal === k && x.kategori === kt); return r ? r.nilai : 0; }) })) },
+    { interaction: { mode: 'index', intersect: false },
+      plugins: { legend: { position: 'bottom' }, tooltip: { callbacks: { label: c => ' ' + c.dataset.label + ': ' + fmt.rp(c.parsed.y) } } },
+      scales: { y: { beginAtZero: true, ticks: { callback: v => fmt.jt(v) } } } });
+  catKuartal.textContent = '* Kuartal belum penuh (data mulai 31 Mei 2011 dan berhenti 1 Mei 2014), jadi garis di ujung kiri dan kanan terlihat turun.';
+}
+
+// ---------- P5: produk di bawah biaya (5 teratas di pita gelap, 10 di tabel) ----------
+function panelProduk(rows) {
+  daftarProduk.innerHTML = rows.length
+    ? rows.slice(0, 5).map((r, i) => `<li><span class="no">${i + 1}</span><span class="nm"><strong title="${esc(r.nama_produk)}">${esc(r.nama_produk)}</strong><small>${esc(r.kategori)}</small></span><span class="v">${fmt.rp(r.margin)}</span></li>`).join('')
+    : '<li class="kosong">Tidak ada produk dengan margin negatif pada filter ini.</li>';
+  tabel(tProduk, [{ k: 'nama_produk', t: 'Produk' }, { k: 'kategori', t: 'Kategori' },
+    { k: 'margin', t: 'Margin kotor', n: 1, f: fmt.rp, neg: 1 }, { k: 'baris', t: 'Baris pesanan', n: 1, f: fmt.bil },
+    { k: 'nilai', t: 'Nilai penjualan', n: 1, f: fmt.rp }], rows);
+  if (!rows.length) tProduk.innerHTML = '<tbody><tr><td>Tidak ada produk dengan margin negatif pada filter ini.</td></tr></tbody>';
+}
+
+// ---------- P2: sales person ----------
+function panelSales(rows) {
+  const orang = cPerOrang.checked;
+  const nama = r => orang ? r.nama : `${r.nama} (${r.wilayah_tugas})`;
+  gambar('cSales', 'bar', { labels: rows.map(nama), datasets: [{ label: 'Nilai penjualan', data: rows.map(r => r.nilai), backgroundColor: WARNA[0] }] },
+    { indexAxis: 'y',
+      plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => ' Nilai penjualan ' + fmt.rp(c.parsed.x),
+        afterLabel: c => [' Margin kotor ' + fmt.rp(rows[c.dataIndex].margin), ' Jumlah pesanan ' + fmt.bil(rows[c.dataIndex].pesanan)] } } },
+      scales: { x: { beginAtZero: true, ticks: { callback: v => fmt.jt(v) } },
+                y: { ticks: { callback(v) { const t = this.getLabelForValue(v); return t.length > 26 ? t.slice(0, 25) + '…' : t; } } } } });
+  catSales.textContent = orang
+    ? 'Satu baris per orang: wilayah tugas digabung. Ini angka bisnis yang sebenarnya.'
+    : 'Catatan: peringkat mengikuti cube (level Sales Person di bawah Wilayah Tugas). Orang yang pindah wilayah di tahun yang sama tampil dua kali, masing-masing dengan total wilayahnya. Centang kotak di atas untuk menggabungkan.';
+}
+
+// ---------- P3: wilayah + garis tren kecil per tahun di sisi kanan batang ----------
+const garisTren = {
+  id: 'garisTren',
+  afterDatasetsDraw(chart) {
+    if (!tahunData.length) return;
+    const { ctx, chartArea } = chart, meta = chart.getDatasetMeta(0);
+    const x0 = chartArea.right + 18, w = 76, h = 22, pilih = String(fTahun.value);
+    ctx.save();
+    ctx.font = '600 11px system-ui, sans-serif'; ctx.fillStyle = '#6B7280'; ctx.textAlign = 'left'; ctx.textBaseline = 'bottom';
+    ctx.fillText('Tren ' + tahunData[0] + '–' + tahunData[tahunData.length - 1], x0, chartArea.top - 4);
+    meta.data.forEach((bar, i) => {
+      const seri = tahunData.map(t => (trenWilayah[chart.data.labels[i]] || {})[t] || 0);
+      const lo = Math.min(...seri), hi = Math.max(...seri);
+      const px = j => x0 + j * (w / Math.max(seri.length - 1, 1));
+      const py = v => bar.y + h / 2 - (hi === lo ? h / 2 : (v - lo) / (hi - lo) * h);
+      ctx.strokeStyle = '#6B7280'; ctx.lineWidth = 1.5; ctx.lineJoin = 'round'; ctx.beginPath();
+      seri.forEach((v, j) => j ? ctx.lineTo(px(j), py(v)) : ctx.moveTo(px(j), py(v))); ctx.stroke();
+      seri.forEach((v, j) => {                                   // titik: tahun yang dipilih lebih besar dan gelap
+        const dipilih = pilih && String(tahunData[j]) === pilih;
+        ctx.fillStyle = dipilih ? '#1F2937' : '#6B7280';
+        ctx.beginPath(); ctx.arc(px(j), py(v), dipilih ? 3.5 : 2, 0, 7); ctx.fill();
+      });
+    });
+    ctx.restore();
+  }
+};
+function panelWilayah(rows) {
+  const pilih = fWil.value;
+  const perTahun = r => tahunData.map(t => ` ${t}${t === tahunData[0] || t === tahunData[tahunData.length - 1] ? '*' : ''}: ` + fmt.rp((trenWilayah[r.nama_wilayah] || {})[t] || 0));
+  gambar('cWilayah', 'bar', { labels: rows.map(r => r.nama_wilayah), datasets: [{ label: 'Nilai penjualan', data: rows.map(r => r.nilai),
+      backgroundColor: rows.map(r => { const w = WARNA_GRUP[r.grup_wilayah] || WARNA[6]; return !pilih || r.nama_wilayah === pilih ? w : pudar(w, .3); }) }] },
+    { indexAxis: 'y',
+      layout: { padding: { right: 100, top: 14 } },
+      plugins: { legend: { display: false }, subtitle: { display: true, text: 'Biru: North America · Oranye: Europe · Hijau: Pacific' },
+        tooltip: { callbacks: { label: c => ' Nilai penjualan ' + fmt.rp(c.parsed.x),
+          afterLabel: c => [' Unit ' + fmt.bil(rows[c.dataIndex].unit), ' Grup ' + rows[c.dataIndex].grup_wilayah, ' Per tahun (semua tahun):', ...perTahun(rows[c.dataIndex])] } } },
+      scales: { x: { beginAtZero: true, ticks: { callback: v => fmt.jt(v) } } },
+      onClick: (e, el) => { if (el.length) pilihWilayah(rows[el[0].index].nama_wilayah); },
+      onHover: (e, el) => { e.native.target.style.cursor = el.length ? 'pointer' : 'default'; } },
+    [garisTren]);
+}
+// Tabel nilai per wilayah dan tahun (semua tahun, tidak ikut filter). Jumlah satu tahun = batang P3 untuk tahun itu.
+function isiTabelWilayah() {
+  const nama = Object.keys(trenWilayah);
+  const rows = nama.map(n => { const r = { nama_wilayah: n, grup_wilayah: grupWilayah[n] || '', total: 0 };
+    tahunData.forEach(t => { r['y' + t] = trenWilayah[n][t] || 0; r.total += r['y' + t]; }); return r; })
+    .sort((a, b) => b.total - a.total);
+  tabel(tWilayah, [{ k: 'nama_wilayah', t: 'Wilayah' }, { k: 'grup_wilayah', t: 'Grup' },
+    ...tahunData.map(t => ({ k: 'y' + t, t: t + (t === tahunData[0] || t === tahunData[tahunData.length - 1] ? '*' : ''), n: 1, f: fmt.rp })),
+    { k: 'total', t: 'Semua tahun', n: 1, f: fmt.rp }], rows);
+  catWilayah.textContent = 'Jumlah per tahun: ' + tahunData.map(t => `${t} ${fmt.rp(rows.reduce((s, r) => s + r['y' + t], 0))}`).join(' · ') + '. * Tahun belum penuh.';
+}
+
+// ---------- P4: promosi ----------
+function panelPromosi(rows) {
+  const jenisAda = [...new Set(rows.map(r => r.jenis_promosi))];
+  const total = j => rows.filter(r => r.jenis_promosi === j).reduce((s, r) => s + r.diskon, 0);
+  const unit = j => rows.filter(r => r.jenis_promosi === j).reduce((s, r) => s + r.unit, 0);
+  const jenis = jenisAda.filter(j => total(j) > 0).sort((a, b) => total(b) - total(a));
+  const kategori = [...new Set(rows.map(r => r.kategori))];
+  gambar('cPromosi', 'bar', { labels: jenis.map(j => [...bungkus(j, 13), fmt.bil(unit(j)) + ' unit']), datasets: kategori.map((kt, i) => ({
+      label: kt, backgroundColor: WARNA_KAT[kt] || WARNA[i],
+      data: jenis.map(j => { const r = rows.find(x => x.jenis_promosi === j && x.kategori === kt); return r ? r.diskon : 0; }) })) },
+    { plugins: { legend: { position: 'bottom' }, tooltip: { callbacks: {
+        title: items => jenis[items[0].dataIndex],
+        label: c => { const r = rows.find(x => x.jenis_promosi === jenis[c.dataIndex] && x.kategori === c.dataset.label); return ` ${c.dataset.label}: ${fmt.rp(c.parsed.y)} (${fmt.bil(r ? r.unit : 0)} unit)`; } } } },
+      scales: { x: { stacked: true, ticks: { maxRotation: 0, autoSkip: false, font: { size: 11 } } }, y: { stacked: true, beginAtZero: true, ticks: { callback: v => fmt.rb(v) } } } });
+  const tanpa = jenisAda.filter(j => total(j) === 0);
+  const unitTanpa = rows.filter(r => tanpa.includes(r.jenis_promosi)).reduce((s, r) => s + r.unit, 0);
+  catPromosi.textContent = (tanpa.length ? `${tanpa.join(', ')}: ${fmt.bil(unitTanpa)} unit terjual tanpa diskon, tidak digambar karena nilai diskonnya 0. ` : '') + 'Angka di bawah nama promosi = unit terjual (semua kategori).';
+}
+
+async function muat() {
+  try {
+    const [kpi, margin, kuartal, produk, sales, wilayah, promosi] = await Promise.all([
+      api('kpi', filter()), api('margin_tahun', filterTanpaTahun()), api('tren_kuartal', filter()), api('produk_bawah_biaya', filter()),
+      api('sales_person', Object.assign(filter(), { per: cPerOrang.checked ? 'orang' : 'versi' })), api('wilayah', filterTanpaWilayah()), api('promosi', filter())]);
+    const w0 = fWil.value, n = (fTahun.value ? 1 : 0) + (w0 ? 1 : 0);
+    document.querySelectorAll('.fokus').forEach(e => { e.textContent = w0 ? ` Hanya wilayah ${w0}.` : ''; });
+    nFilter.textContent = n; nFilter.classList.toggle('nol', !n); nFilter.title = n ? n + ' filter sedang menyaring data' : 'Tidak ada filter, semua data tampil';
+    isiKpi(kpi);
+    panelMargin(margin); panelKuartal(kuartal); panelProduk(produk); panelSales(sales); panelWilayah(wilayah); panelPromosi(promosi);
+    err.hidden = true;
+  } catch (e) { tampilkanError(err, e); }
+}
+
+// Tab di pita atas: tandai bagian yang sedang terlihat
+function pantauTab() {
+  const tab = [...document.querySelectorAll('#tabs a')];
+  const set = id => tab.forEach(a => a.getAttribute('href') === '#' + id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
+  tab.forEach(a => a.addEventListener('click', () => set(a.getAttribute('href').slice(1))));
+  if (!('IntersectionObserver' in window)) return;
+  const io = new IntersectionObserver(es => { const e = es.filter(x => x.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0]; if (e) set(e.target.id); },
+    { rootMargin: '-20% 0px -55% 0px', threshold: [0, .25, .5] });
+  tab.forEach(a => { const s = document.getElementById(a.getAttribute('href').slice(1)); if (s) io.observe(s); });
+}
+
+async function awal() {
+  const [tahun, wil, r, tren] = await Promise.all([api('tahun'), api('wilayah_list'), api('rentang'), api('wilayah_tren')]);
+  tahunData = tahun; rentang = r;
+  tren.forEach(x => { (trenWilayah[x.nama_wilayah] = trenWilayah[x.nama_wilayah] || {})[x.tahun] = x.nilai; });
+  wil.forEach(x => { grupWilayah[x.nama_wilayah] = x.grup_wilayah; });
+  catPartial.textContent = `Catatan: ${tahun[0]} dan ${tahun[tahun.length - 1]} belum penuh setahun (data ${tglPanjang(r.awal)} sampai ${tglPanjang(r.akhir)}). Perbandingan antar tahun memakai periode yang sama.`;
+  tahun.forEach(t => fTahun.add(new Option(t, t)));
+  // Wilayah dikelompokkan per grup wilayah
+  const grup = [...new Set(wil.map(x => x.grup_wilayah))];
+  grup.forEach(g => { const og = document.createElement('optgroup'); og.label = g;
+    wil.filter(x => x.grup_wilayah === g).forEach(x => og.appendChild(new Option(x.nama_wilayah, x.nama_wilayah))); fWil.appendChild(og); });
+  fTahun.onchange = fWil.onchange = cPerOrang.onchange = muat;
+  bReset.onclick = () => { fTahun.value = ''; fWil.value = ''; muat(); };
+  isiTabelWilayah();
+  pantauTab();
+  muat();
+}
+awal().catch(e => tampilkanError(err, e));
+</script>
+</body>
+</html>

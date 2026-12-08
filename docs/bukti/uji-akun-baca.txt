@@ -1,0 +1,5 @@
+Akun dw_baca@localhost: dibuat, hanya SELECT pada dw_kelompok_7.
+Akun dw_baca@127.0.0.1: dibuat, hanya SELECT pada dw_kelompok_7.
+Baris fakta terbaca: 60.919  OK (harus 60.919)
+DELETE ditolak, galat 1142  OK (akun hanya baca)
+  SQLSTATE[42000]: Syntax error or access violation: 1142 DELETE command denied to user 'dw_baca'@'localhost' for table `dw_kelompok_7`.`dim_wilayah`

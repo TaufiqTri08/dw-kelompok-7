@@ -1,0 +1,234 @@
+{
+  "judul_situs": "OLAP view Penjualan Reseller",
+  "cube": "Penjualan Reseller",
+  "bagian_schema": "schema-reseller.xml",
+  "kelompok": [
+    {
+      "bagian": "ringkasan",
+      "judul": "Ringkasan",
+      "queries": [
+        {
+          "id": "ringkasan",
+          "judul": "Total dan per tahun",
+          "deskripsi": "Semua measure dan calculated member sekaligus: total keseluruhan dan per tahun pesan. Dasar untuk mencocokkan angka KPI di Dashboard.",
+          "banding": "SQL pembanding: olap/query-sql.sql, bagian U1 (total) dan P5 bagian 1 (per tahun). Nilai Penjualan total 80.487.704,20; Jumlah Pesanan 3.806.",
+          "mdx": [
+            "SELECT {[Measures].[Nilai Penjualan], [Measures].[Nilai Diskon], [Measures].[Total Biaya Produk], [Measures].[Margin Kotor], [Measures].[Persentase Margin], [Measures].[Jumlah Pesanan], [Measures].[Jumlah Unit], [Measures].[Jumlah Baris Pesanan]} ON COLUMNS,",
+            "       NON EMPTY {[Tanggal Pesan].DefaultMember, [Tanggal Pesan].[Tahun].Members} ON ROWS",
+            "FROM [Penjualan Reseller]"
+          ]
+        }
+      ]
+    },
+    {
+      "bagian": "waktu",
+      "judul": "Waktu",
+      "queries": [
+        {
+          "id": "waktu_kuartal",
+          "judul": "Nilai penjualan per kuartal per kategori (P1)",
+          "deskripsi": "Kategori produk apa yang tumbuh paling cepat dari kuartal ke kuartal? Baris: kuartal di bawah tahun. Kolom: kategori. Klik + pada tahun atau kategori untuk turun ke subkategori.",
+          "banding": "SQL pembanding: olap/query-sql.sql, bagian P1. Kuartal 2011 K2 dan 2014 K2 belum penuh.",
+          "mdx": [
+            "SELECT NON EMPTY [Produk].[Kategori].Members ON COLUMNS,",
+            "       NON EMPTY [Tanggal Pesan].[Kuartal].Members ON ROWS",
+            "FROM [Penjualan Reseller]",
+            "WHERE ([Measures].[Nilai Penjualan])"
+          ]
+        },
+        {
+          "id": "margin_tahun",
+          "judul": "Margin kotor per tahun (P5)",
+          "deskripsi": "Margin Kotor dan Persentase Margin adalah calculated member, tidak ada kolomnya di fakta. Tahun 2013 dan 2014 negatif.",
+          "banding": "SQL pembanding: olap/query-sql.sql, bagian P5 bagian 1. Sama dengan batang di panel Margin per tahun di Dashboard.",
+          "mdx": [
+            "SELECT {[Measures].[Nilai Penjualan], [Measures].[Total Biaya Produk], [Measures].[Margin Kotor], [Measures].[Persentase Margin]} ON COLUMNS,",
+            "       NON EMPTY [Tanggal Pesan].[Tahun].Members ON ROWS",
+            "FROM [Penjualan Reseller]"
+          ]
+        }
+      ]
+    },
+    {
+      "bagian": "produk",
+      "judul": "Produk",
+      "queries": [
+        {
+          "id": "produk_kategori",
+          "judul": "Margin per kategori",
+          "deskripsi": "Nilai penjualan, biaya, margin kotor, persentase margin, dan diskon per kategori. Klik + untuk turun ke subkategori lalu ke produk.",
+          "banding": "SQL pembanding: jumlahkan per kategori dari tabel fakta (lihat docs/cek-angka.md, bagian Produk). Sama dengan tabel Per kategori di Analysis.",
+          "mdx": [
+            "SELECT {[Measures].[Nilai Penjualan], [Measures].[Total Biaya Produk], [Measures].[Margin Kotor], [Measures].[Persentase Margin], [Measures].[Nilai Diskon], [Measures].[Jumlah Baris Pesanan]} ON COLUMNS,",
+            "       NON EMPTY [Produk].[Kategori].Members ON ROWS",
+            "FROM [Penjualan Reseller]"
+          ]
+        },
+        {
+          "id": "produk_bawah_biaya",
+          "judul": "Sepuluh produk dengan margin paling negatif (P5)",
+          "deskripsi": "Produk yang dijual di bawah biaya standar. Jumlah Baris Pesanan = banyaknya baris pesanan produk itu.",
+          "banding": "SQL pembanding: olap/query-sql.sql, bagian P5 bagian 2. Sama dengan tabel Produk yang dijual di bawah biaya di Dashboard.",
+          "mdx": [
+            "SELECT {[Measures].[Margin Kotor], [Measures].[Jumlah Baris Pesanan]} ON COLUMNS,",
+            "       BottomCount(Filter([Produk].[Produk].Members, [Measures].[Margin Kotor] < 0), 10, [Measures].[Margin Kotor]) ON ROWS",
+            "FROM [Penjualan Reseller]"
+          ]
+        }
+      ]
+    },
+    {
+      "bagian": "sales",
+      "judul": "Sales person",
+      "queries": [
+        {
+          "id": "sales_person",
+          "judul": "Sepuluh sales person terbesar pada 2012 (P2)",
+          "deskripsi": "Level Sales Person ada di bawah Wilayah Tugas, jadi orang yang pindah wilayah tampil dua kali. Ganti tahun lewat navigator (tombol kubus) atau editor MDX.",
+          "banding": "SQL pembanding: olap/query-sql.sql, bagian P2 (per wilayah tugas, sama dengan tabel ini) dan P2-orang (per orang).",
+          "mdx": [
+            "SELECT {[Measures].[Nilai Penjualan], [Measures].[Margin Kotor], [Measures].[Jumlah Pesanan]} ON COLUMNS,",
+            "       NON EMPTY TopCount([Sales Person].[Sales Person].Members, 10, [Measures].[Nilai Penjualan]) ON ROWS",
+            "FROM [Penjualan Reseller]",
+            "WHERE ([Tanggal Pesan].[2012])"
+          ]
+        },
+        {
+          "id": "sales_pindah",
+          "judul": "Sales person pada 2012 menurut wilayah tugas",
+          "deskripsi": "Semua anggota level Sales Person pada 2012. Tiga orang muncul dua kali karena pindah wilayah: batasan hierarki yang dicatat sebagai kendala.",
+          "banding": "SQL pembanding: olap/query-sql.sql, bagian U3.",
+          "mdx": [
+            "SELECT {[Measures].[Nilai Penjualan]} ON COLUMNS,",
+            "       NON EMPTY [Sales Person].[Sales Person].Members ON ROWS",
+            "FROM [Penjualan Reseller]",
+            "WHERE ([Tanggal Pesan].[2012])"
+          ]
+        }
+      ]
+    },
+    {
+      "bagian": "wilayah",
+      "judul": "Wilayah",
+      "queries": [
+        {
+          "id": "wilayah",
+          "judul": "Penjualan per wilayah per tahun (P3)",
+          "deskripsi": "Wilayah mana yang terbesar dan bagaimana trennya per tahun? Baris diurutkan dari nilai terbesar. Tahun 2011 dan 2014 belum penuh.",
+          "banding": "SQL pembanding: olap/query-sql.sql, bagian P3. Sama dengan batang di panel Penjualan per wilayah di Dashboard (filter Tahun = Semua).",
+          "mdx": [
+            "SELECT NON EMPTY CrossJoin([Tanggal Pesan].[Tahun].Members, {[Measures].[Nilai Penjualan], [Measures].[Jumlah Unit]}) ON COLUMNS,",
+            "       NON EMPTY Order([Wilayah].[Wilayah].Members, [Measures].[Nilai Penjualan], BDESC) ON ROWS",
+            "FROM [Penjualan Reseller]"
+          ]
+        }
+      ]
+    },
+    {
+      "bagian": "promosi",
+      "judul": "Promosi",
+      "queries": [
+        {
+          "id": "promosi",
+          "judul": "Nilai diskon per jenis promosi per kategori (P4)",
+          "deskripsi": "Jenis promosi mana yang memberi diskon terbesar, untuk kategori apa, dan berapa unit yang terjual. No Discount tampil dengan diskon 0.",
+          "banding": "SQL pembanding: olap/query-sql.sql, bagian P4. Sama dengan batang bertumpuk di panel Diskon per promosi di Dashboard.",
+          "mdx": [
+            "SELECT NON EMPTY CrossJoin([Produk].[Kategori].Members, {[Measures].[Nilai Diskon], [Measures].[Jumlah Unit]}) ON COLUMNS,",
+            "       NON EMPTY [Promosi].[Jenis Promosi].Members ON ROWS",
+            "FROM [Penjualan Reseller]"
+          ]
+        }
+      ]
+    },
+    {
+      "bagian": "reseller",
+      "judul": "Reseller",
+      "queries": [
+        {
+          "id": "reseller_tipe",
+          "judul": "Penjualan dan margin per tipe bisnis",
+          "deskripsi": "Hierarki kedua dimensi Reseller (Tipe Bisnis). Hierarki utama Negara, Provinsi, Kota, Reseller bisa dipilih lewat navigator.",
+          "banding": "SQL pembanding: jumlahkan per tipe_bisnis dari dim_reseller (lihat docs/cek-angka.md, bagian Reseller). Sama dengan tabel Per tipe bisnis di Analysis.",
+          "mdx": [
+            "SELECT {[Measures].[Nilai Penjualan], [Measures].[Margin Kotor], [Measures].[Persentase Margin], [Measures].[Jumlah Pesanan]} ON COLUMNS,",
+            "       NON EMPTY [Reseller.Tipe Bisnis].[Tipe Bisnis].Members ON ROWS",
+            "FROM [Penjualan Reseller]"
+          ]
+        }
+      ]
+    },
+    {
+      "bagian": "data",
+      "judul": "Catatan data",
+      "queries": [
+        {
+          "id": "produk_707",
+          "judul": "Uji SCD tipe 2: produk 707",
+          "deskripsi": "Produk 707 punya tiga versi biaya di dim_produk, tetapi di cube tampil satu anggota dengan total semua versi (level Produk memakai produk_id).",
+          "banding": "SQL pembanding: olap/query-sql.sql, bagian U2. Jumlah Baris Pesanan harus 853.",
+          "mdx": [
+            "SELECT {[Measures].[Nilai Penjualan], [Measures].[Jumlah Unit], [Measures].[Jumlah Baris Pesanan]} ON COLUMNS,",
+            "       {[Produk].[Accessories].[Helmets].[Sport-100 Helmet, Red]} ON ROWS",
+            "FROM [Penjualan Reseller]"
+          ]
+        },
+        {
+          "id": "tanggal_kirim",
+          "judul": "Pesanan per tahun kirim (tiga peran tanggal)",
+          "deskripsi": "Dimensi Tanggal yang sama dipakai tiga kali: Tanggal Pesan, Tanggal Jatuh Tempo, Tanggal Kirim (role-playing). Di sini dipakai sebagai tahun kirim.",
+          "banding": "SQL pembanding: kelompokkan per tahun dari tanggal_kirim_key (lihat docs/cek-angka.md, bagian Catatan data). Total tetap 3.806 pesanan.",
+          "mdx": [
+            "SELECT {[Measures].[Jumlah Pesanan], [Measures].[Nilai Penjualan]} ON COLUMNS,",
+            "       NON EMPTY [Tanggal Kirim].[Tahun].Members ON ROWS",
+            "FROM [Penjualan Reseller]"
+          ]
+        }
+      ]
+    },
+    {
+      "bagian": "eksplorasi",
+      "judul": "Eksplorasi",
+      "halaman": "eksplorasi.html",
+      "nama_halaman": "Eksplorasi",
+      "queries": [
+        {
+          "id": "reseller_pareto",
+          "anker": "p6",
+          "judul": "20 reseller terbesar (E1)",
+          "deskripsi": "Reseller dengan nilai penjualan terbesar beserta margin kotornya. Baris teratas sama dengan batang paling kiri di grafik Pareto. Pindahkan Tanggal Pesan ke filter untuk memilih tahun.",
+          "banding": "SQL pembanding: blok Cara cek angka ini di laman Eksplorasi, E1 (query pertama, 20 baris teratas).",
+          "mdx": [
+            "SELECT {[Measures].[Nilai Penjualan], [Measures].[Margin Kotor], [Measures].[Persentase Margin], [Measures].[Jumlah Pesanan]} ON COLUMNS,",
+            "       TopCount([Reseller].[Reseller].Members, 20, [Measures].[Nilai Penjualan]) ON ROWS",
+            "FROM [Penjualan Reseller]"
+          ]
+        },
+        {
+          "id": "perubahan_kategori",
+          "anker": "p7",
+          "judul": "Kategori per tahun (E2)",
+          "deskripsi": "Nilai penjualan dan margin kotor tiap kategori per tahun pesan. Selisih dua kolom tahun = batang perubahan di waterfall bila periodenya setahun penuh. Klik + pada kategori untuk turun ke subkategori.",
+          "banding": "SQL pembanding: blok Cara cek angka ini di laman Eksplorasi, E2. Tahun pertama dan terakhir di data belum penuh, jadi waterfall memakai periode yang sama.",
+          "mdx": [
+            "SELECT NON EMPTY CrossJoin([Tanggal Pesan].[Tahun].Members, {[Measures].[Nilai Penjualan], [Measures].[Margin Kotor]}) ON COLUMNS,",
+            "       NON EMPTY [Produk].[Kategori].Members ON ROWS",
+            "FROM [Penjualan Reseller]"
+          ]
+        },
+        {
+          "id": "arus",
+          "anker": "p9",
+          "judul": "Kategori × negara × tipe reseller (E4)",
+          "deskripsi": "Satu baris per jalur utuh di Sankey: kategori produk, negara wilayah penjualan, dan tipe bisnis reseller, dengan nilai penjualan dan margin kotornya.",
+          "banding": "SQL pembanding: blok Cara cek angka ini di laman Eksplorasi, E4. Sama dengan tabel Lihat sebagai tabel di bawah Sankey.",
+          "mdx": [
+            "SELECT {[Measures].[Nilai Penjualan], [Measures].[Margin Kotor], [Measures].[Persentase Margin]} ON COLUMNS,",
+            "       NON EMPTY CrossJoin(CrossJoin([Produk].[Kategori].Members, [Wilayah].[Negara].Members), [Reseller.Tipe Bisnis].[Tipe Bisnis].Members) ON ROWS",
+            "FROM [Penjualan Reseller]"
+          ]
+        }
+      ]
+    }
+  ]
+}

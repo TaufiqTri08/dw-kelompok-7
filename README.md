@@ -74,6 +74,24 @@ dw-kelompok-7/
 | `docs/panduan-pekan12.md` | Langkah menjalankan di Spoon dan Kitchen, serta bukti yang harus disimpan |
 | `laporan/pekan-13.md` | Laporan progres untuk Steering Review pekan 13 |
 
+## Isi pertemuan 14 (dipresentasikan pekan 15)
+
+Dashboard interaktif, laman Analysis, laman Eksplorasi, dan OLAP view dalam satu situs. Langkah dari nol ada di `dashboard/README.md`.
+
+| File | Isi |
+|------|-----|
+| `dashboard/index.html`, `dashboard/analysis.html`, `dashboard/assets/` | Dashboard (P1 sampai P5, filter tahun dan wilayah) dan Analysis (temuan, rekomendasi, catatan data, penjelajah pesanan) |
+| `dashboard/eksplorasi.html`, `dashboard/api/fungsi_eksplorasi.php` | Eksplorasi: pertanyaan lanjutan E1 sampai E4 (Pareto, waterfall, sebaran margin per pesanan, Sankey), tiap grafik dengan SQL pengecek |
+| `dashboard/api/api.php`, `dashboard/api/fungsi.php` | Backend: nama query lewat `?q=`, nilai filter lewat parameter, tanpa SQL dari browser |
+| `dashboard/api/config.example.php` | Contoh koneksi. `config.php` (kata sandi asli) tidak ikut Git |
+| `dashboard/cek-angka.php`, `docs/cek-angka.md` | Bukti angka Dashboard, Analysis, OLAP view, dan SQL sama |
+| `olap/queries.json`, `olap/buat_query.py`, `olap/web/` | 15 query MDX untuk OLAP view (Mondrian dan JPivot di Tomcat): per bagian Analysis, plus tiga untuk Eksplorasi |
+| `sql/baca-dashboard.sql` | Akun database khusus baca untuk halaman web |
+| `docs/latihan-demo.md` | Skenario demo, daftar periksa, dan cadangan |
+| `docs/eksplorasi.md` | Pertanyaan lanjutan E1 sampai E4 di luar lima pertanyaan bisnis |
+| `docs/pemulihan-mysql.md` | Resep memulihkan MySQL XAMPP dan data warehouse kalau database rusak |
+| `tools/impor.php`, `tools/buat-akun-baca.php`, `tools/pasang-olap.php` | Pengimpor dump tanpa `mysql.exe`, pembuat ulang akun baca `dw_baca`, dan pemasang berkas OLAP ke Tomcat (mengisi kata sandi dari `config.php`) |
+
 ## Menyiapkan database sumber
 
 Sumber data adalah dump MariaDB `adventureworks2` dari dosen (AdventureWorks2017 dari Microsoft, data 2011–2014, rincian di `docs/sumber-data.md`). Dump di-import apa adanya ke MySQL XAMPP. File dump dibagikan ke semua anggota dan **tidak** di-commit ke repositori.

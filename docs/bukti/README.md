@@ -34,3 +34,23 @@ ERD hasil reverse engineering ada di `docs/img/dw_kelompok_7.png` (dijelaskan di
 Screenshot rekonsiliasi diambil setelah jalan ke-2, saat DW berisi hasil final. Bukti jalan ke-1 adalah `kitchen-jalan-1.log` dan kesamaan sidik jari bagian F.
 
 Langkah lengkapnya ada di `docs/panduan-pekan12.md`.
+
+## Pertemuan 14 (dipresentasikan pekan 15)
+
+Diambil 2026-12-07 di laptop Taufiq, data warehouse sesudah dibangun ulang (MariaDB 10.4.32). Isi dan tabel hasilnya ada di `docs/cek-angka.md`.
+
+| Berkas | Isi | Tugas | Status |
+|--------|-----|-------|--------|
+| `cek-angka-jalan-1.txt` | Keluaran utuh `php cek-angka.php`: 77 pemeriksaan, 0 BEDA, tabel per tahun. Label masih P6 sampai P9 (sekarang E1 sampai E4) | 6 | [ada] |
+| `cek-dashboard-p1-p2.png` | Dashboard: P1 nilai penjualan per kuartal per kategori dan P2 sales person terbaik, data asli | 2, 6 | [ada] |
+| `cek-dashboard-p3-p4.png` | Dashboard: P3 penjualan per wilayah dan P4 diskon per jenis promosi (New Product 2.323 unit). Ada pemberitahuan Alat Pemotong di pojok kanan bawah | 2, 6 | [ada] |
+| `cek-analysis-tahun.png` | Analysis: tabel per tahun (nilai penjualan, total biaya, margin kotor, persen margin, pesanan) dan tabel pertumbuhan per kategori. Ada pemberitahuan Alat Pemotong di pojok kanan bawah | 3, 6 | [ada] |
+| `cek-analysis-grafik.png` | Analysis: grafik margin kotor per tahun (352 rb, 428 rb, −274 rb, −28 rb) dan nilai penjualan per kuartal, narasi "Apa yang terlihat" (periode sama 28 Jan sampai 31 Des 2013 lawan 2012: 32.890.352 lawan 25.232.912, margin −274.358 lawan 357.325). Ada pemberitahuan Alat Pemotong di pojok kanan bawah | 3, 6 | [ada] |
+| `cek-olap-ringkasan.png` | OLAP view `ringkasan`: total dan per tahun (80.487.704,20; 3.806 pesanan; 214.516 unit) | 4, 6 | [ada] |
+| `cek-angka-jalan-2.txt` | Keluaran `cek-angka.php` versi baru (P1 dan P2 ikut diperiksa) | 6 | [belum] |
+| `uji-akun-baca.txt` | Dua baris terakhir `tools\buat-akun-baca.php`: 60.919 terbaca, DELETE ditolak galat 1142 | 1 | [belum] |
+| `cek-eksplorasi.png`, `cek-eksplorasi-sql.png` | Laman Eksplorasi dan hasil SQL di blok "Cara cek angka ini" | 3, 6 | [belum] |
+| `cek-olap-margin-tahun.png` | OLAP view `margin_tahun` | 4, 6 | [belum] |
+
+Tangkapan layar yang masih ada pemberitahuan di pojoknya boleh diganti kalau sempat diambil ulang; isinya sudah terbaca dan tidak mengubah angka.
+Pemulihan MySQL hari itu dicatat di `docs/pemulihan-mysql.md`.

@@ -1,0 +1,57 @@
+PAKET V5 | Pertemuan 14 | Kelompok 7 (Penjualan Reseller)
+==========================================================
+
+Isi zip: 53 berkas yang berbeda dari GitHub main. Sifatnya kumulatif, jadi menggantikan v2 sampai v4.
+dashboard\api\config.php TIDAK ada di zip, jadi kata sandi Anda tidak tertimpa.
+
+YANG BERUBAH
+ 1. Eksplorasi P6 sampai P9 diberi nama E1 sampai E4 (bonus di luar lima pertanyaan bisnis).
+    docs\pertanyaan-bisnis.md kembali berisi P1 sampai P5 saja; Eksplorasi dijelaskan di docs\eksplorasi.md.
+    Ini pilihan bawaan saya karena pertanyaan soal ini belum dijawab. Kalau mau kembali ke P6 sampai P9, pakai zip v4.
+ 2. dashboard\cek-angka.php: ditambah pemeriksaan P1 per kuartal dan P2 sales person 2012. Diharapkan sekitar 95 pemeriksaan.
+ 3. docs\cek-angka.md sudah terisi dari hasil yang Anda kirim. docs\bukti\ berisi bukti hasilnya.
+ 4. docs\pemulihan-mysql.md: resep memulihkan MySQL. tools\ berisi tiga skrip PHP (impor.php, buat-akun-baca.php, pasang-olap.php).
+ 5. sql\baca-dashboard.sql: contoh uji DELETE memakai baris yang tidak ada (aman).
+
+LANGKAH 1. PASANG PAKET (cmd baru, bukan terminal yang menjalankan php -S)
+ a. Ekstrak zip ini ke C:\Users\anggo\Downloads\paket-v5
+ b. Jalankan satu perintah ini:
+
+    xcopy "C:\Users\anggo\Downloads\paket-v5" "C:\Users\anggo\Downloads\dw-kelompok-7-main\dw-kelompok-7-main" /E /I /Y
+
+ c. Di browser, buka Dashboard lalu tekan Ctrl+F5. Server php -S tidak perlu dimatikan.
+ d. BACA-DULU.txt ikut tersalin ke folder repo; boleh dihapus.
+
+LANGKAH 2. JALANKAN cek-angka.php (jalan 2)
+
+    cd C:\Users\anggo\Downloads\dw-kelompok-7-main\dw-kelompok-7-main\dashboard
+
+    C:\xampp\php\php.exe cek-angka.php
+
+ Harapan: baris terakhir "N pemeriksaan, 0 BEDA" dengan N sekitar 95, dan label Eksplorasi sudah E1 sampai E4.
+ Kirim seluruh keluaran ke saya.
+
+LANGKAH 3. UJI AKUN BACA SAJA
+
+    cd ..
+
+    C:\xampp\php\php.exe tools\buat-akun-baca.php
+
+ Harapan: "Baris fakta terbaca: 60.919  OK" dan "DELETE ditolak, galat 1142  OK". Kirim keluarannya.
+ (Skrip ini hanya membuat ulang akun dw_baca dengan kata sandi dari config.php. Tidak mengubah data.)
+
+LANGKAH 4. OPSIONAL: PERBARUI JUDUL DI OLAP VIEW
+ Hanya judul tiga query (reseller_pareto, perubahan_kategori, arus) dan index.jsp yang berubah dari P6/P7/P9 menjadi E1/E2/E4.
+ Angka tidak berubah. Kalau dilewati, OLAP view tetap berfungsi, hanya judulnya masih lama.
+
+    C:\xampp\php\php.exe tools\pasang-olap.php
+
+ Lalu Stop dan Start Tomcat di XAMPP Control Panel. Skrip ini menyalin isi olap\web ke C:\xampp\tomcat\webapps\olap
+ dan mengisi kata sandi dari config.php. web.xml tidak disentuh. Kalau folder Tomcat di tempat lain, tulis folder itu
+ sesudah nama skrip, di dalam tanda kutip.
+
+JANGAN DILAKUKAN SEBELUM PRESENTASI
+ - Mengimpor database lain (adventureworks2 dan 15 lainnya). Semuanya aman di C:\xampp\mysql\cadangan_semua\semua.sql dan data_old.
+ - Mengubah my.ini, atau mematikan MySQL dengan paksa.
+ - Commit dan tag v1.0: tunggu sampai latihan demo selesai.
+Kalau MySQL mati lagi: docs\pemulihan-mysql.md.

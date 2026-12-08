@@ -1,0 +1,91 @@
+/*
+ * olap-view.css  |  Tema OLAP view, senada dengan wireframe v3 (sama dengan laman Dashboard, Analysis, dan Eksplorasi).
+ * Dimuat PALING AKHIR agar menimpa CSS bawaan JPivot dan WCF. File bawaan tidak diubah;
+ * semua penyesuaian di-scope lewat pembungkus .pv-table, .pv-panel, .pv-toolbar.
+ */
+:root{--bg:#F3F4F6;--surface:#fff;--ink:#111827;--muted:#5F6877;--line:#E1E4E8;--line-strong:#C9CED6;--gelap:#374151;
+  --accent:#1D5FA6;--accent-soft:#E3ECF7;--head:#EDEFF2;--zebra:#F8F9FA;--danger:#B4441B;--warn:#9A5B00;
+  --font:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:14px/1.5 var(--font)}
+a{color:var(--accent)}
+.wrap{max-width:1280px;margin:0 auto;padding-left:28px;padding-right:28px}
+main.wrap{padding-top:22px;padding-bottom:40px}
+
+/* pita atas: logo dan pill navigasi gelap (sama dengan Dashboard, Analysis, dan Eksplorasi) */
+.pv-header{background:transparent;color:var(--ink);padding-top:22px}
+.pv-header .wrap{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.pv-brand{width:48px;height:48px;border-radius:12px;background:#D1D5DB;color:#374151;font-size:14px;font-weight:800;letter-spacing:.02em;
+  display:grid;place-items:center;text-decoration:none;flex:none}
+.pv-nav{display:flex;gap:4px;background:var(--gelap);border-radius:999px;padding:6px;overflow-x:auto;max-width:100%}
+.pv-nav a{color:#E5E7EB;text-decoration:none;font-weight:600;font-size:15px;padding:9px 18px;border-radius:999px;white-space:nowrap}
+.pv-nav a:hover{background:rgba(255,255,255,.12)}
+.pv-nav a[aria-current="page"]{background:#6B7280;color:#fff;font-weight:700}
+.pv-nav a:focus-visible,.pv-brand:focus-visible{outline:3px solid #7FB0E6;outline-offset:2px}
+
+h1.pv-title{font-size:clamp(28px,3.6vw,40px);font-weight:800;letter-spacing:-.02em;line-height:1.1;margin:26px 0 8px}
+p.pv-desc{margin:2px 0 4px;font-size:15px;max-width:860px}
+p.pv-sub{margin:0 0 16px;color:var(--muted);font-size:15px}
+.pv-card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:18px 20px;margin-bottom:14px}
+.pv-card h3,.pv-card-title{margin:0 0 10px;font-size:14px;font-weight:700}
+.pv-alert{border-radius:14px;padding:11px 14px;margin-bottom:14px;background:#FFF4DE;color:var(--warn);border:1px solid #EFD5A2;font-weight:600}
+footer.pv-footer{color:var(--muted);font-size:12.5px;padding:18px 20px 30px;text-align:center;border-top:1px solid #D1D5DB}
+
+/* daftar query (index.jsp) */
+.pv-group{margin:26px 0}
+.pv-group-head{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.pv-group-head h2{margin:0;font-size:22px;font-weight:800}
+.pv-count{margin-left:auto;font-size:12.5px;font-weight:700;padding:3px 12px;border-radius:999px;background:var(--gelap);color:#fff}
+.pv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+a.pv-cube{display:flex;flex-direction:column;text-decoration:none;color:var(--ink);background:var(--surface);
+  border:1px solid var(--line);border-radius:20px;padding:20px}
+a.pv-cube:hover{border-color:#6B7280;background:#FAFAFB}
+a.pv-cube:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+a.pv-cube strong{font-size:15.5px;margin-bottom:4px}
+a.pv-cube span{color:var(--muted);font-size:13px}
+a.pv-cube em{margin-top:auto;padding-top:10px;font-style:normal;font-weight:700;font-size:13px;color:var(--accent)}
+.pv-tips ol{margin:0;padding-left:20px}.pv-tips li{margin-bottom:6px}
+
+/* toolbar JPivot */
+.pv-toolbar{padding:8px 10px;position:sticky;top:0;z-index:20}
+.pv-toolbar table{border-collapse:separate;border-spacing:3px}
+.pv-toolbar td{padding:0}
+.pv-toolbar input[type="image"],.pv-toolbar a img{display:block;width:32px;height:32px;padding:4px;border-radius:6px;border:1px solid transparent}
+.pv-toolbar input[type="image"]:hover,.pv-toolbar a:hover img{background:var(--accent-soft);border-color:#B9CDE6}
+.pv-toolbar td div{width:10px!important;height:26px;border-left:1px solid var(--line);margin-left:5px}
+
+/* tabel pivot */
+.pv-table{overflow:auto;max-height:75vh;padding:0}
+.pv-table table{border-collapse:separate;border-spacing:0;border:0;font:13px/1.4 var(--font);min-width:100%}
+.pv-table th,.pv-table td{border:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:8px 12px;font-size:13px;font-family:var(--font);color:var(--ink);vertical-align:middle}
+.pv-table th[class^="column-heading"],.pv-table th.corner-heading,.pv-table th.heading-heading{background:var(--head);font-weight:700;text-align:left;white-space:nowrap;position:sticky;top:0;z-index:2}
+.pv-table th.corner-heading{z-index:3;left:0}
+.pv-table th[class^="row-heading"]{background:var(--surface);font-weight:600;text-align:left;white-space:nowrap;position:sticky;left:0;z-index:1;box-shadow:inset -1px 0 0 var(--line-strong)}
+.pv-table td[class^="cell-"]{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;background:var(--surface)}
+.pv-table tr:nth-child(even) td[class^="cell-"]{background:var(--zebra)}
+.pv-table tr:hover td[class^="cell-"],.pv-table tr:hover th[class^="row-heading"]{background:var(--accent-soft)}
+.pv-table th img,.pv-table td img{vertical-align:-3px;margin-right:4px}
+.pv-table th a,.pv-table td a{color:var(--ink);text-decoration:none}
+.pv-table th a:hover{color:var(--accent);text-decoration:underline}
+
+/* filter aktif */
+.pv-slicer{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;font-size:13px}
+.pv-slicer>span.label{font-weight:700;color:#fff;background:var(--gelap);padding:2px 12px;border-radius:999px;font-size:12.5px}
+.pv-slicer table{border-collapse:collapse}.pv-slicer td,.pv-slicer th{padding:2px 6px;font:13px var(--font)}
+
+/* panel: navigator, editor MDX, form */
+.pv-panel{border-top:1px solid var(--line)}
+.pv-panel table{border-collapse:collapse;width:100%;font:13px var(--font)}
+.pv-panel th,.pv-panel td{font:13px/1.4 var(--font)!important;color:var(--ink)!important;padding:8px 10px;border-bottom:1px solid var(--line);text-align:left}
+.pv-panel th.navi-axis,.pv-panel th[class^="xform-title"]{background:var(--head)!important;font-weight:700}
+.pv-panel textarea{width:100%;min-height:160px;font:13px/1.5 ui-monospace,Consolas,monospace!important;border:1px solid var(--line-strong);border-radius:6px;padding:8px}
+.pv-panel input[type="submit"],.pv-panel input[type="button"]{font:600 13px var(--font);border-radius:10px;padding:8px 18px;cursor:pointer;border:1px solid var(--gelap);background:var(--gelap);color:#fff}
+.pv-chart img{max-width:100%;height:auto}
+@media (max-width:640px){.wrap{padding-left:14px;padding-right:14px}.pv-table{max-height:none}}
+
+/* tambahan Kelompok 7: baris pembanding angka dan tautan silang di atas tabel */
+p.pv-banding{margin:0 0 14px;padding:8px 12px;border-left:3px solid var(--accent);background:var(--accent-soft);border-radius:0 6px 6px 0;font-size:13px;max-width:860px}
+.pv-links{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 16px}
+.pv-links a{display:inline-block;padding:7px 16px;border:1px solid var(--line-strong);border-radius:999px;background:var(--surface);text-decoration:none;font-weight:600;font-size:13px}
+.pv-links a:hover{border-color:var(--accent);background:var(--accent-soft)}

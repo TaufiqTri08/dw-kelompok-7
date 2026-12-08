@@ -47,3 +47,9 @@ Usulan awal berisi tujuh pertanyaan. Dua di antaranya dilepas supaya tim fokus p
 | Berapa porsi nilai penjualan reseller dalam mata uang selain USD di tiap wilayah? | Nilai di sumber sudah dalam USD, sehingga porsi mata uang tidak mengubah angka yang dianalisis |
 
 Kolom pendukungnya (`tipe_bisnis`, `spesialisasi` di `dim_reseller`, serta dimensi `dim_mata_uang`) tetap disimpan. Biayanya kecil dan bisa dipakai kalau pertanyaan itu diajukan kembali, tanpa mengubah desain.
+
+## Di luar lima pertanyaan ini
+
+Laman Eksplorasi (pertemuan 14) memuat empat pertanyaan tambahan bernomor **E1 sampai E4**. Nomornya sengaja berbeda dari P1 sampai P5:
+kelima pertanyaan di atas adalah yang disepakati di piagam proyek dan dibahas di Steering Review, sedangkan E1 sampai E4 adalah bonus
+yang dijawab dari star schema yang sama, tanpa mengubah tabel, ETL, atau cube. Rinciannya ada di `docs/eksplorasi.md`.

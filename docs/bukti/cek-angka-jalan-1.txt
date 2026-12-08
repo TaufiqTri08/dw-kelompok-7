@@ -1,0 +1,93 @@
+
+C:\Users\anggo\Downloads\dw-kelompok-7-main\dw-kelompok-7-main\dashboard>C:\xampp\php\php.exe cek-angka.php
+Pemeriksaan                                                Dashboard/Analysis        SQL mandiri      Selisih  Hasil
+--------------------------------------------------------------------------------------------------------------------------
+Total: nilai penjualan                                        80.487.704,2043    80.487.704,2043       0,0000  OK
+Total: nilai diskon                                              527.507,9262       527.507,9262       0,0000  OK
+Total: margin kotor                                              476.896,9792       476.896,9792       0,0000  OK
+Total: jumlah pesanan                                              3.806,0000         3.806,0000       0,0000  OK
+Total: jumlah unit                                               214.516,0000       214.516,0000       0,0000  OK
+Total: baris fakta                                                60.919,0000        60.919,0000       0,0000  OK
+Acuan pekan 13: nilai penjualan 80.487.704,18                 80.487.704,2043    80.487.704,1800       0,0243  OK
+Acuan pekan 13: nilai diskon 527.507,91                          527.507,9262       527.507,9100       0,0162  OK
+Acuan pekan 13: margin kotor 476.896,95                          476.896,9792       476.896,9500       0,0292  OK
+Acuan pekan 13: pesanan 3.806                                      3.806,0000         3.806,0000       0,0000  OK
+Acuan pekan 13: unit 214.516                                     214.516,0000       214.516,0000       0,0000  OK
+Acuan pekan 13: baris fakta 60.919                                60.919,0000        60.919,0000       0,0000  OK
+Tahun 2011: nilai penjualan                                    8.778.551,9996     8.778.551,9996       0,0000  OK
+Tahun 2011: margin kotor                                         351.614,3764       351.614,3764       0,0000  OK
+Tahun 2011: jumlah pesanan                                           406,0000           406,0000       0,0000  OK
+Tahun 2012: nilai penjualan                                   27.133.701,3839    27.133.701,3839       0,0000  OK
+Tahun 2012: margin kotor                                         427.633,7522       427.633,7522       0,0000  OK
+Tahun 2012: jumlah pesanan                                         1.172,0000         1.172,0000       0,0000  OK
+Tahun 2013: nilai penjualan                                   32.890.351,7375    32.890.351,7375       0,0000  OK
+Tahun 2013: margin kotor                                        -274.358,4458      -274.358,4458       0,0000  OK
+Tahun 2013: jumlah pesanan                                         1.598,0000         1.598,0000       0,0000  OK
+Tahun 2014: nilai penjualan                                   11.685.099,0833    11.685.099,0833       0,0000  OK
+Tahun 2014: margin kotor                                         -27.992,7036       -27.992,7036       0,0000  OK
+Tahun 2014: jumlah pesanan                                           630,0000           630,0000       0,0000  OK
+Jumlah semua tahun = total: nilai penjualan                   80.487.704,2043    80.487.704,2043       0,0000  OK
+Jumlah semua tahun = total: margin kotor                         476.896,9792       476.896,9792       0,0000  OK
+Jumlah semua tahun = total: jumlah pesanan                         3.806,0000         3.806,0000       0,0000  OK
+Wilayah semua tahun: jumlah semua wilayah                     80.487.704,2043    80.487.704,2043       0,0000  OK
+Wilayah 2011: jumlah semua wilayah                             8.778.551,9996     8.778.551,9996       0,0000  OK
+Wilayah 2012: jumlah semua wilayah                            27.133.701,3839    27.133.701,3839       0,0000  OK
+Wilayah 2013: jumlah semua wilayah                            32.890.351,7375    32.890.351,7375       0,0000  OK
+Wilayah 2014: jumlah semua wilayah                            11.685.099,0833    11.685.099,0833       0,0000  OK
+Tren wilayah: jumlah semua tahun dan wilayah = total          80.487.704,2043    80.487.704,2043       0,0000  OK
+Tren wilayah Southwest: jumlah tahun = batang                 18.466.458,7925    18.466.458,7925       0,0000  OK
+Tren wilayah Canada: jumlah tahun = batang                    14.377.925,5965    14.377.925,5965       0,0000  OK
+Tren wilayah Northwest: jumlah tahun = batang                 12.435.076,0001    12.435.076,0001       0,0000  OK
+Tren wilayah Central: jumlah tahun = batang                    7.906.008,1777     7.906.008,1777       0,0000  OK
+Tren wilayah Southeast: jumlah tahun = batang                  7.867.416,2251     7.867.416,2251       0,0000  OK
+Tren wilayah Northeast: jumlah tahun = batang                  6.932.842,0148     6.932.842,0148       0,0000  OK
+Tren wilayah France: jumlah tahun = batang                     4.607.537,9350     4.607.537,9350       0,0000  OK
+Tren wilayah United Kingdom: jumlah tahun = batang             4.279.008,8266     4.279.008,8266       0,0000  OK
+Tren wilayah Germany: jumlah tahun = batang                    2.021.095,2593     2.021.095,2593       0,0000  OK
+Tren wilayah Australia: jumlah tahun = batang                  1.594.335,3767     1.594.335,3767       0,0000  OK
+Promosi: jumlah semua sel diskon = total diskon                  527.507,9262       527.507,9262       0,0000  OK
+Produk di bawah biaya: banyak baris (maks 10)                         10,0000            10,0000       0,0000  OK
+  peringkat 1 produk 957 vs 957                                 -259.044,2133      -259.044,2133       0,0000  OK
+  peringkat 1 nomor produk sama                                      957,0000           957,0000       0,0000  OK
+  peringkat 2 produk 954 vs 954                                 -218.141,4413      -218.141,4413       0,0000  OK
+  peringkat 2 nomor produk sama                                      954,0000           954,0000       0,0000  OK
+  peringkat 3 produk 976 vs 976                                 -124.435,0228      -124.435,0228       0,0000  OK
+  peringkat 3 nomor produk sama                                      976,0000           976,0000       0,0000  OK
+  peringkat 4 produk 762 vs 762                                 -121.322,8903      -121.322,8903       0,0000  OK
+  peringkat 4 nomor produk sama                                      762,0000           762,0000       0,0000  OK
+  peringkat 5 produk 955 vs 955                                 -121.257,6087      -121.257,6087       0,0000  OK
+  peringkat 5 nomor produk sama                                      955,0000           955,0000       0,0000  OK
+  peringkat 6 produk 973 vs 973                                  -93.815,1675       -93.815,1675       0,0000  OK
+  peringkat 6 nomor produk sama                                      973,0000           973,0000       0,0000  OK
+  peringkat 7 produk 969 vs 969                                  -71.141,3523       -71.141,3523       0,0000  OK
+  peringkat 7 nomor produk sama                                      969,0000           969,0000       0,0000  OK
+  peringkat 8 produk 793 vs 793                                  -68.123,9717       -68.123,9717       0,0000  OK
+  peringkat 8 nomor produk sama                                      793,0000           793,0000       0,0000  OK
+  peringkat 9 produk 956 vs 956                                  -63.708,0693       -63.708,0693       0,0000  OK
+  peringkat 9 nomor produk sama                                      956,0000           956,0000       0,0000  OK
+  peringkat 10 produk 794 vs 794                                 -58.621,7087       -58.621,7087       0,0000  OK
+  peringkat 10 nomor produk sama                                     794,0000           794,0000       0,0000  OK
+Eksplorasi P6: jumlah semua reseller = total                  80.487.704,2043    80.487.704,2043       0,0000  OK
+Eksplorasi P6: banyak reseller                                       635,0000           635,0000       0,0000  OK
+Eksplorasi P6: porsi 20% reseller teratas                              0,6668             0,6668       0,0000  OK
+Eksplorasi P7: nilai 2013-01-28 s.d. 2013-12-31               32.890.351,7375    32.890.351,7375       0,0000  OK
+Eksplorasi P7: nilai 2012-01-28 s.d. 2012-12-31               25.232.912,4535    25.232.912,4535       0,0000  OK
+Eksplorasi P7: margin periode ini                               -274.358,4458      -274.358,4458       0,0000  OK
+Eksplorasi P7: margin periode lalu                               357.325,3624       357.325,3624       0,0000  OK
+Eksplorasi P8: pesanan (Semua tipe)                                3.806,0000         3.806,0000       0,0000  OK
+Eksplorasi P8: jumlah pesanan semua pita                           3.806,0000         3.806,0000       0,0000  OK
+Eksplorasi P8: pesanan rugi                                        1.630,0000         1.630,0000       0,0000  OK
+Eksplorasi P9: jumlah semua jalur = total nilai               80.487.704,2043    80.487.704,2043       0,0000  OK
+Eksplorasi P9: jumlah semua jalur = total margin                 476.896,9792       476.896,9792       0,0000  OK
+--------------------------------------------------------------------------------------------------------------------------
+77 pemeriksaan, 0 BEDA.
+
+Per tahun (bandingkan dengan OLAP view: ringkasan dan margin_tahun)
+Tahun     Nilai penjualan        Total biaya       Margin kotor   % margin    Pesanan
+2011         8.778.552,00       8.426.937,62         351.614,38      4,01%        406
+2012        27.133.701,38      26.706.067,63         427.633,75      1,58%      1.172
+2013        32.890.351,74      33.164.710,18        -274.358,45     -0,83%      1.598
+2014        11.685.099,08      11.713.091,79         -27.992,70     -0,24%        630
+Total       80.487.704,20      80.010.807,23         476.896,98      0,59%      3.806
+
+C:\Users\anggo\Downloads\dw-kelompok-7-main\dw-kelompok-7-main\dashboard>

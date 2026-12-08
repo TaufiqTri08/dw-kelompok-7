@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Analisis Penjualan Reseller</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script>window.Chart || document.write('<script src="assets/chart.umd.min.js"><\/script>')</script>
+<link rel="stylesheet" href="assets/app.css">
+<style>
+/* ---------- khusus laman analysis ---------- */
+.hero{padding:30px 0 12px}
+.eyebrow{display:inline-block;font-size:13px;font-weight:700;color:#fff;background:var(--gelap);padding:4px 12px;border-radius:999px}
+.hero h1{font-size:clamp(30px,4.2vw,46px);line-height:1.08;font-weight:800;letter-spacing:-.02em;margin:14px 0 10px;max-width:24ch}
+.hero .lede{font-size:17px;color:var(--muted);max-width:70ch;margin:0}
+.toc{position:sticky;top:0;z-index:20;background:rgba(243,244,246,.94);backdrop-filter:blur(6px);padding:8px 0}
+.toc .wrap{display:flex;gap:6px;overflow-x:auto}
+.toc a{white-space:nowrap;text-decoration:none;color:#374151;background:#fff;border:1px solid var(--line);font-weight:600;font-size:14px;padding:7px 14px;border-radius:999px}
+.toc a:hover{background:#E5E7EB;color:var(--ink)}
+section{padding-top:30px;scroll-margin-top:60px}
+section h2{font-size:26px;font-weight:800;letter-spacing:-.01em;margin:0 0 4px}
+section .sub{color:var(--muted);margin:0 0 10px;max-width:78ch}
+.schema{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:13px;color:var(--muted);margin:0 0 14px}
+.schema .tag{font-weight:700;color:var(--ink);background:#fff;border:1px solid #D1D5DB;padding:1px 10px;border-radius:999px}
+.schema .olaps{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.schema a.olap{font-weight:650;text-decoration:none;border:1px solid var(--accent);color:var(--accent);background:#fff;padding:5px 14px;border-radius:999px;white-space:nowrap}
+.schema a.olap:hover{background:var(--accent-soft)}
+.tile .lbl{font-size:13px;color:var(--muted)}
+.tile .val{font-size:26px;font-weight:750;margin:2px 0;font-variant-numeric:tabular-nums}
+.tile .ket{font-size:13px;color:var(--muted)}
+.temuan h3{margin-bottom:8px}
+.temuan p,.temuan li{max-width:74ch}
+.temuan ol,.temuan ul{padding-left:20px;margin:0}
+.temuan li{margin-bottom:8px}
+.keyfind{margin-top:14px;border-left:4px solid var(--accent)}
+/* angka yang diisi dari API: garis bawah titik, judul menunjukkan asal angka */
+b[data-v]{font-variant-numeric:tabular-nums;border-bottom:1px dotted var(--muted);cursor:help}
+b[data-v].basi{background:#F8E1D8;color:var(--down);border-bottom:2px solid var(--down)}
+.banner{display:none;background:#F8E1D8;color:var(--down);border:1px solid #E7B9A8;border-radius:8px;padding:12px 16px;margin-top:16px;font-weight:600}
+.banner.on{display:block}
+.find{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;padding:12px 0;border-bottom:1px dashed var(--line)}
+.find:last-child{border-bottom:0}
+.find .ic{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:13px;color:#fff;background:var(--warn)}
+.find.info .ic{background:var(--accent)}
+.find b.t{display:block}
+.recs ol{padding-left:22px;margin:0}.recs li{margin-bottom:14px;max-width:84ch}.recs li b.t{display:block}
+.recs .dasar{display:block;font-size:13.5px;color:var(--muted);margin-top:2px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 10px;align-items:center}
+.filters input[type=search]{min-width:260px;flex:1;max-width:340px}
+.filters label{font-size:13.5px;display:flex;gap:6px;align-items:center}
+.pager{display:flex;align-items:center;gap:10px;margin-top:10px}
+.pager button{border:1px solid #9CA3AF;background:var(--panel);border-radius:10px;padding:6px 14px;cursor:pointer}
+.pager button:disabled{opacity:.4;cursor:default}
+tr.detail td{background:var(--panel2);padding:10px 14px}
+tr.detail table{font-size:13px}
+.catgraf{font-size:12.5px;color:var(--muted);margin:6px 0 0}
+@media (max-width:620px){section{scroll-margin-top:60px}.schema .olaps{margin-left:0}}
+</style>
+</head>
+<body>
+<div id="appnav"></div>
+
+<header class="hero"><div class="wrap">
+  <span class="eyebrow">Analisis · cube Penjualan Reseller · Kelompok 7</span>
+  <h1>Penjualan reseller Adventure Works: besar di angka, tipis di margin</h1>
+  <p class="lede">Analisis atas <b data-v="ringkasan.jumlah_pesanan" data-f="bil"></b> pesanan reseller dari
+    <b data-v="ringkasan.awal" data-f="tgl"></b> sampai <b data-v="ringkasan.akhir" data-f="tgl"></b>.
+    Semua angka dihitung langsung dari star schema saat laman ini dibuka.</p>
+  <div class="banner" id="banner"></div>
+  <div class="err" id="err" hidden></div>
+</div></header>
+
+<nav class="toc" aria-label="Isi laman"><div class="wrap">
+  <a href="#ringkasan">Ringkasan</a><a href="#waktu">Waktu</a><a href="#produk">Produk</a><a href="#sales">Sales person</a><a href="#wilayah">Wilayah</a>
+  <a href="#promosi">Promosi</a><a href="#reseller">Reseller</a><a href="#data">Catatan data</a><a href="#rekomendasi">Rekomendasi</a><a href="#jelajah">Penjelajah pesanan</a>
+</div></nav>
+
+<main class="wrap">
+
+<!-- ========== RINGKASAN ========== -->
+<section id="ringkasan">
+  <h2>Ringkasan</h2>
+  <p class="sub">Lima angka utama untuk seluruh periode data. Nilai uang dalam USD.</p>
+  <p class="schema">Dari schema.xml: <span class="tag">Cube</span> Penjualan Reseller <span class="tag">Measure</span> Nilai Penjualan, Jumlah Pesanan, Jumlah Unit
+    <span class="tag">Calculated member</span> Margin Kotor, Persentase Margin
+    <span class="olaps"><a class="olap" data-olap="ringkasan">Telusuri di OLAP view: total dan per tahun</a></span></p>
+  <div class="grid g5">
+    <div class="card tile"><div class="lbl">Nilai penjualan</div><div class="val"><b data-v="ringkasan.nilai_penjualan" data-f="jt"></b></div><div class="ket">Measure Nilai Penjualan</div></div>
+    <div class="card tile"><div class="lbl">Margin kotor</div><div class="val"><b data-v="ringkasan.margin_kotor" data-f="jt"></b></div><div class="ket">Calculated member Margin Kotor</div></div>
+    <div class="card tile"><div class="lbl">Persentase margin</div><div class="val"><b data-v="ringkasan.persen_margin" data-f="pct"></b></div><div class="ket">Calculated member Persentase Margin</div></div>
+    <div class="card tile"><div class="lbl">Jumlah pesanan</div><div class="val"><b data-v="ringkasan.jumlah_pesanan" data-f="bil"></b></div><div class="ket">Measure Jumlah Pesanan (distinct)</div></div>
+    <div class="card tile"><div class="lbl">Jumlah unit</div><div class="val"><b data-v="ringkasan.jumlah_unit" data-f="bil"></b></div><div class="ket">Measure Jumlah Unit</div></div>
+  </div>
+  <div class="card temuan keyfind">
+    <h3>Temuan utama</h3>
+    <ol>
+      <li><b>Margin hampir habis.</b> Dari penjualan <b data-v="ringkasan.nilai_penjualan" data-f="jt"></b>, margin kotor hanya <b data-v="ringkasan.margin_kotor" data-f="jt"></b>
+        (<b data-v="ringkasan.persen_margin" data-f="pct" data-expect="<0.02"></b>). Margin bahkan negatif pada 2013 (<b data-v="d.t.2013.margin" data-f="rp" data-expect="<0"></b>)
+        dan 2014 (<b data-v="d.t.2014.margin" data-f="rp" data-expect="<0"></b>, data sampai <b data-v="ringkasan.akhir" data-f="tgl"></b>).</li>
+      <li><b>Kategori terbesar justru rugi.</b> <b data-v="d.kat_besar.kategori" data-f="teks"></b> menyumbang <b data-v="d.kat_besar.porsi" data-f="pct1" data-expect=">0.8"></b> penjualan,
+        tetapi persentase marginnya <b data-v="d.kat_besar.persen_margin" data-f="pct" data-expect="<0"></b>. Kategori ini menentukan hasil keseluruhan.</li>
+      <li><b>Sepertiga baris pesanan dijual di bawah biaya standar.</b> <b data-v="ringkasan.baris_bawah_biaya" data-f="bil"></b> dari <b data-v="ringkasan.baris" data-f="bil"></b> baris pesanan
+        (<b data-v="ringkasan.porsi_bawah_biaya" data-f="pct1" data-expect=">0.3"></b>) bernilai lebih kecil daripada biaya produknya.</li>
+      <li><b>Penjualan terpusat di tiga wilayah.</b> <b data-v="wilayah.0.nama_wilayah" data-f="teks"></b>, <b data-v="wilayah.1.nama_wilayah" data-f="teks"></b>, dan
+        <b data-v="wilayah.2.nama_wilayah" data-f="teks"></b> bersama menyumbang <b data-v="d.w3_porsi" data-f="pct1"></b> nilai penjualan.</li>
+    </ol>
+  </div>
+</section>
+
+<!-- ========== WAKTU ========== -->
+<section id="waktu">
+  <h2>Waktu</h2>
+  <p class="sub">Bagaimana margin dan penjualan bergerak per tahun dan per kuartal, dan kategori mana yang tumbuh paling cepat.</p>
+  <p class="schema">Dari schema.xml: <span class="tag">Dimensi Tanggal Pesan</span> Tahun › Kuartal › Bulan › Tanggal
+    <span class="tag">Measure</span> Nilai Penjualan <span class="tag">Calculated member</span> Margin Kotor
+    <span class="olaps"><a class="olap" data-olap="margin_tahun">Margin per tahun (P5)</a><a class="olap" data-olap="waktu_kuartal">Penjualan per kuartal (P1)</a></span></p>
+  <div class="grid g2">
+    <div class="card"><h3>Margin kotor per tahun</h3><div class="chartbox"><canvas id="cMargin"></canvas></div>
+      <p class="catgraf">* Tahun belum penuh. Batang merah dan tanda minus = margin negatif.</p></div>
+    <div class="card"><h3>Nilai penjualan per kuartal per kategori</h3><div class="chartbox"><canvas id="cKuartal"></canvas></div>
+      <p class="catgraf">* Kuartal belum penuh (data mulai <span data-v-tgl="ringkasan.awal"></span> berhenti <span data-v-tgl="ringkasan.akhir"></span>), jadi ujung garis terlihat turun.</p></div>
+  </div>
+  <div class="card temuan" style="margin-top:14px"><h3>Apa yang terlihat</h3>
+    <p><b>Margin.</b> Margin kotor 2011 adalah <b data-v="d.t.2011.margin" data-f="rp"></b>, 2012 <b data-v="d.t.2012.margin" data-f="rp"></b>, lalu jatuh ke
+      <b data-v="d.t.2013.margin" data-f="rp" data-expect="<0"></b> di 2013 dan <b data-v="d.t.2014.margin" data-f="rp" data-expect="<0"></b> di 2014 (baru sampai <b data-v="ringkasan.akhir" data-f="bln"></b>).
+      Persentase marginnya <b data-v="d.t.2011.persen_margin" data-f="pct"></b>, <b data-v="d.t.2012.persen_margin" data-f="pct"></b>,
+      <b data-v="d.t.2013.persen_margin" data-f="pct"></b>, dan <b data-v="d.t.2014.persen_margin" data-f="pct"></b>.</p>
+    <p><b>Tahun yang belum penuh.</b> Data hanya mencakup <b data-v="ringkasan.awal" data-f="tgl"></b> sampai <b data-v="ringkasan.akhir" data-f="tgl"></b>, sehingga 2011 dan 2014 tidak boleh
+      dibandingkan langsung dengan tahun penuh. Dengan periode yang sama, <b data-v="d.p.2013.label" data-f="teks"></b> mencatat <b data-v="d.p.2013.nilai" data-f="rp"></b> melawan
+      <b data-v="d.p.2013.nilai_lalu" data-f="rp"></b> tahun sebelumnya (<b data-v="d.p.2013.naik" data-f="pct1"></b>), dan margin kotornya <b data-v="d.p.2013.margin" data-f="rp"></b>
+      melawan <b data-v="d.p.2013.margin_lalu" data-f="rp"></b>.</p>
+    <p><b>Pertumbuhan per kategori (P1).</b> Dihitung dari kuartal penuh saja, rata-rata perubahan dari satu kuartal ke kuartal berikutnya paling tinggi di
+      <b data-v="d.kat_qoq.kategori" data-f="teks"></b> (<b data-v="d.kat_qoq.rata_qoq" data-f="pct1"></b> per kuartal). Dari tahun ke tahun (<b data-v="d.tb.b" data-f="th"></b> melawan <b data-v="d.tb.a" data-f="th"></b>),
+      yang naik paling banyak adalah <b data-v="d.kat_yoy.kategori" data-f="teks"></b> (<b data-v="d.kat_yoy.naik_tahunan" data-f="pct1"></b>) dan yang paling turun <b data-v="d.kat_yoy_turun.kategori" data-f="teks"></b>
+      (<b data-v="d.kat_yoy_turun.naik_tahunan" data-f="pct1"></b>). Hati-hati: kategori kecil mudah terlihat tumbuh cepat karena basisnya rendah, dan pola musiman ikut memengaruhi perubahan antar kuartal.</p>
+  </div>
+  <div class="tscroll" style="margin-top:14px"><table id="tTahun"></table></div>
+  <h3 style="margin-top:18px">Pertumbuhan per kategori</h3>
+  <p class="small muted">Rata-rata per kuartal memakai kuartal penuh yang berurutan. Perbandingan tahunan memakai dua tahun penuh terakhir. Klik judul kolom untuk mengurutkan.</p>
+  <div class="tscroll"><table id="tTumbuh"></table></div>
+</section>
+
+<!-- ========== PRODUK ========== -->
+<section id="produk">
+  <h2>Produk</h2>
+  <p class="sub">Kategori dan produk mana yang menghasilkan penjualan, dan di mana margin hilang.</p>
+  <p class="schema">Dari schema.xml: <span class="tag">Dimensi Produk</span> Kategori › Subkategori › Produk · hierarki kedua Warna › Produk
+    <span class="tag">Calculated member</span> Margin Kotor, Persentase Margin
+    <span class="olaps"><a class="olap" data-olap="produk_kategori">Margin per kategori</a><a class="olap" data-olap="produk_bawah_biaya">Produk di bawah biaya (P5)</a></span></p>
+  <div class="grid g2">
+    <div class="card"><h3>Persentase margin per kategori</h3><div class="chartbox"><canvas id="cKatMargin"></canvas></div>
+      <p class="catgraf">Batang merah dan tanda minus = margin negatif.</p></div>
+    <div class="card temuan"><h3>Apa yang terlihat</h3>
+      <p><b data-v="d.kat_besar.kategori" data-f="teks"></b> adalah kategori terbesar (<b data-v="d.kat_besar.porsi" data-f="pct1"></b> penjualan) dan bermargin <b data-v="d.kat_besar.persen_margin" data-f="pct" data-expect="<0"></b>:
+        setiap dolar yang terjual rata-rata lebih kecil daripada biaya produknya. Kategori dengan margin tertinggi adalah <b data-v="d.kat_margin_tinggi.kategori" data-f="teks"></b>
+        (<b data-v="d.kat_margin_tinggi.persen_margin" data-f="pct1"></b>), tetapi porsinya hanya <b data-v="d.kat_margin_tinggi.porsi" data-f="pct1"></b>.</p>
+      <p>Produk dengan margin paling negatif adalah <b data-v="d.prod_terburuk.nama_produk" data-f="teks"></b> (<b data-v="d.prod_terburuk.margin" data-f="rp" data-expect="<0"></b>).
+        Sepuluh produk terburuk bersama-sama kehilangan <b data-v="d.rugi_10" data-f="rp" data-expect="<0"></b>, dan <b data-v="d.rugi_10_kat" data-f="bil"></b> di antaranya dari kategori <b data-v="d.kat_besar.kategori" data-f="teks"></b>.
+        Dari <b data-v="d.sub_total" data-f="bil"></b> subkategori, <b data-v="d.sub_rugi" data-f="bil"></b> bermargin negatif; yang terburuk <b data-v="d.sub_terburuk.subkategori" data-f="teks"></b>
+        (<b data-v="d.sub_terburuk.margin" data-f="rp"></b>).</p>
+      <p>Margin dihitung dari biaya standar produk pada tanggal pesan, jadi ini margin kotor menurut data, bukan laba setelah ongkos lain.</p>
+    </div>
+  </div>
+  <h3 style="margin-top:18px">Per kategori</h3>
+  <div class="tscroll"><table id="tKat"></table></div>
+  <h3 style="margin-top:18px">Sepuluh produk dengan margin paling negatif (P5)</h3>
+  <div class="tscroll"><table id="tProduk"></table></div>
+  <h3 style="margin-top:18px">Per subkategori</h3>
+  <p class="small muted">Diurutkan dari margin terendah. Klik judul kolom untuk mengurutkan ulang.</p>
+  <div class="tscroll" style="max-height:380px;overflow:auto"><table id="tSub"></table></div>
+</section>
+
+<!-- ========== SALES PERSON ========== -->
+<section id="sales">
+  <h2>Sales person</h2>
+  <p class="sub">Siapa yang menjual paling banyak setiap tahun, dan satu batasan penting pada cara cube mengelompokkan orang.</p>
+  <p class="schema">Dari schema.xml: <span class="tag">Dimensi Sales Person</span> Wilayah Tugas › Sales Person (SCD tipe 2)
+    <span class="olaps"><a class="olap" data-olap="sales_person">Peringkat 2012 (P2)</a><a class="olap" data-olap="sales_pindah">Orang yang pindah wilayah</a></span></p>
+  <div class="grid g2">
+    <div class="card"><h3>Sales person terbaik tiap tahun (per orang)</h3><div class="tscroll" style="border:0"><table id="tSalesTahun"></table></div></div>
+    <div class="card temuan"><h3>Apa yang terlihat</h3>
+      <p>Peringkat pertama berganti: <b data-v="d.s_pemenang" data-f="bil" data-expect=">1"></b> orang berbeda menjadi nomor satu dalam <b data-v="d.s_tahun_n" data-f="bil"></b> tahun. Pada <b data-v="sales_tahun.0.tahun" data-f="th"></b> yang terbesar
+        <b data-v="sales_tahun.0.nama" data-f="teks"></b>, lalu <b data-v="sales_tahun.1.nama" data-f="teks"></b> (<b data-v="sales_tahun.1.tahun" data-f="th"></b>),
+        <b data-v="sales_tahun.2.nama" data-f="teks"></b> (<b data-v="sales_tahun.2.tahun" data-f="th"></b>), dan <b data-v="sales_tahun.3.nama" data-f="teks"></b> (<b data-v="sales_tahun.3.tahun" data-f="th"></b>, data belum penuh).</p>
+      <p><b>Batasan hierarki.</b> Di cube, level Sales Person ada di bawah Wilayah Tugas. Orang yang pindah wilayah dalam satu tahun tampil dua kali, masing-masing dengan total wilayahnya.
+        Pada <b data-v="sales_contoh_tahun" data-f="th"></b>: <b data-v="d.pindah_n" data-f="bil" data-expect=">0"></b> orang tampil ganda (<b data-v="d.pindah_nama" data-f="teks"></b>).
+        Per orang, peringkat 1 adalah <b data-v="d.o1.nama" data-f="teks"></b> (<b data-v="d.o1.nilai" data-f="rp"></b>). Di tampilan cube peringkat 1 adalah
+        <b data-v="d.v1.nama" data-f="teks"></b> di <b data-v="d.v1.wilayah_tugas" data-f="teks"></b> (<b data-v="d.v1.nilai" data-f="rp"></b>), karena nilai orang yang pindah terbagi dua.</p>
+      <p>Ini akibat desain hierarki (wilayah di atas orang), bukan kesalahan data. Dashboard menyediakan kotak "gabungkan per orang" untuk melihat angka bisnis yang sebenarnya.</p>
+    </div>
+  </div>
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card"><h3>Peringkat <span data-v-teks="sales_contoh_tahun"></span> per orang</h3><div class="tscroll" style="border:0"><table id="tSalesOrang"></table></div></div>
+    <div class="card"><h3>Peringkat <span data-v-teks="sales_contoh_tahun"></span> di cube (per wilayah tugas)</h3><div class="tscroll" style="border:0"><table id="tSalesVersi"></table></div></div>
+  </div>
+</section>
+
+<!-- ========== WILAYAH ========== -->
+<section id="wilayah">
+  <h2>Wilayah</h2>
+  <p class="sub">Dari wilayah dan grup wilayah mana penjualan berasal, dan bagaimana trennya per tahun.</p>
+  <p class="schema">Dari schema.xml: <span class="tag">Dimensi Wilayah</span> Grup Wilayah › Negara › Wilayah
+    <span class="olaps"><a class="olap" data-olap="wilayah">Penjualan per wilayah per tahun (P3)</a></span></p>
+  <div class="grid g2">
+    <div class="card"><h3>Nilai penjualan per wilayah</h3><div class="chartbox"><canvas id="cWilayah"></canvas></div>
+      <p class="catgraf">Biru: North America · Oranye: Europe · Hijau: Pacific</p></div>
+    <div class="card"><h3>Tren per tahun, lima wilayah terbesar</h3><div class="chartbox"><canvas id="cWilayahTahun"></canvas></div>
+      <p class="catgraf">* Tahun belum penuh.</p></div>
+  </div>
+  <div class="card temuan" style="margin-top:14px"><h3>Apa yang terlihat</h3>
+    <p><b data-v="wilayah.0.nama_wilayah" data-f="teks"></b> terbesar (<b data-v="wilayah.0.nilai" data-f="rp"></b>, <b data-v="wilayah.0.porsi" data-f="pct1"></b>), disusul
+      <b data-v="wilayah.1.nama_wilayah" data-f="teks"></b> (<b data-v="wilayah.1.porsi" data-f="pct1"></b>) dan <b data-v="wilayah.2.nama_wilayah" data-f="teks"></b> (<b data-v="wilayah.2.porsi" data-f="pct1"></b>).
+      Per grup, <b data-v="grup_wilayah.0.grup_wilayah" data-f="teks"></b> menyumbang <b data-v="grup_wilayah.0.porsi" data-f="pct1"></b> dari seluruh penjualan.</p>
+    <p>Antara <b data-v="d.tb.a" data-f="th"></b> dan <b data-v="d.tb.b" data-f="th"></b> (dua tahun penuh), wilayah yang paling naik adalah <b data-v="d.w_naik.nama_wilayah" data-f="teks"></b>
+      (<b data-v="d.w_naik.naik_tahunan" data-f="pct1"></b>) dan yang paling turun <b data-v="d.w_turun.nama_wilayah" data-f="teks"></b> (<b data-v="d.w_turun.naik_tahunan" data-f="pct1"></b>).
+      Persentase margin terendah ada di <b data-v="d.w_margin_rendah.nama_wilayah" data-f="teks"></b> (<b data-v="d.w_margin_rendah.persen_margin" data-f="pct"></b>).</p>
+  </div>
+  <div class="tscroll" style="margin-top:14px"><table id="tWilayah"></table></div>
+</section>
+
+<!-- ========== PROMOSI ========== -->
+<section id="promosi">
+  <h2>Promosi</h2>
+  <p class="sub">Jenis promosi mana yang memberi diskon terbesar, pada kategori apa, dan apa kaitannya dengan margin.</p>
+  <p class="schema">Dari schema.xml: <span class="tag">Dimensi Promosi</span> Jenis Promosi › Promosi <span class="tag">Measure</span> Nilai Diskon, Jumlah Unit
+    <span class="tag">Calculated member</span> Persentase Diskon
+    <span class="olaps"><a class="olap" data-olap="promosi">Diskon per jenis promosi (P4)</a></span></p>
+  <div class="grid g2">
+    <div class="card"><h3>Nilai diskon per jenis promosi</h3><div class="chartbox"><canvas id="cPromosi"></canvas></div>
+      <p class="catgraf" id="catPromosi"></p></div>
+    <div class="card temuan"><h3>Apa yang terlihat</h3>
+      <p>Diskon terbesar datang dari promosi <b data-v="d.promo1.jenis_promosi" data-f="teks"></b>: <b data-v="d.promo1.diskon" data-f="rp"></b>, atau <b data-v="d.promo1.porsi_diskon" data-f="pct1"></b>
+        dari seluruh diskon, paling banyak di kategori <b data-v="d.kat_promo.kategori" data-f="teks"></b>. Seluruh diskon bernilai <b data-v="ringkasan.nilai_diskon" data-f="rp"></b>,
+        hanya <b data-v="ringkasan.diskon_persen" data-f="pct"></b> dari harga sebelum diskon.</p>
+      <p>Nilai diskon setara <b data-v="d.diskon_vs_margin" data-f="kali" data-expect=">0.5"></b> seluruh margin kotor, jadi diskon ikut menipiskan margin. Namun seandainya tidak ada diskon sama sekali,
+        persentase margin baru naik menjadi <b data-v="d.margin_tanpa_diskon" data-f="pct" data-expect="<0.05"></b>. Penyebab utama margin tipis ada di selisih harga jual dan biaya standar (lihat bagian Produk).
+        Baris tanpa promosi bermargin <b data-v="d.tanpa.persen_margin" data-f="pct"></b>, baris dengan promosi <b data-v="d.dengan.persen_margin" data-f="pct"></b>.</p>
+    </div>
+  </div>
+  <div class="tscroll" style="margin-top:14px"><table id="tPromosi"></table></div>
+</section>
+
+<!-- ========== RESELLER ========== -->
+<section id="reseller">
+  <h2>Reseller</h2>
+  <p class="sub">Siapa pembelinya: tipe bisnis, negara toko, dan seberapa bergantung penjualan pada toko besar.</p>
+  <p class="schema">Dari schema.xml: <span class="tag">Dimensi Reseller</span> Negara › Provinsi › Kota › Reseller · hierarki kedua Tipe Bisnis › Reseller
+    <span class="olaps"><a class="olap" data-olap="reseller_tipe">Penjualan per tipe bisnis</a></span></p>
+  <div class="grid g2">
+    <div class="card"><h3>Sepuluh reseller terbesar</h3><div class="chartbox"><canvas id="cReseller"></canvas></div></div>
+    <div class="card temuan"><h3>Apa yang terlihat</h3>
+      <p>Ada <b data-v="ringkasan.reseller_aktif" data-f="bil"></b> reseller yang membeli. Sepuluh terbesar menyumbang <b data-v="konsentrasi.top10" data-f="pct1"></b> penjualan;
+        yang terbesar, <b data-v="reseller_top.0.nama_reseller" data-f="teks"></b>, sendirian <b data-v="d.res1_porsi" data-f="pct"></b>. Sepuluh toko itu belum separuh penjualan
+        (<b data-v="konsentrasi.top10" data-f="pct1" data-expect="<0.5"></b>), jadi penjualan tidak bergantung pada beberapa toko saja.
+        Kurva lengkapnya, untuk semua reseller dan bisa difilter per tahun dan kategori, ada di laman <a href="eksplorasi.html#p6">Eksplorasi (E1)</a>.</p>
+      <p>Tipe bisnis terbesar adalah <b data-v="d.tipe1.tipe_bisnis" data-f="teks"></b> (<b data-v="d.tipe1.porsi" data-f="pct1"></b>, <b data-v="d.tipe1.reseller" data-f="bil"></b> toko).
+        Toko paling banyak berada di <b data-v="d.negara1.negara" data-f="teks"></b> (<b data-v="d.negara1.porsi" data-f="pct1"></b> penjualan). Lokasi toko berbeda dengan wilayah penjualan di bagian Wilayah.</p>
+    </div>
+  </div>
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card"><h3>Per tipe bisnis</h3><div class="tscroll" style="border:0"><table id="tTipe"></table></div></div>
+    <div class="card"><h3>Per negara toko</h3><div class="tscroll" style="border:0"><table id="tNegara"></table></div></div>
+  </div>
+</section>
+
+<!-- ========== CATATAN DATA ========== -->
+<section id="data">
+  <h2>Catatan data</h2>
+  <p class="sub">Hal-hal di data dan desain star schema yang memengaruhi cara membaca angka di laman ini.</p>
+  <p class="schema"><span class="olaps" style="margin-left:0"><a class="olap" data-olap="produk_707">Uji SCD tipe 2 (produk 707)</a><a class="olap" data-olap="sales_pindah">Sales person pindah wilayah</a><a class="olap" data-olap="tanggal_kirim">Tiga peran tanggal</a></span></p>
+  <div class="card">
+    <div class="find"><span class="ic">!</span><div><b class="t">Tahun pertama dan terakhir belum penuh</b>
+      Data pesanan mulai <b data-v="ringkasan.awal" data-f="tgl"></b> dan berhenti <b data-v="ringkasan.akhir" data-f="tgl"></b>. Total per tahun tidak bisa dibandingkan langsung;
+      dashboard dan laman ini memakai perbandingan periode yang sama.</div></div>
+    <div class="find"><span class="ic">!</span><div><b class="t">Orang yang pindah wilayah tampil dua kali</b>
+      Dari <b data-v="sales_dim.orang" data-f="bil"></b> sales person ada <b data-v="sales_dim.versi" data-f="bil"></b> versi di dimensi (SCD tipe 2). Karena level Sales Person berada di bawah Wilayah Tugas,
+      peringkat per tahun memecah orang yang pindah wilayah (lihat bagian Sales person). Perbaikannya perlu perubahan desain hierarki dan belum diajukan.</div></div>
+    <div class="find info"><span class="ic">i</span><div><b class="t">Produk punya beberapa versi biaya</b>
+      <b data-v="produk_dim.produk" data-f="bil"></b> produk tersimpan sebagai <b data-v="produk_dim.versi" data-f="bil"></b> baris di <code>dim_produk</code> (SCD tipe 2: biaya standar dan harga jual berubah menurut waktu).
+      Level Produk di cube memakai <code>produk_id</code>, sehingga semua versi satu produk dijumlahkan menjadi satu anggota. Uji: produk 707 punya tiga versi tetapi tampil satu baris.</div></div>
+    <div class="find info"><span class="ic">i</span><div><b class="t">Margin kotor tidak disimpan, dihitung</b>
+      Margin kotor = nilai penjualan − total biaya produk, dan persentasenya dibagi nilai penjualan. Keduanya dihitung saat ditampilkan (calculated member di cube, rumus di API) karena persentase tidak boleh dijumlahkan.
+      Nilai penjualan sudah dikurangi diskon; persentase diskon dibagi dengan nilai sebelum diskon.</div></div>
+    <div class="find info"><span class="ic">i</span><div><b class="t">Mata uang dan metode kirim</b>
+      Semua nilai uang sudah dalam USD. Hanya <b data-v="kualitas.mata_uang_dipakai" data-f="bil"></b> dari <b data-v="kualitas.mata_uang_total" data-f="bil"></b> mata uang yang terpakai
+      (<b data-v="kualitas.porsi_usd" data-f="pct1"></b> nilai penjualan bermata uang transaksi USD), dan hanya <b data-v="kualitas.metode_dipakai" data-f="bil"></b> dari
+      <b data-v="kualitas.metode_total" data-f="bil"></b> metode kirim. Dimensinya tetap ada untuk analisis lanjutan.</div></div>
+    <div class="find info"><span class="ic">i</span><div><b class="t">Yang tidak bisa dijawab laman ini</b>
+      Pelanggan perorangan (milik proses Penjualan Online), ongkos kirim per pesanan (di luar lingkup v1), dan pencapaian target sales (milik proses Kinerja Sales vs Target).</div></div>
+  </div>
+</section>
+
+<!-- ========== REKOMENDASI ========== -->
+<section id="rekomendasi">
+  <h2>Rekomendasi</h2>
+  <div class="card recs"><ol>
+    <li><b class="t">Periksa harga dan biaya standar produk yang dijual di bawah biaya, mulai dari sepuluh produk terburuk.</b>
+      <b data-v="ringkasan.porsi_bawah_biaya" data-f="pct1"></b> baris pesanan bernilai di bawah biaya, dan sepuluh produk terburuk kehilangan <b data-v="d.rugi_10" data-f="rp"></b>.
+      Tetapkan harga jual minimum (biaya standar ditambah margin target) dan tinjau apakah biaya standar sudah mencerminkan biaya sebenarnya.
+      <span class="dasar">Dasar: bagian Produk dan tabel produk margin negatif. Pemilik: manajemen penjualan dan keuangan.</span></li>
+    <li><b class="t">Prioritaskan perbaikan margin kategori <span data-v="d.kat_besar.kategori" data-f="teks"></span> sebelum menambah volume.</b>
+      Kategori ini <b data-v="d.kat_besar.porsi" data-f="pct1"></b> dari penjualan dan bermargin <b data-v="d.kat_besar.persen_margin" data-f="pct"></b>, sehingga tambahan penjualan justru menambah kerugian.
+      <span class="dasar">Dasar: bagian Ringkasan dan Produk. Pemilik: manajer produk.</span></li>
+    <li><b class="t">Jangan memberi promosi pada produk yang margin kotornya sudah negatif.</b>
+      Promosi terbesar adalah <b data-v="d.promo1.jenis_promosi" data-f="teks"></b> (<b data-v="d.promo1.diskon" data-f="rp"></b>), dan seluruh diskon setara
+      <b data-v="d.diskon_vs_margin" data-f="kali"></b> margin kotor. Diskon kecil bagi penjualan, tetapi besar bagi margin yang setipis ini. Pilih produk yang layak didiskon dengan melihat margin per produk.
+      <span class="dasar">Dasar: bagian Promosi dan Produk. Pemilik: manajer promosi.</span></li>
+    <li><b class="t">Laporkan pertumbuhan dengan periode yang sama, bukan total tahunan.</b>
+      Data berhenti <b data-v="ringkasan.akhir" data-f="tgl"></b>, jadi 2014 tidak boleh dibandingkan dengan 2013 penuh. Dashboard sudah memakai periode yang sama; pakai cara itu juga di laporan manajemen.
+      <span class="dasar">Dasar: bagian Waktu dan Catatan data. Pemilik: analis pelaporan.</span></li>
+    <li><b class="t">Ajukan perubahan desain hierarki Sales Person bila peringkat per orang dibutuhkan rutin.</b>
+      Hierarki sekarang memecah <b data-v="d.pindah_n" data-f="bil"></b> orang yang pindah wilayah pada <b data-v="sales_contoh_tahun" data-f="th"></b>. Tambahan hierarki tanpa Wilayah Tugas menyelesaikannya tanpa mengubah fakta.
+      <span class="dasar">Dasar: bagian Sales person. Pemilik: tim data warehouse, lewat permintaan perubahan ke sponsor.</span></li>
+  </ol></div>
+</section>
+
+<!-- ========== PENJELAJAH ========== -->
+<section id="jelajah">
+  <h2>Penjelajah pesanan</h2>
+  <p class="sub">Saring dan cari pesanan. Nomor pesanan adalah degenerate dimension di tabel fakta. Klik satu baris untuk melihat baris produk di dalam pesanan itu.</p>
+  <div class="filters">
+    <select id="fTahun" aria-label="Tahun"><option value="">Semua tahun</option></select>
+    <select id="fWil" aria-label="Wilayah"><option value="">Semua wilayah</option></select>
+    <select id="fKat" aria-label="Kategori"><option value="">Semua kategori</option></select>
+    <input type="search" id="fCari" placeholder="Cari nomor pesanan, reseller, atau sales person">
+    <label><input type="checkbox" id="fRugi"> Hanya pesanan margin negatif</label>
+  </div>
+  <p class="small muted" id="jInfo"></p>
+  <div class="tscroll"><table id="tPesanan"></table></div>
+  <div class="pager"><button id="pPrev" type="button">Sebelumnya</button><span id="pHal" class="small muted"></span><button id="pNext" type="button">Berikutnya</button></div>
+</section>
+
+<footer class="foot">
+  Sumber: star schema <code>dw_kelompok_7</code> (dibuat dari AdventureWorks), cube "Penjualan Reseller" (<code>olap/schema.xml</code>).
+  Angka bergaris bawah titik diisi otomatis dari <code>api.php?q=analisis</code>; arahkan kursor untuk melihat asalnya.
+  Jika data berubah sehingga sebuah kalimat tidak lagi benar, angkanya menjadi merah dan muncul peringatan di atas.
+  Narasi ditulis tim Kelompok 7, Desember 2026.
+</footer>
+</main>
+
+<script src="assets/config.js"></script>
+<script src="assets/app.js"></script>
+<script>
+renderNav('analysis');
+document.querySelectorAll('a.olap').forEach(a => { a.href = olapLink(a.dataset.olap); });
+const tglPendek = d => new Date(d + 'T00:00:00').toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
+const jumlah = (arr, f) => arr.reduce((s, x) => s + f(x), 0);
+const urut = (arr, f, turun) => [...arr].sort((a, b) => turun ? f(b) - f(a) : f(a) - f(b))[0];
+
+// ---------- angka turunan yang dipakai narasi ----------
+function turunan(A) {
+  const d = {}, R = A.ringkasan;
+  d.t = Object.fromEntries(A.per_tahun.map(x => [x.tahun, x]));
+  d.p = Object.fromEntries(A.pertumbuhan.map(p => [p.tahun, Object.assign({}, p, { label: tglPendek(p.awal) + ' sampai ' + tglPendek(p.akhir) })]));
+  d.tb = A.tahun_banding;
+  // produk dan kategori
+  d.kat_besar = A.kategori[0];
+  d.kat_margin_rendah = urut(A.kategori, k => k.persen_margin);
+  d.kat_margin_tinggi = urut(A.kategori, k => k.persen_margin, true);
+  d.kat_qoq = urut(A.kategori.filter(k => k.rata_qoq != null), k => k.rata_qoq, true);
+  const yoy = A.kategori.filter(k => k.naik_tahunan != null);
+  d.kat_yoy = urut(yoy, k => k.naik_tahunan, true);
+  d.kat_yoy_turun = urut(yoy, k => k.naik_tahunan);
+  d.sub_total = A.subkategori.length;
+  d.sub_rugi = A.subkategori.filter(s => s.margin < 0).length;
+  d.sub_terburuk = A.subkategori[0];
+  d.prod_terburuk = A.produk_bawah_biaya[0];
+  d.rugi_10 = jumlah(A.produk_bawah_biaya, x => x.margin);
+  d.rugi_10_kat = A.produk_bawah_biaya.filter(x => x.kategori === d.kat_besar.kategori).length;
+  // sales person
+  d.s_pemenang = new Set(A.sales_tahun.map(s => s.nama)).size;
+  d.s_tahun_n = A.sales_tahun.length;
+  d.v1 = A.sales_versi[0]; d.o1 = A.sales_orang[0];
+  const pindah = A.sales_pindah.filter(x => x.tahun === A.sales_contoh_tahun);
+  d.pindah_n = pindah.length; d.pindah_nama = pindah.map(x => x.nama).join(', ');
+  // wilayah
+  d.w3_porsi = jumlah(A.wilayah.slice(0, 3), w => w.porsi);
+  const wn = A.wilayah.filter(w => w.naik_tahunan != null);
+  d.w_naik = urut(wn, w => w.naik_tahunan, true);
+  d.w_turun = urut(wn, w => w.naik_tahunan);
+  d.w_margin_rendah = urut(A.wilayah, w => w.persen_margin);
+  // promosi
+  d.promo1 = A.promosi[0];
+  d.kat_promo = A.promosi_kategori.filter(x => x.jenis_promosi === d.promo1.jenis_promosi).sort((a, b) => b.diskon - a.diskon)[0];
+  d.tanpa = A.promosi.find(x => x.jenis_promosi === 'No Discount') || {};
+  const dg = A.promosi.filter(x => x.jenis_promosi !== 'No Discount');
+  const dgNilai = jumlah(dg, x => x.nilai), dgMargin = jumlah(dg, x => x.margin);
+  d.dengan = { persen_margin: dgNilai ? dgMargin / dgNilai : undefined };
+  d.diskon_vs_margin = R.margin_kotor ? R.nilai_diskon / R.margin_kotor : undefined;
+  d.margin_tanpa_diskon = (R.margin_kotor + R.nilai_diskon) / (R.nilai_penjualan + R.nilai_diskon);
+  // reseller
+  d.res1_porsi = A.reseller_top[0].nilai / R.nilai_penjualan;
+  d.tipe1 = A.reseller_tipe[0]; d.negara1 = A.reseller_negara[0];
+  return d;
+}
+
+// ---------- mengisi angka narasi dan memeriksa klaimnya ----------
+// <b data-v="d.t.2013.margin" data-f="rp" data-expect="<0">  -> diisi dari M.d.t.2013.margin
+// data-expect: naik | turun | >angka | <angka | >jalur.lain | <jalur.lain
+// Jika data tidak lagi mendukung kalimat, angka ditandai merah dan muncul peringatan.
+const ambilJalur = (M, p) => p.split('.').reduce((o, k) => (o == null ? undefined : o[k]), M);
+function isiNarasi(M) {
+  const basi = [];
+  document.querySelectorAll('[data-v]').forEach(el => {
+    const v = ambilJalur(M, el.dataset.v);
+    el.textContent = (fmt[el.dataset.f] || fmt.teks)(v);
+    el.title = 'Dari API: ' + el.dataset.v;
+    let ok = v !== undefined && v !== null && !(typeof v === 'number' && isNaN(v));
+    const e = el.dataset.expect;
+    if (ok && e) {
+      if (e === 'naik') ok = v > 0;
+      else if (e === 'turun') ok = v < 0;
+      else {
+        const pembanding = isNaN(e.slice(1)) ? ambilJalur(M, e.slice(1)) : Number(e.slice(1));
+        ok = e[0] === '>' ? v > pembanding : v < pembanding;
+      }
+    }
+    el.classList.toggle('basi', !ok);
+    if (!ok) basi.push(el.closest('section')?.querySelector('h2')?.textContent || 'Pembuka');
+  });
+  // Teks biasa (bukan angka) yang juga diisi dari data
+  document.querySelectorAll('[data-v-teks]').forEach(el => { el.textContent = ambilJalur(M, el.dataset.vTeks) ?? '–'; });
+  document.querySelectorAll('[data-v-tgl]').forEach(el => { el.textContent = fmt.tgl(ambilJalur(M, el.dataset.vTgl)); });
+  const b = document.getElementById('banner');
+  b.classList.toggle('on', basi.length > 0);
+  b.textContent = basi.length ? `${basi.length} angka di narasi tidak lagi mendukung kalimatnya (bagian: ${[...new Set(basi)].join(', ')}). Tulis ulang kalimat yang ditandai merah.` : '';
+}
+
+async function muat() {
+  const A = await api('analisis');
+  // Latihan: analysis.html?simulasi=margin membalik tanda margin untuk melihat kalimat yang menjadi basi
+  if (new URLSearchParams(location.search).get('simulasi') === 'margin') {
+    A.per_tahun.forEach(t => { t.margin = Math.abs(t.margin); });
+    A.kategori.forEach(k => { k.persen_margin = Math.abs(k.persen_margin); });
+  }
+  const M = Object.assign({}, A, { d: turunan(A) });
+  isiNarasi(M);
+  const penuh = new Set(A.tahun_penuh);
+  const tandaiTahun = t => t + (penuh.has(t) ? '' : '*');
+
+  // Ringkasan per tahun (tabel, juga bahan pembanding dengan OLAP view)
+  tabel(tTahun, [{ k: 'tahun', t: 'Tahun', f: v => tandaiTahun(v) }, { k: 'nilai', t: 'Nilai penjualan', n: 1, f: fmt.rp }, { k: 'biaya', t: 'Total biaya produk', n: 1, f: fmt.rp },
+    { k: 'margin', t: 'Margin kotor', n: 1, f: fmt.rp, neg: 1 }, { k: 'persen_margin', t: 'Persentase margin', n: 1, f: fmt.pct, neg: 1 }, { k: 'pesanan', t: 'Pesanan', n: 1, f: fmt.bil }], A.per_tahun);
+
+  // Waktu
+  gambar('cMargin', 'bar', { labels: A.per_tahun.map(t => tandaiTahun(t.tahun)), datasets: [{ label: 'Margin kotor', data: A.per_tahun.map(t => t.margin),
+      backgroundColor: A.per_tahun.map(t => t.margin < 0 ? MERAH : WARNA[0]) }] },
+    { plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => ' Margin kotor ' + fmt.rp(c.parsed.y), afterLabel: c => ' Persentase margin ' + fmt.pct(A.per_tahun[c.dataIndex].persen_margin) } } },
+      layout: { padding: { top: 18, bottom: 6 } }, scales: { y: { ticks: { callback: v => fmt.rb(v) } } } }, [labelBatang(fmt.rb)]);
+  const keys = [...new Set(A.kuartal.map(k => k.tahun + '|' + k.kuartal))].sort();
+  const labelsQ = keys.map(key => { const [t, q] = key.split('|').map(Number); const z = A.kuartal.find(k => k.tahun === t && k.kuartal === q); return `${t} K${q}` + (z.penuh ? '' : '*'); });
+  const katList = A.kategori.map(k => k.kategori);
+  gambar('cKuartal', 'line', { labels: labelsQ, datasets: katList.map((kt, i) => ({ label: kt, borderColor: WARNA_KAT[kt] || WARNA[i], backgroundColor: WARNA_KAT[kt] || WARNA[i], tension: 0, pointRadius: 2, borderWidth: 2,
+      data: keys.map(key => { const [t, q] = key.split('|').map(Number); const z = A.kuartal.find(k => k.tahun === t && k.kuartal === q && k.kategori === kt); return z ? z.nilai : 0; }) })) },
+    { interaction: { mode: 'index', intersect: false }, plugins: { legend: { position: 'bottom' }, tooltip: { callbacks: { label: c => ' ' + c.dataset.label + ': ' + fmt.rp(c.parsed.y) } } },
+      scales: { y: { beginAtZero: true, ticks: { callback: v => fmt.jt(v) } } } });
+  tabel(tTumbuh, [{ k: 'kategori', t: 'Kategori' }, { k: 'rata_qoq', t: 'Rata-rata naik per kuartal', n: 1, f: fmt.pct1, neg: 1 }, { k: 'kuartal_penuh', t: 'Kuartal penuh', n: 1, f: fmt.bil },
+    { k: 'nilai_a', t: 'Nilai ' + (A.tahun_banding.a ?? ''), n: 1, f: fmt.rp }, { k: 'nilai_b', t: 'Nilai ' + (A.tahun_banding.b ?? ''), n: 1, f: fmt.rp },
+    { k: 'naik_tahunan', t: 'Perubahan tahunan', n: 1, f: fmt.pct1, neg: 1 }], A.kategori);
+
+  // Produk
+  gambar('cKatMargin', 'bar', { labels: A.kategori.map(k => k.kategori), datasets: [{ label: 'Persentase margin', data: A.kategori.map(k => k.persen_margin),
+      backgroundColor: A.kategori.map(k => k.persen_margin < 0 ? MERAH : WARNA[0]) }] },
+    { plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => ' Persentase margin ' + fmt.pct(c.parsed.y), afterLabel: c => ' Margin kotor ' + fmt.rp(A.kategori[c.dataIndex].margin) } } },
+      layout: { padding: { top: 18, bottom: 6 } }, scales: { y: { ticks: { callback: v => (v * 100).toLocaleString('id-ID') + '%' } } } }, [labelBatang(fmt.pct1)]);
+  tabel(tKat, [{ k: 'kategori', t: 'Kategori' }, { k: 'nilai', t: 'Nilai penjualan', n: 1, f: fmt.rp }, { k: 'porsi', t: 'Porsi', n: 1, f: fmt.pct1 },
+    { k: 'margin', t: 'Margin kotor', n: 1, f: fmt.rp, neg: 1 }, { k: 'persen_margin', t: 'Persentase margin', n: 1, f: fmt.pct, neg: 1 },
+    { k: 'porsi_bawah', t: 'Baris di bawah biaya', n: 1, f: fmt.pct1 }, { k: 'diskon', t: 'Nilai diskon', n: 1, f: fmt.rp }], A.kategori);
+  tabel(tProduk, [{ k: 'nama_produk', t: 'Produk' }, { k: 'kategori', t: 'Kategori' }, { k: 'margin', t: 'Margin kotor', n: 1, f: fmt.rp, neg: 1 },
+    { k: 'baris', t: 'Baris pesanan', n: 1, f: fmt.bil }, { k: 'nilai', t: 'Nilai penjualan', n: 1, f: fmt.rp }], A.produk_bawah_biaya);
+  tabel(tSub, [{ k: 'kategori', t: 'Kategori' }, { k: 'subkategori', t: 'Subkategori' }, { k: 'nilai', t: 'Nilai penjualan', n: 1, f: fmt.rp },
+    { k: 'margin', t: 'Margin kotor', n: 1, f: fmt.rp, neg: 1 }, { k: 'persen_margin', t: 'Persentase margin', n: 1, f: fmt.pct, neg: 1 }], A.subkategori);
+
+  // Sales person
+  tabel(tSalesTahun, [{ k: 'tahun', t: 'Tahun', f: v => tandaiTahun(v) }, { k: 'nama', t: 'Sales person' }, { k: 'nilai', t: 'Nilai penjualan', n: 1, f: fmt.rp },
+    { k: 'margin', t: 'Margin kotor', n: 1, f: fmt.rp, neg: 1 }, { k: 'pesanan', t: 'Pesanan', n: 1, f: fmt.bil }], A.sales_tahun);
+  tabel(tSalesOrang, [{ k: 'nama', t: 'Sales person' }, { k: 'nilai', t: 'Nilai penjualan', n: 1, f: fmt.rp }, { k: 'margin', t: 'Margin kotor', n: 1, f: fmt.rp, neg: 1 },
+    { k: 'pesanan', t: 'Pesanan', n: 1, f: fmt.bil }], A.sales_orang);
+  tabel(tSalesVersi, [{ k: 'nama', t: 'Sales person' }, { k: 'wilayah_tugas', t: 'Wilayah tugas' }, { k: 'nilai', t: 'Nilai penjualan', n: 1, f: fmt.rp },
+    { k: 'margin', t: 'Margin kotor', n: 1, f: fmt.rp, neg: 1 }, { k: 'pesanan', t: 'Pesanan', n: 1, f: fmt.bil }], A.sales_versi);
+
+  // Wilayah
+  gambar('cWilayah', 'bar', { labels: A.wilayah.map(w => w.nama_wilayah), datasets: [{ label: 'Nilai penjualan', data: A.wilayah.map(w => w.nilai),
+      backgroundColor: A.wilayah.map(w => WARNA_GRUP[w.grup_wilayah] || WARNA[6]) }] },
+    { indexAxis: 'y', plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => ' Nilai penjualan ' + fmt.rp(c.parsed.x), afterLabel: c => ' Grup ' + A.wilayah[c.dataIndex].grup_wilayah } } },
+      scales: { x: { beginAtZero: true, ticks: { callback: v => fmt.jt(v) } } } });
+  const top5 = A.wilayah.slice(0, 5).map(w => w.nama_wilayah), tahunW = [...new Set(A.wilayah_tahun.map(x => x.tahun))].sort();
+  gambar('cWilayahTahun', 'line', { labels: tahunW.map(tandaiTahun), datasets: top5.map((nm, i) => ({ label: nm, borderColor: WARNA[i], backgroundColor: WARNA[i], tension: 0, pointRadius: 3, borderWidth: 2,
+      data: tahunW.map(t => { const z = A.wilayah_tahun.find(x => x.nama_wilayah === nm && x.tahun === t); return z ? z.nilai : 0; }) })) },
+    { interaction: { mode: 'index', intersect: false }, plugins: { legend: { position: 'bottom' }, tooltip: { callbacks: { label: c => ' ' + c.dataset.label + ': ' + fmt.rp(c.parsed.y) } } },
+      scales: { y: { beginAtZero: true, ticks: { callback: v => fmt.jt(v) } } } });
+  tabel(tWilayah, [{ k: 'nama_wilayah', t: 'Wilayah' }, { k: 'grup_wilayah', t: 'Grup' }, { k: 'nilai', t: 'Nilai penjualan', n: 1, f: fmt.rp }, { k: 'porsi', t: 'Porsi', n: 1, f: fmt.pct1 },
+    { k: 'unit', t: 'Unit', n: 1, f: fmt.bil }, { k: 'persen_margin', t: 'Persentase margin', n: 1, f: fmt.pct, neg: 1 }, { k: 'naik_tahunan', t: 'Perubahan tahunan', n: 1, f: fmt.pct1, neg: 1 }], A.wilayah);
+
+  // Promosi
+  const jenisAda = A.promosi.map(p => p.jenis_promosi), jenis = A.promosi.filter(p => p.diskon > 0).map(p => p.jenis_promosi);
+  gambar('cPromosi', 'bar', { labels: jenis, datasets: katList.map((kt, i) => ({ label: kt, backgroundColor: WARNA_KAT[kt] || WARNA[i],
+      data: jenis.map(j => { const z = A.promosi_kategori.find(x => x.jenis_promosi === j && x.kategori === kt); return z ? z.diskon : 0; }) })) },
+    { plugins: { legend: { position: 'bottom' }, tooltip: { callbacks: { label: c => { const z = A.promosi_kategori.find(x => x.jenis_promosi === jenis[c.dataIndex] && x.kategori === c.dataset.label);
+        return ` ${c.dataset.label}: ${fmt.rp(c.parsed.y)} (${fmt.bil(z ? z.unit : 0)} unit)`; } } } },
+      scales: { x: { stacked: true }, y: { stacked: true, beginAtZero: true, ticks: { callback: v => fmt.rb(v) } } } });
+  const tanpa = A.promosi.filter(p => p.diskon === 0);
+  catPromosi.textContent = tanpa.length ? `${tanpa.map(p => p.jenis_promosi).join(', ')}: ${fmt.bil(jumlah(tanpa, p => p.unit))} unit terjual tanpa diskon, tidak digambar.` : '';
+  tabel(tPromosi, [{ k: 'jenis_promosi', t: 'Jenis promosi' }, { k: 'diskon', t: 'Nilai diskon', n: 1, f: fmt.rp }, { k: 'porsi_diskon', t: 'Porsi diskon', n: 1, f: fmt.pct1 },
+    { k: 'unit', t: 'Unit', n: 1, f: fmt.bil }, { k: 'nilai', t: 'Nilai penjualan', n: 1, f: fmt.rp }, { k: 'persen_margin', t: 'Persentase margin', n: 1, f: fmt.pct, neg: 1 }], A.promosi);
+
+  // Reseller
+  gambar('cReseller', 'bar', { labels: A.reseller_top.map(r => r.nama_reseller), datasets: [{ label: 'Nilai penjualan', data: A.reseller_top.map(r => r.nilai), backgroundColor: WARNA[0] }] },
+    { indexAxis: 'y', plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => ' Nilai penjualan ' + fmt.rp(c.parsed.x), afterLabel: c => ' ' + A.reseller_top[c.dataIndex].kota + ', ' + A.reseller_top[c.dataIndex].negara } } },
+      scales: { x: { beginAtZero: true, ticks: { callback: v => fmt.jt(v) } }, y: { ticks: { callback(v) { const t = this.getLabelForValue(v); return t.length > 24 ? t.slice(0, 23) + '…' : t; } } } } });
+  tabel(tTipe, [{ k: 'tipe_bisnis', t: 'Tipe bisnis' }, { k: 'reseller', t: 'Toko', n: 1, f: fmt.bil }, { k: 'nilai', t: 'Nilai penjualan', n: 1, f: fmt.rp },
+    { k: 'porsi', t: 'Porsi', n: 1, f: fmt.pct1 }, { k: 'persen_margin', t: 'Persentase margin', n: 1, f: fmt.pct, neg: 1 }], A.reseller_tipe);
+  tabel(tNegara, [{ k: 'negara', t: 'Negara toko' }, { k: 'reseller', t: 'Toko', n: 1, f: fmt.bil }, { k: 'nilai', t: 'Nilai penjualan', n: 1, f: fmt.rp },
+    { k: 'porsi', t: 'Porsi', n: 1, f: fmt.pct1 }], A.reseller_negara);
+
+  // Pilihan filter penjelajah
+  [...new Set(A.per_tahun.map(t => t.tahun))].forEach(t => fTahun.add(new Option(t, t)));
+  [...A.wilayah].sort((a, b) => a.nama_wilayah.localeCompare(b.nama_wilayah)).forEach(w => fWil.add(new Option(w.nama_wilayah, w.nama_wilayah)));
+  A.kategori.forEach(k => fKat.add(new Option(k.kategori, k.kategori)));
+}
+
+// ---------- penjelajah pesanan (halaman diambil dari server) ----------
+let hal = 1, tunda;
+async function jelajah() {
+  const d = await api('pesanan', { tahun: fTahun.value, wilayah: fWil.value, kategori: fKat.value, cari: fCari.value.trim(), rugi: fRugi.checked ? 1 : '', hal });
+  const maks = Math.max(1, Math.ceil(d.total / d.per_hal));
+  jInfo.textContent = fmt.bil(d.total) + ' pesanan cocok dengan saringan. Saat kategori dipilih, hanya baris dari kategori itu yang dihitung.';
+  tPesanan.innerHTML = '<thead><tr><th>Nomor</th><th>Tanggal pesan</th><th>Reseller</th><th>Wilayah</th><th>Sales person</th><th class="n">Baris</th><th class="n">Nilai</th><th class="n">Margin kotor</th></tr></thead><tbody>' +
+    (d.rows.map(r => `<tr class="klik" tabindex="0" data-no="${esc(r.nomor_pesanan)}"><td>${esc(r.nomor_pesanan)}</td><td>${fmt.tgl(r.tanggal_pesan)}</td><td>${esc(r.reseller)}</td><td>${esc(r.wilayah)}</td><td>${esc(r.sales_person)}</td><td class="n">${fmt.bil(r.baris)}</td><td class="n">${fmt.rp(r.nilai)}</td><td class="n ${r.margin < 0 ? 'neg' : ''}">${fmt.rp(r.margin)}</td></tr>`).join('')
+      || '<tr><td colspan="8" class="muted">Tidak ada pesanan yang cocok. Longgarkan saringan.</td></tr>') + '</tbody>';
+  pHal.textContent = `Halaman ${d.hal} dari ${maks}`;
+  pPrev.disabled = d.hal <= 1; pNext.disabled = d.hal >= maks;
+}
+// Klik baris: buka atau tutup rincian baris produk
+async function bukaRincian(tr) {
+  const sudah = tr.nextElementSibling;
+  if (sudah && sudah.classList.contains('detail')) { sudah.remove(); return; }
+  const rows = await api('pesanan_detail', { nomor: tr.dataset.no });
+  const det = document.createElement('tr');
+  det.className = 'detail';
+  det.innerHTML = '<td colspan="8"><table><thead><tr><th>Baris</th><th>Produk</th><th>Kategori</th><th>Promosi</th><th class="n">Unit</th><th class="n">Harga satuan</th><th class="n">Nilai</th><th class="n">Biaya produk</th><th class="n">Margin</th></tr></thead><tbody>' +
+    rows.map(r => `<tr><td>${r.nomor_baris_pesanan}</td><td>${esc(r.nama_produk)}</td><td>${esc(r.kategori)}</td><td>${esc(r.jenis_promosi)}</td><td class="n">${fmt.bil(r.jumlah_unit)}</td><td class="n">${fmt.rp2(r.harga_satuan)}</td><td class="n">${fmt.rp2(r.nilai)}</td><td class="n">${fmt.rp2(r.biaya)}</td><td class="n ${r.margin < 0 ? 'neg' : ''}">${fmt.rp2(r.margin)}</td></tr>`).join('') + '</tbody></table></td>';
+  tr.after(det);
+}
+tPesanan.onclick = e => { const tr = e.target.closest('tr.klik'); if (tr) bukaRincian(tr).catch(x => tampilkanError(err, x)); };
+tPesanan.onkeydown = e => { if (e.key === 'Enter') { const tr = e.target.closest('tr.klik'); if (tr) bukaRincian(tr).catch(x => tampilkanError(err, x)); } };
+[fTahun, fWil, fKat, fRugi].forEach(s => s.onchange = () => { hal = 1; jelajah().catch(e => tampilkanError(err, e)); });
+fCari.oninput = () => { clearTimeout(tunda); tunda = setTimeout(() => { hal = 1; jelajah().catch(e => tampilkanError(err, e)); }, 300); };
+pPrev.onclick = () => { hal--; jelajah().catch(e => tampilkanError(err, e)); };
+pNext.onclick = () => { hal++; jelajah().catch(e => tampilkanError(err, e)); };
+
+muat().then(jelajah).catch(e => tampilkanError(err, e));
+</script>
+</body>
+</html>
