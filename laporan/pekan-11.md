@@ -48,5 +48,5 @@ Status        : Hijau
 | Anggoro Adit H | Project Manager | Laporan pekan 11, daftar keputusan sponsor, koordinasi koneksi Pentaho | [2550400](https://github.com/TaufiqTri08/dw-kelompok-7/commit/2550400e2f1b441f44b4a5c056d759665283d292) |
 | Taufiq Tri W | Data Modeler | Strategi SCD, star schema v2 (termasuk `dim_produk` standar sponsor) | [`125ad34`](https://github.com/TaufiqTri08/dw-kelompok-7/commit/125ad349049643531da716211ded7ec782848142) |
 | Riki Audy Bin G | ETL Developer | Mapping kolom, urutan load, daftar staging, koneksi Pentaho | [`e6e0c3e`](https://github.com/TaufiqTri08/dw-kelompok-7/commit/e6e0c3eaa740282c62e42708972795fe1029a834) |
-| Chandra Febryan Saputra | OLAP Developer | Desain cube: hierarki, measure, calculated member | Belum ada commit terpisah; isi dokumen diunggah lewat [`5fd33bd`](https://github.com/TaufiqTri08/dw-kelompok-7/commit/5fd33bdf93d7e630aa0c31de3acb6a06c42f8e9c) |
+| Chandra Febryan Saputra | OLAP Developer | Desain cube: hierarki, measure, calculated member |[`5fd33bd`](https://github.com/TaufiqTri08/dw-kelompok-7/commit/5fd33bdf93d7e630aa0c31de3acb6a06c42f8e9c) |
 | Muhammad Zakky Ulil Amry | Dashboard Developer | Wireframe dashboard | [`5bf100d`](https://github.com/TaufiqTri08/dw-kelompok-7/commit/5bf100d) (berkas wireframe) |
