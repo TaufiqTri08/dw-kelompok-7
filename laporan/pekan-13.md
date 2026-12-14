@@ -90,8 +90,8 @@ Screenshot bagian B, C, D, E, dan F (`rekon-jalan-1*.png`, `rekon-jalan-2*.png`,
 
 | Nama | Peran | Yang dikerjakan pekan ini | Bukti commit |
 |------|-------|---------------------------|--------------|
-| Anggoro Adit H | Project Manager | Menyusun `laporan/pekan-13.md` bagian 1 sampai 6 dan merapikan `docs/bukti/README.md` | `[commit]'(https://github.com/TaufiqTri08/dw-kelompok-7/commit/f485f8c7c2b43ad8aab37bf9870caeffc1791750) |
-| Taufiq Tri W | Data Modeler | Menyelaraskan `sql/ddl.sql` (`dim_tanggal` bagian 2.0, `tarif_per_lb`), kamus data, mapping, bus matrix, dan ERD | `[commit]'(https://github.com/TaufiqTri08/dw-kelompok-7/commit/f485f8c7c2b43ad8aab37bf9870caeffc1791750) |
-| Riki Audy Bin G | ETL Developer | Menjalankan `sql/ddl.sql` dua kali, `sql/ddl_staging.sql`, job ETL di Spoon, dua jalan Kitchen, dan mengisi hasil rekonsiliasi | `[commit]'(https://github.com/TaufiqTri08/dw-kelompok-7/commit/f485f8c7c2b43ad8aab37bf9870caeffc1791750) |
-| Chandra Febryan Saputra | OLAP Developer | Menguji `sql/rekonsiliasi.sql` bagian A sampai F dan menyiapkan rencana cube pekan 13 | `[commit]'(https://github.com/TaufiqTri08/dw-kelompok-7/commit/f485f8c7c2b43ad8aab37bf9870caeffc1791750) |
-| Zaky | Dashboard Developer | Mengambil bukti tangkapan layar `ddl-jalan-dua-kali.png`, `dim-tanggal-pemeriksaan.png`, `stg-vs-sumber.png`, dan `rekon-jalan-*.png` | `[commit]'(https://github.com/TaufiqTri08/dw-kelompok-7/commit/f485f8c7c2b43ad8aab37bf9870caeffc1791750) |
+| Anggoro Adit H | Project Manager | Menyusun `laporan/pekan-13.md` bagian 1 sampai 6 dan merapikan `docs/bukti/README.md` | ['commit'](https://github.com/TaufiqTri08/dw-kelompok-7/commit/f485f8c7c2b43ad8aab37bf9870caeffc1791750) |
+| Taufiq Tri W | Data Modeler | Menyelaraskan `sql/ddl.sql` (`dim_tanggal` bagian 2.0, `tarif_per_lb`), kamus data, mapping, bus matrix, dan ERD | ['commit'](https://github.com/TaufiqTri08/dw-kelompok-7/commit/f485f8c7c2b43ad8aab37bf9870caeffc1791750) |
+| Riki Audy Bin G | ETL Developer | Menjalankan `sql/ddl.sql` dua kali, `sql/ddl_staging.sql`, job ETL di Spoon, dua jalan Kitchen, dan mengisi hasil rekonsiliasi | ['commit'](https://github.com/TaufiqTri08/dw-kelompok-7/commit/f485f8c7c2b43ad8aab37bf9870caeffc1791750) |
+| Chandra Febryan Saputra | OLAP Developer | Menguji `sql/rekonsiliasi.sql` bagian A sampai F dan menyiapkan rencana cube pekan 13 | ['commit'](https://github.com/TaufiqTri08/dw-kelompok-7/commit/f485f8c7c2b43ad8aab37bf9870caeffc1791750) |
+| Zaky | Dashboard Developer | Mengambil bukti tangkapan layar `ddl-jalan-dua-kali.png`, `dim-tanggal-pemeriksaan.png`, `stg-vs-sumber.png`, dan `rekon-jalan-*.png` | ['commit'](https://github.com/TaufiqTri08/dw-kelompok-7/commit/f485f8c7c2b43ad8aab37bf9870caeffc1791750) |
