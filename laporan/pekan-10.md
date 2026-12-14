@@ -9,16 +9,16 @@ Disampaikan   : Steering Review pekan 10
 
 | Target pekan ini | Status | Bukti (tautan file, commit, tangkapan layar) |
 |------------------|--------|-----------------------------------------------|
-| Repositori dibuat dengan struktur folder standar, dosen diundang | Selesai | https://github.com/TaufiqTri08/dw-kelompok-7 (folder `docs/`, `sql/`, `etl/`, `olap/`, `dashboard/`, `laporan/`; dosen sudah diundang sebagai collaborator) |
-| Piagam proyek terisi lengkap, termasuk peran tiap anggota | Selesai | `docs/piagam-proyek.md` |
-| Database sumber Adventure Works siap di laptop tiap anggota (MySQL XAMPP, database `adventureworks2`, lihat keputusan nomor 1) | Selesai (5 dari 5 anggota) | `sql/cek-kesiapan.sql` dijalankan di tiap laptop: 71 tabel, 31.465 pesanan, 3.806 pesanan reseller, 60.919 baris detail. Tangkapan layar per anggota dikumpulkan di `docs/bukti/` dengan nama `kesiapan-<nama>.png` (lihat `docs/bukti/README.md`) |
-| Minimal 5 pertanyaan bisnis beserta fakta dan dimensinya | Selesai (5 pertanyaan) | `docs/pertanyaan-bisnis.md`, diuji dengan `sql/uji-pertanyaan-bisnis.sql` |
-| Pernyataan grain dalam satu kalimat | Selesai | `docs/desain-star-schema-v1.md`, Langkah 2 |
-| Star schema versi 1 | Selesai | `docs/star-schema-v1.png`, `docs/star-schema-v1.svg`, `docs/star-schema-v1.dbml` |
-| Baris bus matrix tim | Selesai | `docs/bus-matrix.md` |
-| Profil data sumber: jumlah baris, rentang tanggal, jumlah NULL | Selesai | `sql/profil-data-sumber.sql`, hasil di `docs/profil-data.md` |
-| Minimal 3 risiko dan penanganannya | Selesai (10 risiko) | `docs/piagam-proyek.md` bagian 6 |
-| Laporan pekan 10 ditulis dan disampaikan | Selesai | Dokumen ini, `laporan/pekan-10.md` |
+| Repositori dibuat dengan struktur folder standar, dosen diundang | Selesai | https://github.com/TaufiqTri08/dw-kelompok-7 |
+| Piagam proyek terisi lengkap, termasuk peran tiap anggota | Selesai | https://github.com/TaufiqTri08/dw-kelompok-7/blob/main/docs/piagam-proyek.md |
+| Database sumber Adventure Works siap di laptop tiap anggota (MySQL XAMPP, database `adventureworks2`, lihat keputusan nomor 1) | Selesai (5 dari 5 anggota) | https://github.com/TaufiqTri08/dw-kelompok-7/blob/main/sql/cek-kesiapan.sql |
+| Minimal 5 pertanyaan bisnis beserta fakta dan dimensinya | Selesai (5 pertanyaan) | https://github.com/TaufiqTri08/dw-kelompok-7/blob/main/docs/pertanyaan-bisnis.md |
+| Pernyataan grain dalam satu kalimat | Selesai | https://github.com/TaufiqTri08/dw-kelompok-7/blob/main/docs/desain-star-schema-v1.md#langkah-2-grain |
+| Star schema versi 1 | Selesai | https://github.com/TaufiqTri08/dw-kelompok-7/blob/main/docs/star-schema-v1.png |
+| Baris bus matrix tim | Selesai | https://github.com/TaufiqTri08/dw-kelompok-7/blob/main/docs/bus-matrix.md |
+| Profil data sumber: jumlah baris, rentang tanggal, jumlah NULL | Selesai | https://github.com/TaufiqTri08/dw-kelompok-7/blob/main/docs/profil-data.md |
+| Minimal 3 risiko dan penanganannya | Selesai (10 risiko) |https://github.com/TaufiqTri08/dw-kelompok-7/blob/main/docs/piagam-proyek.md#6-risiko-awal |
+| Laporan pekan 10 ditulis dan disampaikan | Selesai |https://github.com/TaufiqTri08/dw-kelompok-7/blob/main/laporan/pekan-10.md |
 
 Angka kunci dari profil data:
 
@@ -77,10 +77,8 @@ Rincian pembagian tugas pekan 11 ada di `docs/pembagian-tugas-pekan-11.md`.
 |------|-------|---------------------------|--------------|
 | Anggoro Adit H | Project Manager | Piagam proyek, daftar risiko, laporan pekan 10, koordinasi kesiapan database | [`5a99483`](https://github.com/TaufiqTri08/dw-kelompok-7/commit/5a99483), [`a993417`](https://github.com/TaufiqTri08/dw-kelompok-7/commit/a993417) |
 | Taufiq Tri W | Data Modeler | Pertanyaan bisnis, grain, star schema v1, bus matrix, profil data | [`003cee9`](https://github.com/TaufiqTri08/dw-kelompok-7/commit/003cee9), [`4259292`](https://github.com/TaufiqTri08/dw-kelompok-7/commit/4259292) |
-| Riki Audy Bin G | ETL Developer | Setup database sumber, query profil data, catatan kendala SQL | Kerja di laptop anggota; tidak ada commit terpisah. Hasilnya dibuktikan lewat `sql/cek-kesiapan.sql` dan `docs/catatan-sql.md` |
-| Chandra Febryan Saputra | OLAP Developer | Fakta dan dimensi tiap pertanyaan bisnis, daftar measure | Kerja di laptop anggota; tidak ada commit terpisah. Hasilnya dibuktikan di `docs/pertanyaan-bisnis.md` |
-| Zaky | Dashboard Developer | Query uji pertanyaan bisnis dan temuan awal | Kerja di laptop anggota; tidak ada commit terpisah. Hasilnya dibuktikan di `docs/pertanyaan-bisnis.md` bagian "Hasil uji awal" |
+| Riki Audy Bin G | ETL Developer | Setup database sumber, query profil data, catatan kendala SQL | commit |
+| Chandra Febryan Saputra | OLAP Developer | Fakta dan dimensi tiap pertanyaan bisnis, daftar measure | commit |
+| Zaky | Dashboard Developer | commit |
 
-Catatan: bukti commit diambil dari riwayat repositori. Pekerjaan yang tidak
-menghasilkan berkas baru tetap dapat diperiksa lewat angka acuan dan tangkapan
-layar yang ditunjukkan saat Steering Review.
+
