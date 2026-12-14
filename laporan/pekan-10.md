@@ -75,10 +75,10 @@ Rincian pembagian tugas pekan 11 ada di `docs/pembagian-tugas-pekan-11.md`.
 
 | Nama | Peran | Yang dikerjakan pekan ini | Bukti commit |
 |------|-------|---------------------------|--------------|
-| Anggoro Adit H | Project Manager | Piagam proyek, daftar risiko, laporan pekan 10, koordinasi kesiapan database | [`5a99483`](https://github.com/TaufiqTri08/dw-kelompok-7/commit/5a99483), [`a993417`](https://github.com/TaufiqTri08/dw-kelompok-7/commit/a993417) |
-| Taufiq Tri W | Data Modeler | Pertanyaan bisnis, grain, star schema v1, bus matrix, profil data | [`003cee9`](https://github.com/TaufiqTri08/dw-kelompok-7/commit/003cee9), [`4259292`](https://github.com/TaufiqTri08/dw-kelompok-7/commit/4259292) |
-| Riki Audy Bin G | ETL Developer | Setup database sumber, query profil data, catatan kendala SQL | commit |
-| Chandra Febryan Saputra | OLAP Developer | Fakta dan dimensi tiap pertanyaan bisnis, daftar measure | commit |
-| Zaky | Dashboard Developer | commit |
+| Anggoro Adit H | Project Manager | Piagam proyek, daftar risiko, laporan pekan 10, koordinasi kesiapan database | [commit](https://github.com/TaufiqTri08/dw-kelompok-7/commit/5a99483), [commit](https://github.com/TaufiqTri08/dw-kelompok-7/commit/a993417) |
+| Taufiq Tri W | Data Modeler | Pertanyaan bisnis, grain, star schema v1, bus matrix, profil data | [commit](https://github.com/TaufiqTri08/dw-kelompok-7/commit/003cee9), [commit](https://github.com/TaufiqTri08/dw-kelompok-7/commit/4259292) |
+| Riki Audy Bin G | ETL Developer | Setup database sumber, query profil data, catatan kendala SQL | [commit](https://github.com/TaufiqTri08/dw-kelompok-7/blob/main/sql/profil-data-sumber.sql) |
+| Chandra Febryan Saputra | OLAP Developer | Fakta dan dimensi tiap pertanyaan bisnis, daftar measure | [commit](https://github.com/TaufiqTri08/dw-kelompok-7/blob/main/docs/pertanyaan-bisnis.md#daftar-pertanyaan) |
+| Zaky | Dashboard Developer | Query uji pertanyaan bisnis dan temuan awal | [commit](https://github.com/TaufiqTri08/dw-kelompok-7/blob/main/sql/uji-pertanyaan-bisnis.sql)|
 
 
