@@ -14,6 +14,8 @@ FROM [Penjualan Reseller]
 <c:set var="title01" scope="session">Kategori × negara × tipe reseller (E4)</c:set>
 <c:set var="desc01" scope="session">Satu baris per jalur utuh di Sankey: kategori produk, negara wilayah penjualan, dan tipe bisnis reseller, dengan nilai penjualan dan margin kotornya.</c:set>
 <c:set var="banding01" scope="session">SQL pembanding: blok Cara cek angka ini di laman Eksplorasi, E4. Sama dengan tabel Lihat sebagai tabel di bawah Sankey.</c:set>
+<c:set var="kodeQuery01" scope="session">arus</c:set>
+<c:set var="namaKelompok01" scope="session">Eksplorasi</c:set>
 <c:set var="bagian01" scope="session">p9</c:set>
 <c:set var="halaman01" scope="session">eksplorasi.html</c:set>
 <c:set var="namaHalaman01" scope="session">Eksplorasi</c:set>

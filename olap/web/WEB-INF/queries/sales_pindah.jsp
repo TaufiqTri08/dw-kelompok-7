@@ -15,6 +15,8 @@ WHERE ([Tanggal Pesan].[2012])
 <c:set var="title01" scope="session">Sales person pada 2012 menurut wilayah tugas</c:set>
 <c:set var="desc01" scope="session">Semua anggota level Sales Person pada 2012. Tiga orang muncul dua kali karena pindah wilayah: batasan hierarki yang dicatat sebagai kendala.</c:set>
 <c:set var="banding01" scope="session">SQL pembanding: olap/query-sql.sql, bagian U3.</c:set>
+<c:set var="kodeQuery01" scope="session">sales_pindah</c:set>
+<c:set var="namaKelompok01" scope="session">Sales person</c:set>
 <c:set var="bagian01" scope="session">sales</c:set>
 <c:set var="halaman01" scope="session">analysis.html</c:set>
 <c:set var="namaHalaman01" scope="session">Analysis</c:set>

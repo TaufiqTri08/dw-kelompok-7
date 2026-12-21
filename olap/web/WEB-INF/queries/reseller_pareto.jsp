@@ -14,6 +14,8 @@ FROM [Penjualan Reseller]
 <c:set var="title01" scope="session">20 reseller terbesar (E1)</c:set>
 <c:set var="desc01" scope="session">Reseller dengan nilai penjualan terbesar beserta margin kotornya. Baris teratas sama dengan batang paling kiri di grafik Pareto. Pindahkan Tanggal Pesan ke filter untuk memilih tahun.</c:set>
 <c:set var="banding01" scope="session">SQL pembanding: blok Cara cek angka ini di laman Eksplorasi, E1 (query pertama, 20 baris teratas).</c:set>
+<c:set var="kodeQuery01" scope="session">reseller_pareto</c:set>
+<c:set var="namaKelompok01" scope="session">Eksplorasi</c:set>
 <c:set var="bagian01" scope="session">p6</c:set>
 <c:set var="halaman01" scope="session">eksplorasi.html</c:set>
 <c:set var="namaHalaman01" scope="session">Eksplorasi</c:set>

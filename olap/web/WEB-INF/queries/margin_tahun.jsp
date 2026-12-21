@@ -14,6 +14,8 @@ FROM [Penjualan Reseller]
 <c:set var="title01" scope="session">Margin kotor per tahun (P5)</c:set>
 <c:set var="desc01" scope="session">Margin Kotor dan Persentase Margin adalah calculated member, tidak ada kolomnya di fakta. Tahun 2013 dan 2014 negatif.</c:set>
 <c:set var="banding01" scope="session">SQL pembanding: olap/query-sql.sql, bagian P5 bagian 1. Sama dengan batang di panel Margin per tahun di Dashboard.</c:set>
+<c:set var="kodeQuery01" scope="session">margin_tahun</c:set>
+<c:set var="namaKelompok01" scope="session">Waktu</c:set>
 <c:set var="bagian01" scope="session">waktu</c:set>
 <c:set var="halaman01" scope="session">analysis.html</c:set>
 <c:set var="namaHalaman01" scope="session">Analysis</c:set>

@@ -32,20 +32,67 @@ p.pv-sub{margin:0 0 16px;color:var(--muted);font-size:15px}
 .pv-alert{border-radius:14px;padding:11px 14px;margin-bottom:14px;background:#FFF4DE;color:var(--warn);border:1px solid #EFD5A2;font-weight:600}
 footer.pv-footer{color:var(--muted);font-size:12.5px;padding:18px 20px 30px;text-align:center;border-top:1px solid #D1D5DB}
 
-/* daftar query (index.jsp) */
-.pv-group{margin:26px 0}
-.pv-group-head{display:flex;align-items:center;gap:12px;margin-bottom:12px}
-.pv-group-head h2{margin:0;font-size:22px;font-weight:800}
-.pv-count{margin-left:auto;font-size:12.5px;font-weight:700;padding:3px 12px;border-radius:999px;background:var(--gelap);color:#fff}
-.pv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
-a.pv-cube{display:flex;flex-direction:column;text-decoration:none;color:var(--ink);background:var(--surface);
-  border:1px solid var(--line);border-radius:20px;padding:20px}
-a.pv-cube:hover{border-color:#6B7280;background:#FAFAFB}
-a.pv-cube:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-a.pv-cube strong{font-size:15.5px;margin-bottom:4px}
-a.pv-cube span{color:var(--muted);font-size:13px}
-a.pv-cube em{margin-top:auto;padding-top:10px;font-style:normal;font-weight:700;font-size:13px;color:var(--accent)}
-.pv-tips ol{margin:0;padding-left:20px}.pv-tips li{margin-bottom:6px}
+/* ===== daftar query (index.jsp): katalog bab demi bab ===== */
+body.pv-home{background:#EAEDF1}
+.pv-hero{padding-top:22px}
+.pv-hero-isi{display:grid;grid-template-columns:minmax(0,1fr) 340px;background:var(--gelap);color:#F9FAFB;border-radius:30px;overflow:hidden}
+.pv-hero-teks{padding:36px 42px 40px}
+.pv-eyebrow{display:inline-block;font-size:12px;font-weight:750;letter-spacing:.14em;text-transform:uppercase;color:#A9CCF3}
+.pv-hero h1.pv-title{color:#fff;margin:14px 0 12px;max-width:20ch}
+.pv-hero p.pv-sub{color:#D1D5DB;margin:0;max-width:64ch;font-size:16px}
+.pv-hero p.pv-sub b{color:#fff}
+.pv-angka{margin:0;background:#1F2937;padding:30px;display:grid;grid-template-columns:1fr 1fr;gap:26px 18px;align-content:center}
+.pv-angka dt{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#9CA3AF}
+.pv-angka dd{margin:6px 0 0;font-size:38px;font-weight:800;color:#fff;line-height:1;font-variant-numeric:tabular-nums}
+
+.pv-lay-home{display:grid;grid-template-columns:214px minmax(0,1fr);gap:0 30px;align-items:start;padding-top:26px}
+.pv-isi{position:sticky;top:16px;display:flex;flex-direction:column;gap:2px}
+.pv-isi-judul{font-size:12px;font-weight:750;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:2px 0 8px 14px}
+.pv-isi a{display:flex;align-items:baseline;gap:10px;text-decoration:none;color:#374151;padding:8px 12px;border-radius:12px;font-weight:600;font-size:14.5px;border-left:3px solid transparent}
+.pv-isi a .n{font-size:11.5px;font-weight:700;color:#9AA3AF;min-width:1.5em;font-variant-numeric:tabular-nums}
+.pv-isi a small{margin-left:auto;font-size:11.5px;font-weight:700;color:var(--muted);background:#DDE1E7;border-radius:999px;padding:0 8px}
+.pv-isi a:hover{background:rgba(255,255,255,.75)}
+.pv-isi a:focus-visible{outline:3px solid #7FB0E6;outline-offset:2px}
+.pv-konten{min-width:0;display:flex;flex-direction:column;gap:20px}
+
+.pv-lembar{background:#fff;border:1px solid #DDE1E7;border-radius:26px;padding:26px 28px 28px;scroll-margin-top:16px}
+.pv-group-head{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.pv-group-head h2{margin:0;font-size:26px;font-weight:800;letter-spacing:-.015em;line-height:1.15}
+.pv-no{flex:none;font-size:13px;font-weight:800;letter-spacing:.05em;color:var(--accent);background:var(--accent-soft);border-radius:9px;padding:5px 10px}
+.pv-count{margin-left:auto;font-size:12.5px;font-weight:700;padding:3px 12px;border-radius:999px;background:var(--gelap);color:#fff;white-space:nowrap}
+.pv-ket{margin:-4px 0 16px;color:var(--muted);font-size:14.5px;max-width:80ch}
+
+/* satu query = satu baris: nomor, judul dan pertanyaan, asal bagian, tombol buka */
+.pv-daftar{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+a.pv-baris{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:18px;align-items:center;text-decoration:none;color:var(--ink);
+  background:#F7F8FA;border:1px solid #E6E9ED;border-radius:18px;padding:14px 18px}
+a.pv-baris:hover{border-color:#6B7280;background:#fff}
+a.pv-baris:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.pv-q{width:44px;height:44px;border-radius:13px;background:var(--gelap);color:#fff;display:grid;place-items:center;font-size:15px;font-weight:800;font-variant-numeric:tabular-nums}
+.pv-teks{display:flex;flex-direction:column;min-width:0}
+.pv-teks strong{font-size:15.5px;margin-bottom:2px}
+.pv-teks span{color:var(--muted);font-size:13px;max-width:92ch}
+.pv-asal{font-size:12px;font-weight:700;color:var(--muted);border:1px solid var(--line-strong);border-radius:999px;padding:2px 11px;white-space:nowrap;background:#fff}
+a.pv-baris em{font-style:normal;font-weight:700;font-size:13.5px;color:var(--accent);white-space:nowrap}
+a.pv-baris:hover em{text-decoration:underline}
+
+/* isi cube: dimensi dan ukuran, dibaca dari schema.xml */
+.pv-cubegrid{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:26px}
+.pv-cubegrid h3{margin:0 0 10px;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.pv-cubegrid h3 small{font-size:11.5px;background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:0 8px;margin-left:6px;letter-spacing:0}
+.pv-cubegrid ul{list-style:none;margin:0 0 18px;padding:0}
+.pv-dim li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:2px 14px;padding:9px 0;border-bottom:1px dashed #D5DAE0}
+.pv-dim li b{font-size:14px}
+.pv-dim li span{color:var(--muted);font-size:13px}
+.pv-dim li small{grid-column:2;font-size:11.5px;color:#8A93A0}
+.pv-ukur{display:flex;flex-wrap:wrap;gap:8px}
+.pv-ukur li{display:flex;gap:8px;align-items:baseline;background:#F7F8FA;border:1px solid #E6E9ED;border-radius:12px;padding:6px 12px;font-size:13px}
+.pv-ukur li span{font-size:11.5px;color:var(--muted)}
+.pv-hitung li{background:var(--accent-soft);border-color:#C5D7EC}
+
+.pv-langkah{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;counter-reset:lg}
+.pv-langkah li{counter-increment:lg;position:relative;background:#F7F8FA;border:1px solid #E6E9ED;border-radius:18px;padding:52px 16px 16px;font-size:13.5px}
+.pv-langkah li::before{content:counter(lg);position:absolute;left:16px;top:14px;width:28px;height:28px;border-radius:50%;background:var(--gelap);color:#fff;display:grid;place-items:center;font-weight:800;font-size:13px}
 
 /* toolbar JPivot */
 .pv-toolbar{padding:8px 10px;position:sticky;top:0;z-index:20}
@@ -89,3 +136,60 @@ p.pv-banding{margin:0 0 14px;padding:8px 12px;border-left:3px solid var(--accent
 .pv-links{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 16px}
 .pv-links a{display:inline-block;padding:7px 16px;border:1px solid var(--line-strong);border-radius:999px;background:var(--surface);text-decoration:none;font-weight:600;font-size:13px}
 .pv-links a:hover{border-color:var(--accent);background:var(--accent-soft)}
+
+
+/* ===== halaman pivot (view.jsp): daftar query di kiri, kepala dan meja pivot di kanan ===== */
+.pv-view .wrap{max-width:1520px}
+.pv-lay-view{display:grid;grid-template-columns:256px minmax(0,1fr);gap:0 24px;align-items:start;padding-top:22px}
+.pv-main{min-width:0}
+.pv-side{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto;background:#fff;border:1px solid #DDE1E7;border-radius:22px;padding:12px 10px 14px}
+.pv-side a{display:block;padding:7px 10px;margin:1px 0;border-radius:10px;color:#374151;text-decoration:none;font-size:13.5px;font-weight:600;line-height:1.3}
+.pv-side a:hover{background:var(--accent-soft)}
+.pv-side a:focus-visible{outline:3px solid #7FB0E6;outline-offset:1px}
+.pv-side a[aria-current]{background:var(--gelap);color:#fff}
+a.pv-side-balik{font-weight:700;color:var(--accent);padding:8px 10px;margin-bottom:6px;border-bottom:1px solid var(--line);border-radius:10px 10px 0 0}
+.pv-side-grup{margin-top:8px}
+.pv-side-nama{display:block;font-size:11px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);padding:6px 10px 3px}
+
+.pv-kepala{background:#fff;border:1px solid #DDE1E7;border-radius:26px;padding:20px 26px 22px;margin-bottom:16px}
+.pv-crumb{margin:0;font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);display:flex;gap:8px;align-items:center}
+.pv-crumb a{color:var(--accent);text-decoration:none}
+.pv-kepala h1.pv-title{font-size:clamp(24px,2.6vw,32px);margin:8px 0 14px}
+.pv-kepala-isi{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:18px;align-items:start}
+.pv-kepala p.pv-desc{margin:0;font-size:15.5px;max-width:none;color:#1F2937}
+.pv-kepala p.pv-banding{margin:0;max-width:none;padding:11px 16px;border:1px solid #EBD6A2;border-left:6px solid #D99212;background:#FFF8E8;border-radius:0 14px 14px 0;font-size:13.5px}
+.pv-kepala .pv-links{margin:16px 0 0}
+
+/* toolbar, panel, filter, dan tabel menyatu jadi satu meja pivot */
+.pv-main .pv-toolbar,.pv-main .pv-alert,.pv-main .pv-panel,.pv-main .pv-slicer,.pv-main .pv-table{border-radius:0;margin-bottom:0}
+.pv-main .pv-toolbar{border-radius:22px 22px 0 0;background:#F4F6F8;border-bottom-color:var(--line);overflow-x:auto}
+.pv-main .pv-alert{border-radius:0;border-width:1px 1px 0}
+.pv-main .pv-panel{border-top:0}
+.pv-main .pv-slicer{background:#F7F8FA;border-top:0;padding:10px 20px}
+.pv-main .pv-table{border-top:0;border-radius:0 0 22px 22px}
+.pv-main .pv-chart{margin-top:16px;border-radius:22px}
+.pv-main .pv-drill{margin-top:16px}
+
+@media (max-width:1100px){
+  .pv-hero-isi{grid-template-columns:1fr}
+  .pv-angka{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .pv-lay-home,.pv-lay-view{display:block}
+  .pv-isi,.pv-side{position:static;max-height:none;flex-direction:row;overflow-x:auto;margin-bottom:16px}
+  .pv-isi-judul,.pv-side-nama{display:none}
+  .pv-isi a,.pv-side a{white-space:nowrap;background:#fff;border:1px solid #DDE1E7;flex:none}
+  .pv-side{display:flex;gap:6px;border-radius:18px}
+  .pv-side-grup{display:contents}
+  .pv-cubegrid,.pv-kepala-isi{grid-template-columns:1fr}
+  .pv-langkah{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:640px){
+  .pv-hero-teks{padding:26px 22px}
+  .pv-angka{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pv-lembar{padding:20px 16px 22px;border-radius:20px}
+  a.pv-baris{grid-template-columns:auto minmax(0,1fr);gap:12px}
+  a.pv-baris .pv-asal,a.pv-baris em{display:none}
+  .pv-dim li{grid-template-columns:1fr}
+  .pv-dim li small{grid-column:1}
+  .pv-langkah{grid-template-columns:1fr}
+}
+@media print{.pv-side,.pv-isi{display:none}.pv-lay-view,.pv-lay-home{display:block}}

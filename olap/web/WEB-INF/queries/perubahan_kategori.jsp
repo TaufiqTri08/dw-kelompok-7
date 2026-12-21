@@ -14,6 +14,8 @@ FROM [Penjualan Reseller]
 <c:set var="title01" scope="session">Kategori per tahun (E2)</c:set>
 <c:set var="desc01" scope="session">Nilai penjualan dan margin kotor tiap kategori per tahun pesan. Selisih dua kolom tahun = batang perubahan di waterfall bila periodenya setahun penuh. Klik + pada kategori untuk turun ke subkategori.</c:set>
 <c:set var="banding01" scope="session">SQL pembanding: blok Cara cek angka ini di laman Eksplorasi, E2. Tahun pertama dan terakhir di data belum penuh, jadi waterfall memakai periode yang sama.</c:set>
+<c:set var="kodeQuery01" scope="session">perubahan_kategori</c:set>
+<c:set var="namaKelompok01" scope="session">Eksplorasi</c:set>
 <c:set var="bagian01" scope="session">p7</c:set>
 <c:set var="halaman01" scope="session">eksplorasi.html</c:set>
 <c:set var="namaHalaman01" scope="session">Eksplorasi</c:set>

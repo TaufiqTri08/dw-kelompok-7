@@ -1,0 +1,34 @@
+<%-- Dibuat oleh buat_query.py. Disisipkan ke view.jsp (kolom kiri). Jangan diedit langsung. --%>
+<div class="pv-side-grup"><span class="pv-side-nama">Ringkasan</span>
+  <a href="view.jsp?query=ringkasan"<c:if test="${kodeQuery01 == 'ringkasan'}"> aria-current="page"</c:if>>Total dan per tahun</a>
+</div>
+<div class="pv-side-grup"><span class="pv-side-nama">Waktu</span>
+  <a href="view.jsp?query=waktu_kuartal"<c:if test="${kodeQuery01 == 'waktu_kuartal'}"> aria-current="page"</c:if>>Nilai penjualan per kuartal per kategori (P1)</a>
+  <a href="view.jsp?query=margin_tahun"<c:if test="${kodeQuery01 == 'margin_tahun'}"> aria-current="page"</c:if>>Margin kotor per tahun (P5)</a>
+</div>
+<div class="pv-side-grup"><span class="pv-side-nama">Produk</span>
+  <a href="view.jsp?query=produk_kategori"<c:if test="${kodeQuery01 == 'produk_kategori'}"> aria-current="page"</c:if>>Margin per kategori</a>
+  <a href="view.jsp?query=produk_bawah_biaya"<c:if test="${kodeQuery01 == 'produk_bawah_biaya'}"> aria-current="page"</c:if>>Sepuluh produk dengan margin paling negatif (P5)</a>
+</div>
+<div class="pv-side-grup"><span class="pv-side-nama">Sales person</span>
+  <a href="view.jsp?query=sales_person"<c:if test="${kodeQuery01 == 'sales_person'}"> aria-current="page"</c:if>>Sepuluh sales person terbesar pada 2012 (P2)</a>
+  <a href="view.jsp?query=sales_pindah"<c:if test="${kodeQuery01 == 'sales_pindah'}"> aria-current="page"</c:if>>Sales person pada 2012 menurut wilayah tugas</a>
+</div>
+<div class="pv-side-grup"><span class="pv-side-nama">Wilayah</span>
+  <a href="view.jsp?query=wilayah"<c:if test="${kodeQuery01 == 'wilayah'}"> aria-current="page"</c:if>>Penjualan per wilayah per tahun (P3)</a>
+</div>
+<div class="pv-side-grup"><span class="pv-side-nama">Promosi</span>
+  <a href="view.jsp?query=promosi"<c:if test="${kodeQuery01 == 'promosi'}"> aria-current="page"</c:if>>Nilai diskon per jenis promosi per kategori (P4)</a>
+</div>
+<div class="pv-side-grup"><span class="pv-side-nama">Reseller</span>
+  <a href="view.jsp?query=reseller_tipe"<c:if test="${kodeQuery01 == 'reseller_tipe'}"> aria-current="page"</c:if>>Penjualan dan margin per tipe bisnis</a>
+</div>
+<div class="pv-side-grup"><span class="pv-side-nama">Catatan data</span>
+  <a href="view.jsp?query=produk_707"<c:if test="${kodeQuery01 == 'produk_707'}"> aria-current="page"</c:if>>Uji SCD tipe 2: produk 707</a>
+  <a href="view.jsp?query=tanggal_kirim"<c:if test="${kodeQuery01 == 'tanggal_kirim'}"> aria-current="page"</c:if>>Pesanan per tahun kirim (tiga peran tanggal)</a>
+</div>
+<div class="pv-side-grup"><span class="pv-side-nama">Eksplorasi</span>
+  <a href="view.jsp?query=reseller_pareto"<c:if test="${kodeQuery01 == 'reseller_pareto'}"> aria-current="page"</c:if>>20 reseller terbesar (E1)</a>
+  <a href="view.jsp?query=perubahan_kategori"<c:if test="${kodeQuery01 == 'perubahan_kategori'}"> aria-current="page"</c:if>>Kategori per tahun (E2)</a>
+  <a href="view.jsp?query=arus"<c:if test="${kodeQuery01 == 'arus'}"> aria-current="page"</c:if>>Kategori × negara × tipe reseller (E4)</a>
+</div>

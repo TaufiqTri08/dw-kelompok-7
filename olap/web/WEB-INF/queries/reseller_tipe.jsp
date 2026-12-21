@@ -14,6 +14,8 @@ FROM [Penjualan Reseller]
 <c:set var="title01" scope="session">Penjualan dan margin per tipe bisnis</c:set>
 <c:set var="desc01" scope="session">Hierarki kedua dimensi Reseller (Tipe Bisnis). Hierarki utama Negara, Provinsi, Kota, Reseller bisa dipilih lewat navigator.</c:set>
 <c:set var="banding01" scope="session">SQL pembanding: jumlahkan per tipe_bisnis dari dim_reseller (lihat docs/cek-angka.md, bagian Reseller). Sama dengan tabel Per tipe bisnis di Analysis.</c:set>
+<c:set var="kodeQuery01" scope="session">reseller_tipe</c:set>
+<c:set var="namaKelompok01" scope="session">Reseller</c:set>
 <c:set var="bagian01" scope="session">reseller</c:set>
 <c:set var="halaman01" scope="session">analysis.html</c:set>
 <c:set var="namaHalaman01" scope="session">Analysis</c:set>

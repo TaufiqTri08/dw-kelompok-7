@@ -14,6 +14,8 @@ FROM [Penjualan Reseller]
 <c:set var="title01" scope="session">Nilai diskon per jenis promosi per kategori (P4)</c:set>
 <c:set var="desc01" scope="session">Jenis promosi mana yang memberi diskon terbesar, untuk kategori apa, dan berapa unit yang terjual. No Discount tampil dengan diskon 0.</c:set>
 <c:set var="banding01" scope="session">SQL pembanding: olap/query-sql.sql, bagian P4. Sama dengan batang bertumpuk di panel Diskon per promosi di Dashboard.</c:set>
+<c:set var="kodeQuery01" scope="session">promosi</c:set>
+<c:set var="namaKelompok01" scope="session">Promosi</c:set>
 <c:set var="bagian01" scope="session">promosi</c:set>
 <c:set var="halaman01" scope="session">analysis.html</c:set>
 <c:set var="namaHalaman01" scope="session">Analysis</c:set>

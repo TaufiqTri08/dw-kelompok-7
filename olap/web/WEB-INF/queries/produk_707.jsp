@@ -14,6 +14,8 @@ FROM [Penjualan Reseller]
 <c:set var="title01" scope="session">Uji SCD tipe 2: produk 707</c:set>
 <c:set var="desc01" scope="session">Produk 707 punya tiga versi biaya di dim_produk, tetapi di cube tampil satu anggota dengan total semua versi (level Produk memakai produk_id).</c:set>
 <c:set var="banding01" scope="session">SQL pembanding: olap/query-sql.sql, bagian U2. Jumlah Baris Pesanan harus 853.</c:set>
+<c:set var="kodeQuery01" scope="session">produk_707</c:set>
+<c:set var="namaKelompok01" scope="session">Catatan data</c:set>
 <c:set var="bagian01" scope="session">data</c:set>
 <c:set var="halaman01" scope="session">analysis.html</c:set>
 <c:set var="namaHalaman01" scope="session">Analysis</c:set>

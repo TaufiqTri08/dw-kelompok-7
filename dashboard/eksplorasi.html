@@ -8,77 +8,35 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script>window.Chart || document.write('<script src="assets/chart.umd.min.js"><\/script>')</script>
 <link rel="stylesheet" href="assets/app.css">
-<style>
-.bar{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin:28px 0 10px}
-.bar h1{font-size:clamp(28px,3.6vw,40px);font-weight:800;letter-spacing:-.02em;line-height:1.1;margin:0;flex:1;min-width:240px}
-.bar label{font-size:13px;color:var(--muted);display:flex;gap:6px;align-items:center}
-.bar button,.seg button,.chip button{border:1px solid #9CA3AF;background:var(--panel);border-radius:10px;padding:8px 16px;cursor:pointer;font-size:14px;font-weight:600;color:var(--ink)}
-.bar #bReset{background:var(--gelap);border-color:var(--gelap);color:#fff;border-radius:14px;padding:11px 22px}
-.bar #bReset:hover{background:#1F2937}
-.bar button:hover,.seg button:hover,.chip button:hover{background:var(--accent-soft)}
-.intro{color:var(--muted);margin:0 0 16px;max-width:900px}
-section.eks{margin-bottom:20px;scroll-margin-top:16px}
-.kepala{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
-.kepala h2{font-size:20px;font-weight:800;margin:0}
-.kepala .pno{font-size:12.5px;font-weight:800;padding:3px 10px;border-radius:8px;background:var(--gelap);color:#fff}
-.card .q{font-size:13.5px;color:var(--muted);margin:4px 0 10px;max-width:900px}
-.temuan{background:var(--panel2);border-left:3px solid var(--accent);border-radius:0 6px 6px 0;padding:9px 13px;margin:0 0 12px;font-size:14.5px;max-width:980px}
-.temuan b{font-variant-numeric:tabular-nums}
-.berlaku{font-size:12.5px;color:var(--muted);margin:8px 0 0}
-.tautan{display:flex;gap:16px;flex-wrap:wrap;margin-top:10px;font-size:13px}
-.legenda{display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin:4px 0 6px;align-items:center}
-.legenda i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:5px}
-.legenda .grad{width:140px;height:10px;border-radius:3px;background:linear-gradient(90deg,#B4441B,#B8C2CC,#1D5FA6);margin:0 6px}
-details.cek,details.tv{margin-top:10px;border:1px solid var(--line);border-radius:6px;background:var(--panel2)}
-details.cek>summary,details.tv>summary{cursor:pointer;padding:8px 12px;font-size:13px;font-weight:650}
-details.cek>div,details.tv>div{padding:0 12px 12px}
-details.cek pre{margin:0;padding:10px 12px;background:#fff;border:1px solid var(--line);border-radius:6px;overflow:auto;font-size:12.5px;line-height:1.5;max-height:420px}
-details.cek p{font-size:13px;margin:8px 0}
-.seg{display:inline-flex;gap:0;margin:0 0 8px}
-.seg button{border-radius:0;font-size:13px;padding:6px 12px}
-.seg button:first-child{border-radius:6px 0 0 6px}.seg button:last-child{border-radius:0 6px 6px 0;border-left:0}
-.seg button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
-.catatan{background:var(--warn-soft);color:var(--warn);border:1px solid #EFD5A2;border-radius:8px;padding:9px 14px;font-size:13.5px;margin:10px 0 0}
-.info{background:var(--accent-soft);color:var(--ink);border:1px solid #C5D7EC;border-radius:8px;padding:9px 14px;font-size:13.5px;margin:10px 0 0}
-.duakolom{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:18px;align-items:start}
-.sankeywrap{overflow-x:auto;position:relative}
-.sankeywrap svg{display:block;width:100%;min-width:720px;height:auto}
-.sankeywrap path{fill:none;stroke-opacity:.5;transition:stroke-opacity .12s}
-.sankeywrap path:hover,.sankeywrap path.aktif{stroke-opacity:.85}
-.sankeywrap .node{cursor:pointer;outline:none}
-.sankeywrap .node rect{fill:#5B6B7F}
-.sankeywrap .node:hover rect,.sankeywrap .node:focus-visible rect{fill:#15233B}
-.sankeywrap .node.fokus rect{fill:#15233B}
-.sankeywrap .node:focus-visible text{text-decoration:underline}
-.sankeywrap text{font-size:13px;fill:#15233B;paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round}
-.sankeywrap text .v{fill:#5B6B7F;font-variant-numeric:tabular-nums}
-.sankeywrap text.kol{font-size:12px;font-weight:700;fill:#5B6B7F;letter-spacing:.02em}
-.tip{position:absolute;pointer-events:none;background:#15233B;color:#fff;font-size:12.5px;line-height:1.45;padding:7px 10px;border-radius:6px;max-width:300px;z-index:5;box-shadow:0 4px 14px rgba(21,35,59,.25)}
-.chip{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:13.5px;margin:0 0 8px}
-.chip b{background:var(--accent-soft);color:var(--accent);padding:2px 10px;border-radius:999px}
-.chip button{font-size:13px;padding:4px 10px}
-.kosong{color:var(--muted);padding:30px 0;text-align:center}
-.err-lokal{background:#F8E1D8;color:var(--down);padding:10px 14px;border-radius:6px;margin:8px 0;font-size:14px}
-@media (max-width:900px){.duakolom{grid-template-columns:1fr}}
-</style>
+<link rel="stylesheet" href="assets/halaman.css">
 </head>
-<body>
+<body class="hal hal-eksplorasi">
 <div id="appnav"></div>
-<main class="wrap">
-  <div class="bar">
+<main class="wrap eks-lay">
+  <!-- Panel kontrol: dua filter untuk seluruh laman (tiap grafik menulis di bawahnya filter mana yang berlaku) dan daftar pertanyaan -->
+  <aside class="kontrol" aria-label="Filter dan daftar pertanyaan">
     <h1>Eksplorasi penjualan reseller</h1>
-    <!-- Dua filter untuk seluruh laman. Tiap grafik menulis di bawahnya filter mana yang berlaku. -->
-    <label>Tahun <select id="fTahun"><option value="">Semua</option></select></label>
-    <label>Kategori <select id="fKat"><option value="">Semua</option></select></label>
-    <button id="bReset" type="button">Reset filter</button>
-  </div>
+    <div class="filterbox">
+      <label>Tahun <select id="fTahun"><option value="">Semua</option></select></label>
+      <label>Kategori <select id="fKat"><option value="">Semua</option></select></label>
+      <button id="bReset" type="button">Reset filter</button>
+    </div>
+    <nav class="daftar-e" id="daftarE" aria-label="Pertanyaan eksplorasi"><span class="judul-e">Pertanyaan</span>
+      <a href="#p6"><b>E1</b><span>Konsentrasi reseller<br><small>Pareto</small></span></a>
+      <a href="#p7"><b>E2</b><span>Sumber perubahan<br><small>Waterfall</small></span></a>
+      <a href="#p8"><b>E3</b><span>Sebaran margin pesanan<br><small>Batang 100%</small></span></a>
+      <a href="#p9"><b>E4</b><span>Arus penjualan<br><small>Sankey</small></span></a>
+    </nav>
+  </aside>
+
+  <div class="konten">
   <p class="intro">Empat cara lain membaca data yang sama. Tiap grafik menjawab satu pertanyaan bernomor (E1 sampai E4, tambahan di luar lima pertanyaan P1 sampai P5 di Dashboard),
     dan tiap angka bisa dicek dengan SQL di bagian <b>Cara cek angka ini</b>. SQL di sana sudah memakai filter yang sedang dipilih.</p>
   <div class="err" id="err" hidden></div>
 
   <!-- ===================== E1 ===================== -->
   <section class="card eks" id="p6">
-    <div class="kepala"><h2>1. Konsentrasi reseller (Pareto)</h2><span class="pno">E1</span></div>
+    <div class="kepala"><h2>Konsentrasi reseller (Pareto)</h2><span class="pno">E1</span></div>
     <p class="q">Seberapa bergantung penjualan pada sedikit reseller? Reseller diurutkan dari nilai penjualan terbesar.
       Panel atas: porsi kumulatif nilai penjualan. Panel bawah: nilai penjualan tiap reseller, dengan sumbu peringkat yang sama.</p>
     <p class="temuan" id="sP6"></p>
@@ -95,7 +53,7 @@ details.cek p{font-size:13px;margin:8px 0}
 
   <!-- ===================== E2 ===================== -->
   <section class="card eks" id="p7">
-    <div class="kepala"><h2>2. Sumber perubahan (waterfall)</h2><span class="pno">E2</span></div>
+    <div class="kepala"><h2>Sumber perubahan (waterfall)</h2><span class="pno">E2</span></div>
     <p class="q">Kategori mana yang paling menyumbang naik atau turunnya margin kotor dan nilai penjualan, dibanding periode yang sama tahun lalu?
       Batang pertama dan terakhir adalah total; batang di antaranya perubahan tiap kategori.</p>
     <div class="seg" role="group" aria-label="Ukuran"><button type="button" data-u="margin" aria-pressed="true">Margin kotor</button><button type="button" data-u="nilai" aria-pressed="false">Nilai penjualan</button></div>
@@ -119,7 +77,7 @@ details.cek p{font-size:13px;margin:8px 0}
 
   <!-- ===================== E3 ===================== -->
   <section class="card eks" id="p8">
-    <div class="kepala"><h2>3. Sebaran margin per pesanan</h2><span class="pno">E3</span></div>
+    <div class="kepala"><h2>Sebaran margin per pesanan</h2><span class="pno">E3</span></div>
     <p class="q">Berapa bagian pesanan tiap tipe reseller yang rugi, tipis, atau untung? Rata-rata bisa menyembunyikan banyak pesanan yang rugi.
       Tiap batang = 100% pesanan tipe itu; potongan = pita persen margin kotor pesanan.</p>
     <p class="temuan" id="sP8"></p>
@@ -136,7 +94,7 @@ details.cek p{font-size:13px;margin:8px 0}
 
   <!-- ===================== E4 ===================== -->
   <section class="card eks" id="p9">
-    <div class="kepala"><h2>4. Arus penjualan: kategori → negara → tipe reseller</h2><span class="pno">E4</span></div>
+    <div class="kepala"><h2>Arus penjualan: kategori → negara → tipe reseller</h2><span class="pno">E4</span></div>
     <p class="q">Barang apa dijual di negara mana, lewat reseller jenis apa, dan jalur mana yang rugi? Lebar arus = nilai penjualan; warna arus = persen margin kotor arus itu.
       Arahkan kursor ke arus atau kotak untuk melihat angkanya. <b>Klik kotak</b> untuk menyorot jalur utuh yang melewatinya.</p>
     <p class="temuan" id="sP9"></p>
@@ -154,6 +112,7 @@ details.cek p{font-size:13px;margin:8px 0}
 
   <footer class="foot">Sumber: star schema <code>dw_kelompok_7</code> (fakta <code>fact_penjualan_reseller</code>, USD). Margin kotor = nilai penjualan − total biaya produk.
     Angka ringkas ada di <a href="index.html">Dashboard</a>, penjelasan temuan di <a href="analysis.html">Analysis</a>, dan penelusuran bebas di <a class="olap" data-olap="">OLAP view</a>.</footer>
+  </div>
 </main>
 
 <script src="assets/config.js"></script>
@@ -161,6 +120,25 @@ details.cek p{font-size:13px;margin:8px 0}
 <script>
 renderNav('eksplorasi');
 document.querySelectorAll('a.olap').forEach(a => { a.href = a.dataset.olap ? olapLink(a.dataset.olap) : APP.olap; });
+
+// Panel kontrol: tandai pertanyaan yang sedang terbaca
+(function () {
+  const tautan = [...document.querySelectorAll('#daftarE a')];
+  const bagian = tautan.map(a => document.getElementById(a.getAttribute('href').slice(1))).filter(Boolean);
+  if (!bagian.length) return;
+  let menunggu = false;
+  function hitung() {
+    menunggu = false;
+    const dasar = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+    let id = bagian[0].id;
+    for (const s of bagian) if (s.getBoundingClientRect().top <= window.innerHeight * 0.35) id = s.id;
+    if (dasar) id = bagian[bagian.length - 1].id;
+    tautan.forEach(a => a.classList.toggle('aktif', a.getAttribute('href') === '#' + id));
+  }
+  window.addEventListener('scroll', () => { if (!menunggu) { menunggu = true; requestAnimationFrame(hitung); } }, { passive: true });
+  window.addEventListener('resize', hitung);
+  hitung();
+})();
 
 const $ = id => document.getElementById(id);
 const fTahun = $('fTahun'), fKat = $('fKat');

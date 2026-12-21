@@ -14,6 +14,8 @@ FROM [Penjualan Reseller]
 <c:set var="title01" scope="session">Penjualan per wilayah per tahun (P3)</c:set>
 <c:set var="desc01" scope="session">Wilayah mana yang terbesar dan bagaimana trennya per tahun? Baris diurutkan dari nilai terbesar. Tahun 2011 dan 2014 belum penuh.</c:set>
 <c:set var="banding01" scope="session">SQL pembanding: olap/query-sql.sql, bagian P3. Sama dengan batang di panel Penjualan per wilayah di Dashboard (filter Tahun = Semua).</c:set>
+<c:set var="kodeQuery01" scope="session">wilayah</c:set>
+<c:set var="namaKelompok01" scope="session">Wilayah</c:set>
 <c:set var="bagian01" scope="session">wilayah</c:set>
 <c:set var="halaman01" scope="session">analysis.html</c:set>
 <c:set var="namaHalaman01" scope="session">Analysis</c:set>

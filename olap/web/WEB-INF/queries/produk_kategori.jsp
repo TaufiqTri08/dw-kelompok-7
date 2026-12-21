@@ -14,6 +14,8 @@ FROM [Penjualan Reseller]
 <c:set var="title01" scope="session">Margin per kategori</c:set>
 <c:set var="desc01" scope="session">Nilai penjualan, biaya, margin kotor, persentase margin, dan diskon per kategori. Klik + untuk turun ke subkategori lalu ke produk.</c:set>
 <c:set var="banding01" scope="session">SQL pembanding: jumlahkan per kategori dari tabel fakta (lihat docs/cek-angka.md, bagian Produk). Sama dengan tabel Per kategori di Analysis.</c:set>
+<c:set var="kodeQuery01" scope="session">produk_kategori</c:set>
+<c:set var="namaKelompok01" scope="session">Produk</c:set>
 <c:set var="bagian01" scope="session">produk</c:set>
 <c:set var="halaman01" scope="session">analysis.html</c:set>
 <c:set var="namaHalaman01" scope="session">Analysis</c:set>

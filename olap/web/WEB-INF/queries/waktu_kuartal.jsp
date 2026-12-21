@@ -15,6 +15,8 @@ WHERE ([Measures].[Nilai Penjualan])
 <c:set var="title01" scope="session">Nilai penjualan per kuartal per kategori (P1)</c:set>
 <c:set var="desc01" scope="session">Kategori produk apa yang tumbuh paling cepat dari kuartal ke kuartal? Baris: kuartal di bawah tahun. Kolom: kategori. Klik + pada tahun atau kategori untuk turun ke subkategori.</c:set>
 <c:set var="banding01" scope="session">SQL pembanding: olap/query-sql.sql, bagian P1. Kuartal 2011 K2 dan 2014 K2 belum penuh.</c:set>
+<c:set var="kodeQuery01" scope="session">waktu_kuartal</c:set>
+<c:set var="namaKelompok01" scope="session">Waktu</c:set>
 <c:set var="bagian01" scope="session">waktu</c:set>
 <c:set var="halaman01" scope="session">analysis.html</c:set>
 <c:set var="namaHalaman01" scope="session">Analysis</c:set>

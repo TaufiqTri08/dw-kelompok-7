@@ -7,6 +7,8 @@
   Dibuka sebagai view.jsp?query=<id>. Isi query (koneksi, schema, MDX awal, judul)
   ada di WEB-INF/queries/<id>.jsp, dibuat oleh buat_query.py.
   Diadaptasi dari contoh dosen (testpage.jsp bawaan paket Mondrian + JPivot), Kelompok 7.
+  Susunan halaman: kolom kiri daftar query, kanan kepala (judul, pertanyaan, pembanding SQL) lalu meja pivot
+  (toolbar, filter, tabel) yang menyatu. Komponen JPivot dan WCF tidak diubah.
 --%>
 <!doctype html>
 <html lang="id">
@@ -22,7 +24,7 @@
   <link rel="stylesheet" type="text/css" href="wcf/tree/xtree.css">
   <link rel="stylesheet" type="text/css" href="css/olap-view.css">
 </head>
-<body>
+<body class="pv-view">
 
 <form action="view.jsp" method="post">
 
@@ -48,15 +50,27 @@
   <%@ include file="/WEB-INF/nav.jspf" %>
 </div></header>
 
-<main class="wrap">
-  <h1 class="pv-title"><c:out value="${title01}"/></h1>
-  <p class="pv-desc"><c:out value="${desc01}"/></p>
-  <c:if test="${not empty banding01}"><p class="pv-banding"><c:out value="${banding01}"/></p></c:if>
-  <div class="pv-links">
-    <a href="<c:out value='${webDasar}'/><c:out value='${halaman01}'/>#<c:out value='${bagian01}'/>">Penjelasan angka ini di <c:out value='${namaHalaman01}'/></a>
-    <a href="<c:out value='${dashboardUrl}'/>">Lihat di Dashboard</a>
-    <a href="./">Semua query</a>
-  </div>
+<main class="wrap pv-lay pv-lay-view">
+  <%-- Kolom kiri: pindah cepat ke query lain. Query yang sedang dibuka ditandai (daftar.jspf, dibuat buat_query.py) --%>
+  <nav class="pv-side" aria-label="Daftar query">
+    <a class="pv-side-balik" href="./">&larr; Semua query</a>
+    <%@ include file="/WEB-INF/daftar.jspf" %>
+  </nav>
+
+  <div class="pv-main">
+  <section class="pv-kepala">
+    <p class="pv-crumb"><a href="./">OLAP view</a><span aria-hidden="true">&rsaquo;</span><c:out value="${namaKelompok01}"/></p>
+    <h1 class="pv-title"><c:out value="${title01}"/></h1>
+    <div class="pv-kepala-isi">
+      <p class="pv-desc"><c:out value="${desc01}"/></p>
+      <c:if test="${not empty banding01}"><p class="pv-banding"><c:out value="${banding01}"/></p></c:if>
+    </div>
+    <div class="pv-links">
+      <a href="<c:out value='${webDasar}'/><c:out value='${halaman01}'/>#<c:out value='${bagian01}'/>">Penjelasan angka ini di <c:out value='${namaHalaman01}'/></a>
+      <a href="<c:out value='${dashboardUrl}'/>">Lihat di Dashboard</a>
+      <a href="./">Semua query</a>
+    </div>
+  </section>
 
   <%-- Toolbar --%>
   <div class="pv-card pv-toolbar">
@@ -119,6 +133,7 @@
   <%-- Grafik dari tabel yang sama --%>
   <c:if test="${chart01.visible}"><div class="pv-card pv-chart">
     <wcf:render ref="chart01" xslUri="/WEB-INF/jpivot/chart/chart.xsl" xslCache="true"/></div></c:if>
+  </div>
 </main>
 
 </form>

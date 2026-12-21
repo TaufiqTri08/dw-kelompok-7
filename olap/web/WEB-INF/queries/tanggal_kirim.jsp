@@ -14,6 +14,8 @@ FROM [Penjualan Reseller]
 <c:set var="title01" scope="session">Pesanan per tahun kirim (tiga peran tanggal)</c:set>
 <c:set var="desc01" scope="session">Dimensi Tanggal yang sama dipakai tiga kali: Tanggal Pesan, Tanggal Jatuh Tempo, Tanggal Kirim (role-playing). Di sini dipakai sebagai tahun kirim.</c:set>
 <c:set var="banding01" scope="session">SQL pembanding: kelompokkan per tahun dari tanggal_kirim_key (lihat docs/cek-angka.md, bagian Catatan data). Total tetap 3.806 pesanan.</c:set>
+<c:set var="kodeQuery01" scope="session">tanggal_kirim</c:set>
+<c:set var="namaKelompok01" scope="session">Catatan data</c:set>
 <c:set var="bagian01" scope="session">data</c:set>
 <c:set var="halaman01" scope="session">analysis.html</c:set>
 <c:set var="namaHalaman01" scope="session">Analysis</c:set>

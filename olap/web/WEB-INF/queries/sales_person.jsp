@@ -15,6 +15,8 @@ WHERE ([Tanggal Pesan].[2012])
 <c:set var="title01" scope="session">Sepuluh sales person terbesar pada 2012 (P2)</c:set>
 <c:set var="desc01" scope="session">Level Sales Person ada di bawah Wilayah Tugas, jadi orang yang pindah wilayah tampil dua kali. Ganti tahun lewat navigator (tombol kubus) atau editor MDX.</c:set>
 <c:set var="banding01" scope="session">SQL pembanding: olap/query-sql.sql, bagian P2 (per wilayah tugas, sama dengan tabel ini) dan P2-orang (per orang).</c:set>
+<c:set var="kodeQuery01" scope="session">sales_person</c:set>
+<c:set var="namaKelompok01" scope="session">Sales person</c:set>
 <c:set var="bagian01" scope="session">sales</c:set>
 <c:set var="halaman01" scope="session">analysis.html</c:set>
 <c:set var="namaHalaman01" scope="session">Analysis</c:set>
